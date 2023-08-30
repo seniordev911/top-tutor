@@ -1,0 +1,85 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.popular_place_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 124px;
+  @include smallMedia {
+    margin-top: 35px;
+  }
+  .section_inner {
+    width: 1240px;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+      padding: 20px 0px 27px 0px;
+    }
+    h2 {
+      color: var(--black, #000);
+      text-align: center;
+      font-family: $mulish-font;
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin: 0px;
+      @include mediumMedia {
+        font-size: 36px;
+      }
+      @include extrasmallMedia {
+        text-align: start;
+        font-size: 24px;
+      }
+    }
+    .list {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 60px;
+      row-gap: 20px;
+      justify-content: space-between;
+      @include smallMedia {
+        margin-top: 40px;
+      }
+      .place {
+        width: 32%;
+        display: flex;
+        @include smallMedia {
+          width: 48%;
+        }
+        svg {
+          font-size: 14px;
+          padding-top: 8px;
+          @include extrasmallMedia {
+            padding-top: 1px;
+          }
+        }
+        .info {
+          margin-left: 12px;
+          color: black;
+          @include extrasmallMedia {
+            margin-left: 10px;
+          }
+          p {
+            font-family: $mulish-font;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: capitalize;
+            margin: 0px;
+            @include extrasmallMedia {
+              font-size: 12px;
+            }
+          }
+          label {
+            display: inline-block;
+            margin-top: 5px;
+            font-family: $sans-font;
+            font-size: 15px;
+            @include extrasmallMedia {
+              font-size: 10px;
+              margin-top: 15px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

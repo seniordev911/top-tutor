@@ -1,0 +1,143 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.reviews_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 139px;
+  @include smallMedia {
+    margin-top: 70px;
+  }
+  .section_inner {
+    width: 1240px;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    h2 {
+      color: var(--black, #000);
+      font-family: $mulish-font;
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin: 0px;
+      max-width: 850px;
+      @include mediumMedia {
+        font-size: 36px;
+        max-width: 450px;
+      }
+      @include extrasmallMedia {
+        font-size: 24px;
+        text-align: start;
+        max-width: 356px;
+      }
+    }
+    .reviews {
+      margin-top: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      row-gap: 20px;
+      @include smallMedia {
+        margin-top: 40px;
+      }
+      .review_item {
+        width: 32%;
+        color: var(--black, #000);
+        @include smallMedia {
+          width: 47%;
+        }
+        @include extrasmallMedia {
+          width: 100%;
+        }
+        .main {
+          padding: 36px 42px 35px 30px;
+          box-sizing: border-box;
+          border-radius: 25px;
+          background: #f9f9f9;
+          @include extrasmallMedia {
+            padding: 26px 32.4px 27px 32px;
+          }
+          p {
+            font-family: $sans-font;
+            font-size: 16px;
+            @include extrasmallMedia {
+              font-size: 15px;
+            }
+          }
+          .score {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 58px;
+            @include extrasmallMedia {
+              margin-top: 15px;
+            }
+            img {
+              width: 14px !important;
+            }
+            label {
+              font-family: $sans-font;
+              font-size: 10px;
+            }
+          }
+        }
+        .account {
+          display: flex;
+          margin-top: 20px;
+          gap: 18px;
+          @include extrasmallMedia {
+            gap: 5px;
+          }
+          img {
+            width: 42px !important;
+            border-radius: 42px;
+            @include extrasmallMedia {
+              width: 40px !important;
+            }
+          }
+          .user_info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-family: $sans-font;
+            label {
+              font-size: 16px;
+              font-weight: 600;
+              @include extrasmallMedia {
+                font-size: 15px;
+              }
+            }
+            span {
+              font-size: 12px;
+            }
+          }
+        }
+      }
+    }
+    .more_button {
+      display: none;
+      @include extrasmallMedia {
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+        button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 76px;
+          height: 35px;
+          border-radius: 40px;
+          background: #1b1464;
+          border: none;
+          padding: 7px 0px;
+          font-family: $sans-font;
+          font-size: 14px;
+          color: white;
+          line-height: 26px;
+          letter-spacing: -0.63px;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}

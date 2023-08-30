@@ -1,0 +1,104 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.faq_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+  @include smallMedia {
+    margin-top: 47px;
+  }
+  .section_inner {
+    width: 1240px;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    h2 {
+      color: var(--black, #000);
+      font-family: $mulish-font;
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin: 0px;
+      text-align: center;
+      @include mediumMedia {
+        font-size: 36px;
+      }
+      @include extrasmallMedia {
+        font-size: 24px;
+        text-align: start;
+        max-width: 356px;
+      }
+    }
+    .faq_group {
+      border-radius: 50px;
+      background: #f9f9f9;
+      padding: 73px 48px;
+      box-sizing: border-box;
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      row-gap: 20px;
+      @include smallMedia {
+        margin-top: 40px;
+        padding: 58px 24px;
+        border-radius: 25px;
+      }
+      @include extrasmallMedia {
+        row-gap: 15px;
+      }
+      .faq_item {
+        .question {
+          display: flex;
+          align-items: center;
+          cursor: pointer;
+          .icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 20px;
+            margin-right: 12px;
+            background-color: #1b1464;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            @include extrasmallMedia {
+              width: 18px;
+              height: 18px;
+            }
+            svg {
+              color: white;
+              font-size: 20px;
+              @include extrasmallMedia {
+                font-size: 12px;
+              }
+            }
+          }
+          p {
+            font-family: $sans-font;
+            font-size: 20px;
+            color: black;
+            margin: 0px;
+            @include extrasmallMedia {
+              font-size: 15px;
+              width: calc(100% - 30px);
+            }
+          }
+        }
+        :global(.ReactCollapse--collapse) {
+          transition: height 500ms;
+        }
+        .answer {
+          margin-top: 18px;
+          padding-left: 48px;
+          font-size: 16px;
+          font-family: $sans-font;
+          color: black;
+          @include extrasmallMedia {
+            font-size: 15px;
+            padding-left: 30px;
+          }
+        }
+      }
+    }
+  }
+}

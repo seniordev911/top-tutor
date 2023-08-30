@@ -1,0 +1,100 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.to_contact_us_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 136px;
+  @include smallMedia {
+    margin-top: 55px;
+  }
+  .section_inner {
+    width: 1240px;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    border-radius: 50px;
+    background: #1b1464;
+    display: flex;
+    padding: 0px 63px 0px 70px;
+    box-sizing: border-box;
+    justify-content: space-between;
+    @include smallMedia {
+      justify-content: center;
+      padding: 0px 41px;
+    }
+    @include extrasmallMedia {
+      border-radius: 25px;
+    }
+    .left {
+      padding-top: 51px;
+      @include smallMedia {
+        padding: 37px 0px;
+      }
+      &.both {
+        h2 {
+          max-width: 500px;
+        }
+      }
+      h2 {
+        color: white;
+        font-family: $mulish-font;
+        font-size: 48px;
+        font-weight: 700;
+        text-transform: capitalize;
+        max-width: 447px;
+        margin: 0px;
+        @include mediumMedia {
+          font-size: 36px;
+        }
+        @include extrasmallMedia {
+          font-size: 24px;
+          text-align: center;
+          max-width: 356px;
+        }
+      }
+      .button_group {
+        display: flex;
+        gap: 17px;
+        margin-top: 25px;
+        @include extrasmallMedia {
+          margin-top: 20px;
+          justify-content: center;
+          gap: 12px;
+        }
+        button {
+          width: 158px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0px;
+          background-color: white;
+          color: #1b1464;
+          font-family: $sans-font;
+          font-size: 16px;
+          line-height: 26px;
+          border-radius: 150px;
+          border: none;
+          cursor: pointer;
+          @include extrasmallMedia {
+            width: 119px;
+            height: 35px;
+            font-size: 14px;
+            letter-spacing: -0.63px;
+          }
+        }
+      }
+    }
+    .right {
+      width: 473px;
+      @include smallMedia {
+        display: none;
+      }
+      span {
+        width: 100% !important;
+        height: 100% !important;
+      }
+    }
+  }
+}

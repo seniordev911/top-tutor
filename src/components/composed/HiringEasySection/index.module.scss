@@ -1,0 +1,120 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.hiring_easy_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+  @include smallMedia {
+    margin-top: 55px;
+  }
+  .section_inner {
+    width: 1240px;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    h2 {
+      color: var(--black, #000);
+      font-family: $mulish-font;
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: capitalize;
+      max-width: 777px;
+      margin: 0px;
+      text-align: center;
+      @include mediumMedia {
+        font-size: 36px;
+      }
+      @include extrasmallMedia {
+        font-size: 24px;
+        text-align: start;
+        max-width: 356px;
+      }
+    }
+    .main_wrap {
+      margin-top: 68px;
+      display: flex;
+      justify-content: space-between;
+      @include smallMedia {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 40px;
+      }
+      .left {
+        width: 46%;
+        @include mediumMedia {
+          width: 540px;
+        }
+        @include middleMedia {
+          width: 500px;
+        }
+        @include smallMedia {
+          width: 450px;
+        }
+        @include extrasmallMedia {
+          width: 100%;
+          max-width: 450px;
+        }
+        span {
+          width: 100% !important;
+        }
+      }
+      .right {
+        width: 45%;
+        padding-top: 57px;
+        font-family: $sans-font;
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+        @include middleMedia {
+          width: 40%;
+          padding-top: 20px;
+        }
+        @include smallMedia {
+          width: 450px;
+          padding-top: 40px;
+          gap: 15px;
+        }
+        @include extrasmallMedia {
+          width: 100%;
+          max-width: 450px;
+        }
+        p {
+          font-size: 18px;
+          color: var(--black, #000);
+          margin: 0px;
+          @include middleMedia {
+            font-size: 15px;
+          }
+          span {
+            font-size: 20px;
+            line-height: 21px;
+            margin-right: 5px;
+            text-transform: capitalize;
+            @include middleMedia {
+              font-size: 18px;
+            }
+            @include extrasmallMedia {
+              font-size: 15px;
+            }
+            &.preference {
+              color: #f15a24;
+              font-weight: 600;
+            }
+            &.tutoring {
+              color: #1b1464;
+              font-weight: 600;
+            }
+            &.progress {
+              color: #23c1f1;
+              font-weight: 600;
+            }
+          }
+        }
+      }
+    }
+  }
+}

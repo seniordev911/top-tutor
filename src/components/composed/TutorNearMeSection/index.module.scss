@@ -1,0 +1,145 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.tutor_near_me_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 135px;
+  @include smallMedia {
+    margin-top: 48px;
+  }
+  .section_inner {
+    width: 1240px;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    h2 {
+      color: var(--black, #000);
+      font-family: $mulish-font;
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin: 0px;
+      text-align: center;
+      @include mediumMedia {
+        font-size: 36px;
+      }
+      @include extrasmallMedia {
+        font-size: 24px;
+        text-align: start;
+        max-width: 356px;
+      }
+    }
+    p {
+      color: var(--black, #000);
+      text-align: center;
+      font-family: $sans-font;
+      font-size: 18px;
+      margin-top: 15px;
+      margin-bottom: 0px;
+      @include extrasmallMedia {
+        font-size: 15px;
+        text-align: start;
+      }
+    }
+    .tutors {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 62px;
+      border: solid 2px #f5f5f5;
+      font-family: $sans-font;
+      @include extrasmallMedia {
+        border-left: 0px;
+        border-right: 0px;
+        margin-top: 30px;
+      }
+      .tutor_profile_item {
+        width: calc(100% / 3);
+        border: solid 1px #f5f5f5;
+        padding: 30px 53px 30px 75px;
+        box-sizing: border-box;
+        @include mediumMedia {
+          padding: 15px 26px 15px 37px;
+        }
+        @include smallMedia {
+          width: 50%;
+        }
+        @include extrasmallMedia {
+          width: 100%;
+          padding: 20px 3px;
+          border-left: 0px;
+          border-right: 0px;
+        }
+        .first_line {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          img {
+            width: 65px !important;
+            border-radius: 65px !important;
+          }
+          button {
+            width: 111px;
+            height: 40px;
+            padding: 0px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 150px;
+            background: #1b1464;
+            color: var(--white, #fff);
+            font-size: 16px;
+            line-height: 26px;
+            border: none;
+            cursor: pointer;
+            @include extrasmallMedia {
+              width: 76px;
+              height: 35px;
+              font-size: 14px;
+              letter-spacing: -0.63px;
+            }
+          }
+        }
+        .name {
+          margin-top: 20px;
+          color: black;
+          font-size: 16px;
+        }
+        span {
+          color: black;
+          font-size: 14px;
+          font-style: italic;
+        }
+        .profile {
+          font-size: 12px;
+          color: #6b747f;
+          margin-top: 12px;
+          @include extrasmallMedia {
+            margin-top: 10px;
+          }
+          a {
+            color: #1b1464;
+            text-decoration: underline;
+            margin-left: 5px;
+            cursor: pointer;
+          }
+        }
+        .score {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          margin-top: 12px;
+          @include extrasmallMedia {
+            margin-top: 10px;
+          }
+          img {
+            width: 14px !important;
+          }
+          label {
+            font-size: 10px;
+          }
+        }
+      }
+    }
+  }
+}

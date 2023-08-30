@@ -1,0 +1,101 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+  @include smallMedia {
+    margin-top: 35px;
+  }
+  .footer_inner {
+    width: 1230px;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    .main {
+      display: flex;
+      height: 392px;
+      border-radius: 25px 25px 0px 0px;
+      background: #f5f5f5;
+      justify-content: space-between;
+      padding: 70px 64px 0px 64px;
+      box-sizing: border-box;
+      @include extrasmallMedia {
+        padding: 29px 21px;
+        height: auto;
+        flex-wrap: wrap;
+        row-gap: 20px;
+      }
+      a {
+        cursor: pointer;
+        text-decoration: none;
+        color: black;
+        &.logo_wrap {
+          @include extrasmallMedia {
+            width: 100%;
+            margin-bottom: 20px;
+          }
+        }
+        img {
+          width: 150px !important;
+          @include smallMedia {
+            width: 96px !important;
+          }
+        }
+      }
+      p {
+        color: var(--black, #000);
+        font-family: $sans-font;
+        font-size: 24px;
+        margin: 0px;
+        margin-bottom: 9px;
+        @include smallMedia {
+          font-size: 20px;
+          margin-bottom: 5px;
+        }
+      }
+      label {
+        color: var(--black, #000);
+        font-family: $sans-font;
+        font-size: 16px;
+        @include smallMedia {
+          font-size: 12px;
+        }
+      }
+      .link_list {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+        @include extrasmallMedia {
+          gap: 15px;
+        }
+      }
+    }
+    .bottom {
+      height: 69px;
+      background: #1b1464;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #f5f5f5;
+      font-family: $sans-font;
+      font-size: 16px;
+      position: relative;
+      @include smallMedia {
+        font-size: 12px;
+      }
+      @include extrasmallMedia {
+        font-size: 10px;
+        height: 50px;
+        justify-content: space-between;
+        padding-left: 21px;
+      }
+      .sitemap {
+        position: absolute;
+        right: 15%;
+        cursor: pointer;
+      }
+    }
+  }
+}

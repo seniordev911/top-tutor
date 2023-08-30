@@ -1,0 +1,273 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.welcome_section {
+  display: flex;
+  justify-content: center;
+  .section_inner {
+    width: 1240px;
+    display: flex;
+    justify-content: space-between;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    @include smallMedia {
+      flex-direction: column;
+    }
+    .left {
+      width: 582px;
+      padding-top: 266px;
+      @include mediumMedia {
+        width: 450px;
+      }
+      @include smallMedia {
+        width: 100%;
+        padding-top: 134px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      @include extrasmallMedia {
+        padding-top: 106px;
+      }
+      &.test_page {
+        padding-bottom: 61px;
+        @include smallMedia {
+          padding-bottom: 0px;
+        }
+        h1 {
+          max-width: 400px;
+        }
+      }
+      &.subject_page {
+        padding-bottom: 61px;
+        @include smallMedia {
+          padding-bottom: 0px;
+        }
+      }
+      &.city_page {
+        padding-bottom: 61px;
+        @include smallMedia {
+          padding-bottom: 0px;
+        }
+        h1 {
+          max-width: 480px;
+          @include mediumMedia {
+            max-width: 400px;
+          }
+        }
+      }
+      &.both {
+        padding-bottom: 61px;
+        @include smallMedia {
+          padding-bottom: 0px;
+        }
+        h1 {
+          max-width: 545px;
+          @include mediumMedia {
+            max-width: 430px;
+          }
+        }
+      }
+      h1 {
+        font-family: $mulish-font;
+        font-size: 68px;
+        font-weight: 700;
+        line-height: 70px;
+        color: black;
+        margin: 0px;
+        text-transform: capitalize;
+        @include mediumMedia {
+          font-size: 52px;
+          line-height: 59px;
+        }
+        @include smallMedia {
+          font-size: 35px;
+          line-height: 47px;
+          text-align: center;
+        }
+        @include extrasmallMedia {
+          text-align: start;
+        }
+      }
+      p {
+        font-family: $sans-font;
+        color: black;
+        font-size: 18px;
+        margin-top: 50px;
+        margin-bottom: 0px;
+        @include mediumMedia {
+          font-size: 15px;
+        }
+        @include smallMedia {
+          margin-top: 20px;
+          text-align: center;
+        }
+        @include extrasmallMedia {
+          text-align: start;
+        }
+      }
+      ul {
+        margin-top: 50px;
+        font-size: 18px;
+        font-family: $sans-font;
+        font-weight: 500;
+        gap: 8px;
+        display: flex;
+        flex-direction: column;
+        padding: 0px;
+        @include mediumMedia {
+          font-size: 16px;
+        }
+        @include extrasmallMedia {
+          font-size: 15px;
+          margin-top: 20px;
+        }
+        div {
+          display: flex;
+          align-items: center;
+          column-gap: 12px;
+          @include extrasmallMedia {
+            align-items: flex-start;
+          }
+          span {
+            font-weight: 700;
+            @include extrasmallMedia {
+              margin-top: 4px !important;
+              width: 12px !important;
+            }
+          }
+          label {
+            width: calc(100% - 27px);
+            @include extrasmallMedia {
+              width: calc(100% - 24px);
+            }
+          }
+        }
+      }
+      .finding_tutor {
+        display: flex;
+        align-items: center;
+        height: 88px;
+        border-radius: 82px;
+        box-shadow: 0px 4px 16px -7px rgba(0, 0, 0, 0.25);
+        padding: 0px 17px 0px 27px;
+        box-sizing: border-box;
+        justify-content: space-between;
+        margin-top: 60px;
+        @include mediumMedia {
+          height: 56px;
+          padding: 0px 15px 0px 21px;
+        }
+        @include smallMedia {
+          margin-top: 25px;
+          width: 450px;
+        }
+        @include extrasmallMedia {
+          width: 100%;
+          max-width: 450px;
+        }
+        img {
+          width: 24px !important;
+          @include mediumMedia {
+            width: 20px !important;
+          }
+        }
+        input {
+          border: none;
+          font-family: $sans-font;
+          width: 140px;
+          font-size: 18px;
+          line-height: 26px;
+          color: black;
+          &:focus-within {
+            outline: none;
+          }
+          @include mediumMedia {
+            font-size: 14px;
+            width: 100px;
+          }
+          @include extrasmallMedia {
+            width: 60px;
+          }
+        }
+        .between {
+          width: 0px;
+          border: 1px solid #6b747f;
+          height: 40px;
+        }
+        button {
+          width: 144px;
+          height: 40px;
+          color: white;
+          border-radius: 40px;
+          background-color: #1b1464;
+          font-size: 18px;
+          line-height: 26px;
+          border: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          @include mediumMedia {
+            font-size: 14px;
+            letter-spacing: -0.63px;
+            width: 120px;
+          }
+          @include extrasmallMedia {
+            width: 96px;
+            padding: 0px;
+          }
+        }
+      }
+    }
+    .right {
+      width: 645px;
+      position: relative;
+      @include smallMedia {
+        width: 100% !important;
+        display: flex;
+        justify-content: center;
+        margin-top: 40px;
+        top: 0px;
+      }
+      .welcome_image {
+        position: absolute;
+        z-index: -1;
+        top: 60px;
+        right: -100px;
+        width: 100%;
+        @include smallMedia {
+          display: none;
+        }
+        span {
+          width: 100% !important;
+        }
+      }
+      .welcome_mobile_image {
+        display: none;
+        @include smallMedia {
+          display: initial;
+          width: 450px !important;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1430px) {
+  .right {
+    width: 574px !important;
+  }
+  .welcome_image {
+    right: 0px !important;
+    height: calc(100% - 90px) !important;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .right {
+    width: 470px !important;
+    top: 100px;
+  }
+}

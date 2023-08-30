@@ -1,0 +1,92 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.ready_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 102px;
+  @include smallMedia {
+    margin-top: 36px;
+  }
+  .section_inner {
+    width: 1240px;
+    background-image: url("../../../assets/images/home/ready-background.png");
+    background-size: 100% 100%;
+    padding: 51px 55px;
+    box-sizing: border-box;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    @include extrasmallMedia {
+      padding: 23px 22px;
+    }
+    h2 {
+      color: var(--black, #000);
+      font-family: $mulish-font;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 44px;
+      letter-spacing: -0.72px;
+      text-transform: capitalize;
+      margin: 0px;
+      max-width: 711px;
+      @include mediumMedia {
+        font-size: 30px;
+        max-width: 580px;
+        line-height: 35px;
+      }
+      @include extrasmallMedia {
+        font-size: 24px;
+        line-height: 28.5px;
+        letter-spacing: -0.6px;
+      }
+    }
+    .call_group {
+      display: flex;
+      margin-top: 28px;
+      gap: 16px;
+      align-items: center;
+      @include extrasmallMedia {
+        margin-top: 23px;
+      }
+      p {
+        color: #6b747f;
+        font-family: $mulish-font;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 28px;
+        margin: 0px;
+        @include extrasmallMedia {
+          font-size: 14px;
+        }
+      }
+      .number {
+        display: flex;
+        width: 146px;
+        height: 42px;
+        padding: 10px 0px;
+        box-sizing: border-box;
+        justify-content: center;
+        align-items: center;
+        border-radius: 100px;
+        background: #1b1464;
+        cursor: pointer;
+        @include extrasmallMedia {
+          height: 25px;
+        }
+        a {
+          color: white !important;
+          text-decoration: none !important;
+        }
+        label {
+          color: white !important;
+          font-family: $mulish-font;
+          font-size: 14px;
+          font-weight: 700;
+          cursor: pointer;
+          text-decoration: none !important;
+        }
+      }
+    }
+  }
+}

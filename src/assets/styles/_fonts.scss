@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "Mulish";
+  src: url("../fonts/mulish/static/Mulish-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/open_sans/static/OpenSans-Regular.ttf") format("truetype");
+}
+
+$mulish-font: "Mulish", sans-serif !global;
+$sans-font: "Open Sans", sans-serif !global;

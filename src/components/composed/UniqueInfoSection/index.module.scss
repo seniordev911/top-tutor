@@ -1,0 +1,51 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.unique_info_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 110px;
+  @include smallMedia {
+    margin-top: 55px;
+  }
+  .section_inner {
+    width: 1240px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 70px;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    @include smallMedia {
+      padding-bottom: 55px;
+      gap: 30px;
+    }
+    h2 {
+      color: black;
+      font-family: $mulish-font;
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin: 0px;
+      @include mediumMedia {
+        font-size: 36px;
+      }
+      @include extrasmallMedia {
+        font-size: 24px;
+        text-align: start;
+        max-width: 356px;
+      }
+    }
+    p {
+      font-size: 18px;
+      font-family: $sans-font;
+      color: black;
+      margin-top: 13px;
+      margin-bottom: 0px;
+      @include extrasmallMedia {
+        font-size: 15px;
+      }
+    }
+  }
+}
