@@ -13,11 +13,11 @@ const Header = () => {
   const router = useRouter();
   return (
     <div className={styles.header}>
-      <div className={styles.header_top}>
+      {/* <div className={styles.header_top}>
         <p className={styles.first_part}>We are open now</p>
         <p>CALL US: +1-888-819-4833</p>
         <p>We are open now</p>
-      </div>
+      </div> */}
       <div className={styles.nav_bar}>
         <div className={styles.nav_bar_inner}>
           <a onClick={() => router.push("/")} className={styles.logo_image}>

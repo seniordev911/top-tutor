@@ -16,19 +16,16 @@
     }
     .left {
       width: 582px;
-      padding-top: 266px;
+      padding-top: 234px;
       @include mediumMedia {
         width: 450px;
       }
       @include smallMedia {
         width: 100%;
-        padding-top: 134px;
+        padding-top: 74px;
         display: flex;
         flex-direction: column;
         align-items: center;
-      }
-      @include extrasmallMedia {
-        padding-top: 106px;
       }
       &.test_page {
         padding-bottom: 61px;
@@ -38,11 +35,23 @@
         h1 {
           max-width: 410px;
         }
+        .finding_tutor {
+          margin-top: 52px;
+          @include smallMedia {
+            margin-top: 25px;
+          }
+        }
       }
       &.subject_page {
         padding-bottom: 61px;
         @include smallMedia {
           padding-bottom: 0px;
+        }
+        .finding_tutor {
+          margin-top: 52px;
+          @include smallMedia {
+            margin-top: 25px;
+          }
         }
       }
       &.city_page {
@@ -56,6 +65,12 @@
             max-width: 400px;
           }
         }
+        .finding_tutor {
+          margin-top: 52px;
+          @include smallMedia {
+            margin-top: 25px;
+          }
+        }
       }
       &.both {
         padding-bottom: 61px;
@@ -66,6 +81,12 @@
           max-width: 545px;
           @include mediumMedia {
             max-width: 430px;
+          }
+        }
+        .finding_tutor {
+          margin-top: 52px;
+          @include smallMedia {
+            margin-top: 25px;
           }
         }
       }
@@ -119,9 +140,11 @@
         @include mediumMedia {
           font-size: 16px;
         }
+        @include smallMedia {
+          margin-top: 20px;
+        }
         @include extrasmallMedia {
           font-size: 15px;
-          margin-top: 20px;
         }
         div {
           display: flex;
@@ -234,7 +257,7 @@
       .welcome_image {
         position: absolute;
         z-index: -1;
-        top: 60px;
+        top: 25px;
         right: -100px;
         width: 100%;
         @include smallMedia {
