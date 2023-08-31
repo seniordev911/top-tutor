@@ -15,22 +15,17 @@ import UniqueInfoSection from "@/components/composed/UniqueInfoSection";
 const SubjectPage = () => {
   const uniqueInfo = [
     {
-      title: "What is the [Test] Exam",
+      title: "The Importance of In-Person [Subject] Tutoring Near Me",
       content:
         "In-person tutoring comes with clear advantages. First, it offers immediate feedback, meaning students get answers on the spot. This direct interaction also helps build a stronger connection and trust between the tutor and student. The hands-on approach means tutors can use tools and objects to make lessons engaging and clear. Plus, being face-to-face allows tutors to see when students are confused or need a change of pace, without waiting for them to speak up. On top of all that, regular in-person meetings encourage good habits like punctuality and discipline. In a nutshell, in-person sessions make learning more direct, interactive, and effective.",
     },
     {
-      title: "What Sections are Within the [Test] Exam",
+      title: "What is [Subject]",
       content:
         "In-person tutoring comes with clear advantages. First, it offers immediate feedback, meaning students get answers on the spot. This direct interaction also helps build a stronger connection and trust between the tutor and student. The hands-on approach means tutors can use tools and objects to make lessons engaging and clear. Plus, being face-to-face allows tutors to see when students are confused or need a change of pace, without waiting for them to speak up. On top of all that, regular in-person meetings encourage good habits like punctuality and discipline. In a nutshell, in-person sessions make learning more direct, interactive, and effective.",
     },
     {
-      title: "How is the [Test] Exam Scored",
-      content:
-        "In-person tutoring comes with clear advantages. First, it offers immediate feedback, meaning students get answers on the spot. This direct interaction also helps build a stronger connection and trust between the tutor and student. The hands-on approach means tutors can use tools and objects to make lessons engaging and clear. Plus, being face-to-face allows tutors to see when students are confused or need a change of pace, without waiting for them to speak up. On top of all that, regular in-person meetings encourage good habits like punctuality and discipline. In a nutshell, in-person sessions make learning more direct, interactive, and effective.",
-    },
-    {
-      title: "The Benefits of In-Person [Test] Exam Tutoring",
+      title: "What you’ll learn in a [Subject] course",
       content:
         "In-person tutoring comes with clear advantages. First, it offers immediate feedback, meaning students get answers on the spot. This direct interaction also helps build a stronger connection and trust between the tutor and student. The hands-on approach means tutors can use tools and objects to make lessons engaging and clear. Plus, being face-to-face allows tutors to see when students are confused or need a change of pace, without waiting for them to speak up. On top of all that, regular in-person meetings encourage good habits like punctuality and discipline. In a nutshell, in-person sessions make learning more direct, interactive, and effective.",
     },

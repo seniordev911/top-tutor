@@ -20,7 +20,6 @@ interface IFaqSection {
 }
 
 const FaqItem: FC<IFaqItem> = ({ data, index }) => {
-  console.log(index, "index");
   const [collapsed, setCollapsed] = useState(index === 0 ? true : false);
   return (
     <div className={styles.faq_item}>
