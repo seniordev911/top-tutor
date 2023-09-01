@@ -1,0 +1,113 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.nav_side_bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: fixed;
+  background-color: #1b1464;
+  height: 100vh;
+  z-index: 999;
+  color: white;
+  overflow-y: auto;
+  width: 230px;
+  box-sizing: border-box;
+  padding: 58px 0px;
+  font-family: $sans-font;
+  left: 0px;
+  transition: 0.5s;
+  &.collpased {
+    left: -230px;
+  }
+  span {
+    overflow: initial !important;
+    width: 121px !important;
+  }
+  .routes {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 40px;
+    row-gap: 8px;
+    .collapse_item {
+      width: 100%;
+      &.level1 {
+        .label_wrap {
+          padding: 8px 18px 8px 35px;
+          p {
+            font-size: 18px;
+            line-height: 26px;
+          }
+          svg {
+            width: 16px;
+            height: 16px;
+          }
+        }
+        .sub_routes {
+          margin-top: 10px;
+        }
+      }
+      &.level2 {
+        .label_wrap {
+          padding: 6px 56px 6px 35px;
+          p {
+            font-size: 12px;
+            max-width: 106px;
+            line-height: 16px;
+          }
+          svg {
+            width: 12px;
+            height: 12px;
+          }
+        }
+        .sub_routes {
+          margin-top: 3px;
+        }
+      }
+      &.level3 {
+        .label_wrap {
+          padding: 3px 150px 3px 35px;
+          p {
+            font-size: 8px;
+            line-height: 11px;
+          }
+          svg {
+            width: 8px;
+            height: 8px;
+          }
+        }
+      }
+      &.level4 {
+        .label_wrap {
+          padding: 1.5px 0px 1.5px 35px;
+          line-height: 8px;
+          p {
+            font-size: 6px;
+          }
+        }
+        .sub_routes {
+          margin-top: 1.5px;
+        }
+      }
+      .label_wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        cursor: pointer;
+        box-sizing: border-box;
+        p {
+          text-transform: capitalize;
+          margin: 0px;
+        }
+      }
+      .sub_routes {
+        display: flex;
+        flex-direction: column;
+        row-gap: 0px;
+      }
+    }
+  }
+}

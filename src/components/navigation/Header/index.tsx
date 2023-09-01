@@ -1,6 +1,16 @@
-import React, { FC, useState } from "react";
+import React, { FC, useState, useRef } from "react";
 import { useRouter } from "next/router";
 import Image from "next/image";
+import {
+  ControlledMenu,
+  MenuItem,
+  SubMenu,
+  useHover,
+  useMenuState,
+} from "@szhsin/react-menu";
+
+import "@szhsin/react-menu/dist/index.css";
+import "@szhsin/react-menu/dist/transitions/slide.css";
 
 import styles from "./index.module.scss";
 
@@ -8,34 +18,86 @@ import LogoImage from "@/assets/images/logo.png";
 import ArrowBottomIcon from "@/assets/images/arrow-bottom.svg";
 import HamburgerIcon from "@/assets/images/hamburger.svg";
 import { APP_ROUTES } from "@/config/routes";
+import { RouteType } from "@/config/types";
 
-const Header = () => {
+interface INavDropDown {
+  list: RouteType[];
+}
+
+interface IHeader {
+  navMenuCollapsed: boolean;
+  setNavMenuCollapsed: (value: boolean) => void;
+}
+
+const NavDropdown: FC<INavDropDown> = ({ list }) => {
+  const ref = useRef(null);
+  const [menuState, toggle] = useMenuState({ transition: true });
+  const { anchorProps, hoverProps } = useHover(menuState.state, toggle);
+  const routes = list[0].subjectMenu;
+  return (
+    <div className={styles.nav_dropdown}>
+      <div ref={ref} {...anchorProps} className={styles.top_label_wrap}>
+        <label>{list[0].label}</label>{" "}
+        <Image src={ArrowBottomIcon} alt="arrow icon" />
+      </div>
+      <ControlledMenu
+        {...hoverProps}
+        {...menuState}
+        anchorRef={ref}
+        onClose={() => toggle(false)}
+      >
+        {routes.map((item, index) => {
+          if (item.subjectMenu)
+            return (
+              <SubMenu label={item.label} key={index}>
+                {item.subjectMenu.map((subItem, subIndex) => {
+                  if (subItem.subjectMenu)
+                    return (
+                      <SubMenu label={subItem.label} key={subIndex}>
+                        {subItem.subjectMenu.map(
+                          (subItemLevel2, subIndexLevel2) => (
+                            <MenuItem key={subIndexLevel2}>
+                              {subItemLevel2.label}
+                            </MenuItem>
+                          )
+                        )}
+                      </SubMenu>
+                    );
+                  else
+                    return <MenuItem key={subIndex}>{subItem.label}</MenuItem>;
+                })}
+              </SubMenu>
+            );
+          else return <MenuItem key={index}>{item.label}</MenuItem>;
+        })}
+      </ControlledMenu>
+    </div>
+  );
+};
+
+const Header: FC<IHeader> = ({ navMenuCollapsed, setNavMenuCollapsed }) => {
   const router = useRouter();
+  const subjectRoutes = APP_ROUTES.filter((item) => item.label === "Subject");
+  const testRoutes = APP_ROUTES.filter(
+    (item) => item.label === "Test Preprations"
+  );
+  const cityRoutes = APP_ROUTES.filter(
+    (item) => item.label === "Popular Cities"
+  );
   return (
     <div className={styles.header}>
-      {/* <div className={styles.header_top}>
-        <p className={styles.first_part}>We are open now</p>
-        <p>CALL US: +1-888-819-4833</p>
-        <p>We are open now</p>
-      </div> */}
       <div className={styles.nav_bar}>
         <div className={styles.nav_bar_inner}>
           <a onClick={() => router.push("/")} className={styles.logo_image}>
             <Image alt="logo" src={LogoImage} />
           </a>
-          <div className={styles.nav_dropdown}>
-            <label>Subject</label>{" "}
-            <Image src={ArrowBottomIcon} alt="arrow icon" />
-          </div>
-          <div className={styles.nav_dropdown}>
-            <label>Test Preprations</label>{" "}
-            <Image src={ArrowBottomIcon} alt="arrow icon" />
-          </div>
-          <div className={styles.nav_dropdown}>
-            <label>Popular Cities</label>{" "}
-            <Image src={ArrowBottomIcon} alt="arrow icon" />
-          </div>
-          <button className={styles.mobile_nav_button}>
+          <NavDropdown list={subjectRoutes} />
+          <NavDropdown list={testRoutes} />
+          <NavDropdown list={cityRoutes} />
+          <button
+            className={styles.mobile_nav_button}
+            onClick={() => setNavMenuCollapsed(!navMenuCollapsed)}
+          >
             <Image src={HamburgerIcon} alt="hamburger" />
           </button>
         </div>

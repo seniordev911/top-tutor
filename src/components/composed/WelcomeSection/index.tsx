@@ -6,8 +6,8 @@ import styles from "./index.module.scss";
 
 import LocationIcon from "@/assets/images/welcome/location.svg";
 import bookIcon from "@/assets/images/welcome/book.svg";
-import WelcomeImage from "@/assets/images/welcome/welcome.png";
-import WelcomeMobileImag from "@/assets/images/welcome/welcome-mobile.png";
+import WelcomeImage from "@/assets/images/welcome/welcome-back.png";
+import WelcomeMobileImag from "@/assets/images/welcome/welcome-back-mobile.png";
 
 interface IWelccomeSection {
   title: string;

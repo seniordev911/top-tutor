@@ -5,39 +5,6 @@
   position: absolute;
   width: 100%;
   font-family: $sans-font;
-  // .header_top {
-  //   display: flex;
-  //   height: 60px;
-  //   background-color: #1b1464;
-  //   align-items: center;
-  //   padding-left: 40px;
-  //   padding-right: 20px;
-  //   @include extrasmallMedia {
-  //     justify-content: space-between;
-  //     height: 32px;
-  //   }
-  //   a {
-  //     color: white;
-  //     text-decoration: none;
-  //   }
-  //   p {
-  //     font-size: 18px;
-  //     line-height: 26px;
-  //     color: white;
-  //     margin: 0px;
-  //     width: 33.3%;
-  //     @include mediumMedia {
-  //       font-size: 14px;
-  //     }
-  //     @include extrasmallMedia {
-  //       width: auto;
-  //       font-size: 10px;
-  //       &.first_part {
-  //         display: none;
-  //       }
-  //     }
-  //   }
-  // }
   .nav_bar {
     display: flex;
     justify-content: center;
@@ -75,11 +42,23 @@
         @include smallMedia {
           display: none;
         }
+        .top_label_wrap {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
         label {
           color: black;
           font-size: 18px;
           line-height: 26px;
           cursor: pointer;
+        }
+        li {
+          font-size: 18px;
+          box-sizing: border-box;
+        }
+        :global(.szh-menu__item) {
+          padding: 15px 31px 15px 29px;
         }
       }
       .mobile_nav_button {

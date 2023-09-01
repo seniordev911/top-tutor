@@ -16,6 +16,7 @@
     "@next/eslint-plugin-next": "^12.0.0",
     "@rooks/use-sessionstorage": "^4.11.2",
     "@svgr/webpack": "^8.0.1",
+    "@szhsin/react-menu": "^4.0.3",
     "autoprefixer": "^10.4.2",
     "axios": "^0.24.0",
     "cheerio": "^1.0.0-rc.12",
