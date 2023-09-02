@@ -54,7 +54,6 @@
           padding: 6px 56px 6px 35px;
           p {
             font-size: 12px;
-            max-width: 106px;
             line-height: 16px;
           }
           svg {
@@ -68,7 +67,7 @@
       }
       &.level3 {
         .label_wrap {
-          padding: 3px 150px 3px 35px;
+          padding: 3px 0px 3px 35px;
           p {
             font-size: 8px;
             line-height: 11px;
@@ -76,6 +75,7 @@
           svg {
             width: 8px;
             height: 8px;
+            margin-right: 150px;
           }
         }
       }
@@ -109,5 +109,15 @@
         row-gap: 0px;
       }
     }
+  }
+}
+.sidebar_background {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  z-index: 997;
+  background: rgba(0, 0, 0, 0.5);
+  &.show {
+    display: none;
   }
 }

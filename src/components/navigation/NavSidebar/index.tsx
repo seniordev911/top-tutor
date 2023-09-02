@@ -17,6 +17,7 @@ interface ICollapseItem {
 
 interface INavSidebar {
   navMenuCollapsed: boolean;
+  setNavMenuCollapsed: (value: boolean) => void;
 }
 
 const CollapseItem: FC<ICollapseItem> = ({ data, deepLevel }) => {
@@ -60,20 +61,31 @@ const CollapseItem: FC<ICollapseItem> = ({ data, deepLevel }) => {
   );
 };
 
-const NavSidebar: FC<INavSidebar> = ({ navMenuCollapsed }) => {
+const NavSidebar: FC<INavSidebar> = ({
+  navMenuCollapsed,
+  setNavMenuCollapsed,
+}) => {
   return (
-    <div
-      className={clsx(styles.nav_side_bar, {
-        [styles.collpased]: navMenuCollapsed === true,
-      })}
-    >
-      <Image src={SidebarLogoImage} alt="logo" />
-      <div className={styles.routes}>
-        {APP_ROUTES.map((item, index) => (
-          <CollapseItem data={item} deepLevel={1} key={index} />
-        ))}
+    <>
+      <div
+        className={clsx(styles.nav_side_bar, {
+          [styles.collpased]: navMenuCollapsed === true,
+        })}
+      >
+        <Image src={SidebarLogoImage} alt="logo" />
+        <div className={styles.routes}>
+          {APP_ROUTES.map((item, index) => (
+            <CollapseItem data={item} deepLevel={1} key={index} />
+          ))}
+        </div>
       </div>
-    </div>
+      <div
+        className={clsx(styles.sidebar_background, {
+          [styles.show]: navMenuCollapsed === true,
+        })}
+        onClick={() => setNavMenuCollapsed(true)}
+      ></div>
+    </>
   );
 };
 
