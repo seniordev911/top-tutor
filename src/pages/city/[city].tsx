@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Head from "next/head";
 
 import MarkerIcons from "@/assets/images/welcome/marker.svg";
 import WelcomeSection from "@/components/composed/WelcomeSection";
@@ -13,7 +14,7 @@ import PopularListSection from "@/components/composed/PopularListSection";
 import UniqueInfoSection from "@/components/composed/UniqueInfoSection";
 import PopularPlaceSection from "@/components/composed/PopularPlaceSection";
 
-const CityPage = () => {
+const CityPage = ({ convertedCity, title, description }) => {
   const uniqueInfo = [
     {
       title: "Information About [City], [State]",
@@ -154,6 +155,10 @@ const CityPage = () => {
   ];
   return (
     <div>
+      <Head>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+      </Head>
       <WelcomeSection
         title="Tutoring In [City], [State]"
         description={
@@ -197,6 +202,21 @@ const CityPage = () => {
       <UniqueInfoSection data={uniqueInfo} />
     </div>
   );
+};
+
+export const getServerSideProps = async (context) => {
+  const { city } = context.params;
+  const convertedCity =
+    city.charAt(0).toUpperCase() + city.slice(1).trim().replace(/-/g, " ");
+  const title = `${convertedCity} Tutors Near Me | In-Person ${convertedCity} Tutoring`;
+  const description = `${convertedCity} tutoring near me, provided by in-person ${convertedCity} experts. Hire local in-person ${convertedCity} tutors near me`;
+  return {
+    props: {
+      convertedCity,
+      title,
+      description,
+    },
+  };
 };
 
 export default CityPage;

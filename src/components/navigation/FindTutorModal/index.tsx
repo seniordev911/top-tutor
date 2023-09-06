@@ -37,6 +37,12 @@ const FindTutorModal = ({}) => {
   const [isLoading, setIsLoading] = useState(false);
   const { publicRuntimeConfig } = getConfig();
 
+  const handleEnterKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      onClickNext();
+    }
+  };
+
   const onClickNext = () => {
     if (pageState === "Name") {
       if (name === "") {
@@ -123,11 +129,24 @@ const FindTutorModal = ({}) => {
         <label>{pageState}</label>
         <div className={styles.input_wrap}>
           {pageState === "Name" ? (
-            <input value={name} onChange={(e) => setName(e.target.value)} />
+            <input
+              value={name}
+              onKeyDown={handleEnterKeyPress}
+              onChange={(e) => setName(e.target.value)}
+            />
           ) : pageState === "Phone Number" ? (
-            <PhoneInput country="US" value={number} onChange={setNumber} />
+            <PhoneInput
+              country="US"
+              value={number}
+              onKeyDown={handleEnterKeyPress}
+              onChange={setNumber}
+            />
           ) : (
-            <input value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input
+              value={email}
+              onKeyDown={handleEnterKeyPress}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           )}
         </div>
         <button

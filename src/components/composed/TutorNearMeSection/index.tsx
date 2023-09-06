@@ -1,8 +1,9 @@
-import React, { FC } from "react";
+import React, { FC, useContext } from "react";
 import Image, { StaticImageData } from "next/image";
 
 import styles from "./index.module.scss";
 
+import { AppContext, AppContextType } from "@/context/AppContext";
 import TutorImage1 from "@/assets/images/tutor/tutor-1.png";
 import TutorImage2 from "@/assets/images/tutor/tutor-2.png";
 import TutorImage3 from "@/assets/images/tutor/tutor-3.png";
@@ -33,6 +34,9 @@ interface ITutorNearMeSection {
 }
 
 const TutorProfileItem: FC<ITutorProfileItem> = ({ data }) => {
+  const { setContactTutorModalOpened } = useContext(
+    AppContext
+  ) as AppContextType;
   const activeStars = [];
   const normalStars = [];
   for (let i = 0; i < data.score; i++) {
@@ -45,7 +49,13 @@ const TutorProfileItem: FC<ITutorProfileItem> = ({ data }) => {
     <div className={styles.tutor_profile_item}>
       <div className={styles.first_line}>
         <Image src={data.photo} alt="tutor" />
-        <button>See More</button>
+        <button
+          onClick={() => {
+            setContactTutorModalOpened(true);
+          }}
+        >
+          See More
+        </button>
       </div>
       <div className={styles.name}>{data.name}</div>
       <span>In-Person</span>

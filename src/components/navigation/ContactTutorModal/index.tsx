@@ -1,4 +1,4 @@
-import React, { FC, useContext } from "react";
+import React, { useContext } from "react";
 import { default as MUIDialog } from "@mui/material/Dialog";
 import Image from "next/image";
 import { AiOutlinePlus } from "react-icons/ai";
@@ -12,24 +12,21 @@ import PersonImage3 from "@/assets/images/modal/person-modal-3.png";
 import PersonImage4 from "@/assets/images/modal/person-modal-4.png";
 import StarImage from "@/assets/images/review/yellow-star.png";
 
-interface IContactTutorModal {
-  open: boolean;
-  setContactTutorModalOpened: (value: boolean) => void;
-}
-
-const ContactTutorModal: FC<IContactTutorModal> = ({
-  open,
-  setContactTutorModalOpened,
-}) => {
-  const { zipcode, subject, test, setFindTutorModalOpened } = useContext(
-    AppContext
-  ) as AppContextType;
+const ContactTutorModal = () => {
+  const {
+    contactTutorModalOpened,
+    zipcode,
+    subject,
+    test,
+    setFindTutorModalOpened,
+    setContactTutorModalOpened,
+  } = useContext(AppContext) as AppContextType;
   const onClose = () => {
     setContactTutorModalOpened(false);
   };
   return (
     <MUIDialog
-      open={open}
+      open={contactTutorModalOpened}
       onClose={onClose}
       className={styles.contact_tutor_modal}
     >

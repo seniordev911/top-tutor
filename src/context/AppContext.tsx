@@ -2,6 +2,7 @@ import { createContext, ReactNode, useState, FC } from "react";
 
 export type AppContextType = {
   findTutorModalOpened: boolean;
+  contactTutorModalOpened: boolean;
   successModalOpened: boolean;
   city: string;
   state: string;
@@ -9,6 +10,7 @@ export type AppContextType = {
   subject: string;
   test: string;
   setFindTutorModalOpened: React.Dispatch<React.SetStateAction<any>> | null;
+  setContactTutorModalOpened: React.Dispatch<React.SetStateAction<any>> | null;
   setCity: React.Dispatch<React.SetStateAction<any>> | null;
   setState: React.Dispatch<React.SetStateAction<any>> | null;
   setZipcode: React.Dispatch<React.SetStateAction<any>> | null;
@@ -26,6 +28,8 @@ export const AppContext = createContext<AppContextType | null>(null);
 const AppProvider: FC<IAppProvider> = ({ children }) => {
   const [findTutorModalOpened, setFindTutorModalOpened] =
     useState<boolean>(false);
+  const [contactTutorModalOpened, setContactTutorModalOpened] =
+    useState<boolean>(false);
   const [successModalOpened, setSuccessModalOpened] = useState<boolean>(false);
   const [city, setCity] = useState<string>("");
   const [state, setState] = useState<string>("");
@@ -37,6 +41,7 @@ const AppProvider: FC<IAppProvider> = ({ children }) => {
     <AppContext.Provider
       value={{
         findTutorModalOpened,
+        contactTutorModalOpened,
         city,
         state,
         zipcode,
@@ -44,6 +49,7 @@ const AppProvider: FC<IAppProvider> = ({ children }) => {
         test,
         successModalOpened,
         setFindTutorModalOpened,
+        setContactTutorModalOpened,
         setCity,
         setState,
         setZipcode,

@@ -208,6 +208,7 @@
           font-size: 18px;
           line-height: 26px;
           color: black;
+          background: white;
           &:focus-within {
             outline: none;
           }
@@ -241,9 +242,6 @@
         :global(.css-t3ipsp-control) {
           border: none !important;
           box-shadow: none;
-        }
-        :global(.css-1hb7zxy-IndicatorsContainer) {
-          display: none;
         }
 
         .between {

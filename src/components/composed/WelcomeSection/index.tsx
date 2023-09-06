@@ -39,11 +39,10 @@ const WelcomeSection: FC<IWelccomeSection> = ({
     setZipcode,
     setSubject,
     setTest,
+    setContactTutorModalOpened,
   } = useContext(AppContext) as AppContextType;
   const router = useRouter();
   const { width } = useWindowSize();
-  const [contactTutorModalOpened, setContactTutorModalOpened] =
-    useState<boolean>(false);
   const [selectedOption, setSelectedOption] = useState(null);
   const onClickFindTutor = () => {
     if (pageType === "home") {
@@ -122,6 +121,7 @@ const WelcomeSection: FC<IWelccomeSection> = ({
       height: "275px",
       paddingTop: "0px",
     }),
+    indicatorsContainer: (styles) => ({ ...styles, display: "none" }),
   };
 
   const selectMobileStyles = {
@@ -149,6 +149,7 @@ const WelcomeSection: FC<IWelccomeSection> = ({
       height: "200px",
       paddingTop: "0px",
     }),
+    indicatorsContainer: (styles) => ({ ...styles, display: "none" }),
   };
 
   return (
@@ -211,10 +212,7 @@ const WelcomeSection: FC<IWelccomeSection> = ({
           </div>
         </div>
       </div>
-      <ContactTutorModal
-        open={contactTutorModalOpened}
-        setContactTutorModalOpened={setContactTutorModalOpened}
-      />
+      <ContactTutorModal />
       <FindTutorModal />
       <SuccessModal />
     </>
