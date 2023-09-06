@@ -57,6 +57,7 @@ const Home = () => {
             and test preparation subjects nationwide. Hire local tutors today!
           </p>
         }
+        pageType="home"
       />
       <UnivercitySection />
       <BenefitSection />

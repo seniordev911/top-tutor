@@ -7,33 +7,37 @@ import styles from "@/styles/App.module.scss";
 import Footer from "../components/navigation/Footer";
 import Header from "../components/navigation/Header";
 import NavSidebar from "../components/navigation/NavSidebar";
+import AppProvider from "@/context/AppContext";
 
 function MyApp({ Component, pageProps }) {
   const [navMenuCollapsed, setNavMenuCollapsed] = useState(true);
+
   return (
     <>
-      <div className={styles.App}>
-        <Head>
-          <link rel="icon" href="/favicon.png" />
-          <style>
-            {`
+      <AppProvider>
+        <div className={styles.App}>
+          <Head>
+            <link rel="icon" href="/favicon.png" />
+            <style>
+              {`
                 body {
                   margin: 0px;
                 }
               `}
-          </style>
-        </Head>
-        <Header
-          navMenuCollapsed={navMenuCollapsed}
-          setNavMenuCollapsed={setNavMenuCollapsed}
-        />
-        <NavSidebar
-          navMenuCollapsed={navMenuCollapsed}
-          setNavMenuCollapsed={setNavMenuCollapsed}
-        />
-        <Component {...pageProps} />
-        <Footer />
-      </div>
+            </style>
+          </Head>
+          <Header
+            navMenuCollapsed={navMenuCollapsed}
+            setNavMenuCollapsed={setNavMenuCollapsed}
+          />
+          <NavSidebar
+            navMenuCollapsed={navMenuCollapsed}
+            setNavMenuCollapsed={setNavMenuCollapsed}
+          />
+          <Component {...pageProps} />
+          <Footer />
+        </div>
+      </AppProvider>
     </>
   );
 }

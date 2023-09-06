@@ -214,10 +214,50 @@
             width: 60px;
           }
         }
+        :global(.css-b62m3t-container) {
+          width: 140px;
+          font-family: $sans-font;
+          font-size: 18px;
+          line-height: 26px;
+          @include mediumMedia {
+            font-size: 14px;
+            width: 100px;
+          }
+          @include extrasmallMedia {
+            width: 60px;
+          }
+        }
+        :global(.css-13cymwt-control) {
+          border: none;
+        }
+        :global(.css-t3ipsp-control) {
+          border: none !important;
+          box-shadow: none;
+        }
+        :global(.css-1hb7zxy-IndicatorsContainer) {
+          display: none;
+        }
         .between {
           width: 0px;
           border: 1px solid #6b747f;
           height: 40px;
+        }
+        .subject_text {
+          display: -webkit-box;
+          -webkit-line-clamp: 1;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          width: 140px;
+          font-family: $sans-font;
+          font-size: 18px;
+          line-height: 26px;
+          @include mediumMedia {
+            font-size: 14px;
+            width: 100px;
+          }
+          @include extrasmallMedia {
+            width: 60px;
+          }
         }
         button {
           width: 144px;

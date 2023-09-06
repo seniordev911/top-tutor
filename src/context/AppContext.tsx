@@ -1,0 +1,60 @@
+import { createContext, ReactNode, useState, FC } from "react";
+
+export type AppContextType = {
+  findTutorModalOpened: boolean;
+  successModalOpened: boolean;
+  city: string;
+  state: string;
+  zipcode: string;
+  subject: string;
+  test: string;
+  setFindTutorModalOpened: React.Dispatch<React.SetStateAction<any>> | null;
+  setCity: React.Dispatch<React.SetStateAction<any>> | null;
+  setState: React.Dispatch<React.SetStateAction<any>> | null;
+  setZipcode: React.Dispatch<React.SetStateAction<any>> | null;
+  setSubject: React.Dispatch<React.SetStateAction<any>> | null;
+  setTest: React.Dispatch<React.SetStateAction<any>> | null;
+  setSuccessModalOpened: React.Dispatch<React.SetStateAction<any>> | null;
+};
+
+interface IAppProvider {
+  children: ReactNode;
+}
+
+export const AppContext = createContext<AppContextType | null>(null);
+
+const AppProvider: FC<IAppProvider> = ({ children }) => {
+  const [findTutorModalOpened, setFindTutorModalOpened] =
+    useState<boolean>(false);
+  const [successModalOpened, setSuccessModalOpened] = useState<boolean>(false);
+  const [city, setCity] = useState<string>("");
+  const [state, setState] = useState<string>("");
+  const [zipcode, setZipcode] = useState<string>("");
+  const [subject, setSubject] = useState<string>("");
+  const [test, setTest] = useState<string>("");
+
+  return (
+    <AppContext.Provider
+      value={{
+        findTutorModalOpened,
+        city,
+        state,
+        zipcode,
+        subject,
+        test,
+        successModalOpened,
+        setFindTutorModalOpened,
+        setCity,
+        setState,
+        setZipcode,
+        setSubject,
+        setTest,
+        setSuccessModalOpened,
+      }}
+    >
+      {children}
+    </AppContext.Provider>
+  );
+};
+
+export default AppProvider;

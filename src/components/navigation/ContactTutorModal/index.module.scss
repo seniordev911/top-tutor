@@ -1,0 +1,101 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.contact_tutor_modal {
+  width: 100%;
+  :global(.MuiDialog-paper) {
+    width: 502px;
+    box-sizing: border-box;
+    margin: 15px;
+    border-radius: 25px;
+    padding: 65px 0px;
+  }
+  .dialog_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: $sans-font;
+    p {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 36px;
+      color: black;
+      text-align: center;
+      margin: 0px;
+      width: 100%;
+      max-width: 350px;
+    }
+    .image_group {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      span {
+        width: 60px !important;
+        margin-left: -23px !important;
+        border-radius: 60px !important;
+        span {
+          margin-left: 0px !important;
+        }
+      }
+      .plus {
+        width: 60px;
+        height: 60px;
+        border-radius: 60px;
+        background-color: #1b1464;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: -23px;
+        z-index: 2;
+        cursor: pointer;
+        svg {
+          font-size: 30px;
+          color: white;
+        }
+      }
+    }
+    .score {
+      margin-top: 20px;
+      display: flex;
+      gap: 6px;
+      span {
+        width: 24px !important;
+      }
+    }
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0px;
+      font-size: 18px;
+      line-height: 26px;
+      text-transform: capitalize;
+      cursor: pointer;
+      height: 40px;
+      border-radius: 40px;
+    }
+    .contact_button {
+      margin-top: 34px;
+      width: 153px;
+      background: #1b1464;
+      border: none;
+      color: white;
+    }
+    label {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 26px;
+      color: black;
+      margin-top: 20px;
+    }
+    .call_button {
+      margin-top: 20px;
+      width: 241px;
+      border: 1px solid #00008e;
+      background-color: white;
+      color: #00008e;
+      font-weight: 600;
+    }
+  }
+}
