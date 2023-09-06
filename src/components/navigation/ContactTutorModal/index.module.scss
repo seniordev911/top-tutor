@@ -3,6 +3,10 @@
 
 .contact_tutor_modal {
   width: 100%;
+  height: 100vh;
+  :global(.MuiModal-backdrop) {
+    height: 100vh;
+  }
   :global(.MuiDialog-paper) {
     width: 502px;
     box-sizing: border-box;

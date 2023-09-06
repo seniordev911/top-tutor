@@ -5,6 +5,11 @@
   position: absolute;
   width: 100%;
   font-family: $sans-font;
+  &.fixed {
+    position: fixed;
+    top: 0;
+    z-index: 900;
+  }
   .nav_bar {
     display: flex;
     justify-content: center;

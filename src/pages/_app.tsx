@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Head from "next/head";
 
 import "@/assets/styles/global.scss";
@@ -9,9 +9,8 @@ import Header from "../components/navigation/Header";
 import NavSidebar from "../components/navigation/NavSidebar";
 import AppProvider from "@/context/AppContext";
 
-function MyApp({ Component, pageProps }) {
+function MyApp({ Component, pageProps }): JSX.Element {
   const [navMenuCollapsed, setNavMenuCollapsed] = useState(true);
-
   return (
     <>
       <AppProvider>
@@ -20,7 +19,7 @@ function MyApp({ Component, pageProps }) {
             <link rel="icon" href="/favicon.png" />
             <meta
               name="viewport"
-              content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+              content="width=device-width, initial-scale=1, user-scalable=no"
             />
             <style>
               {`

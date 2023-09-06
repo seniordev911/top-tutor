@@ -9,6 +9,7 @@ export type AppContextType = {
   zipcode: string;
   subject: string;
   test: string;
+  fixedPostion: boolean;
   setFindTutorModalOpened: React.Dispatch<React.SetStateAction<any>> | null;
   setContactTutorModalOpened: React.Dispatch<React.SetStateAction<any>> | null;
   setCity: React.Dispatch<React.SetStateAction<any>> | null;
@@ -17,6 +18,7 @@ export type AppContextType = {
   setSubject: React.Dispatch<React.SetStateAction<any>> | null;
   setTest: React.Dispatch<React.SetStateAction<any>> | null;
   setSuccessModalOpened: React.Dispatch<React.SetStateAction<any>> | null;
+  setFixedPosition: React.Dispatch<React.SetStateAction<any>> | null;
 };
 
 interface IAppProvider {
@@ -31,6 +33,7 @@ const AppProvider: FC<IAppProvider> = ({ children }) => {
   const [contactTutorModalOpened, setContactTutorModalOpened] =
     useState<boolean>(false);
   const [successModalOpened, setSuccessModalOpened] = useState<boolean>(false);
+  const [fixedPostion, setFixedPosition] = useState<boolean>(false);
   const [city, setCity] = useState<string>("");
   const [state, setState] = useState<string>("");
   const [zipcode, setZipcode] = useState<string>("");
@@ -48,6 +51,7 @@ const AppProvider: FC<IAppProvider> = ({ children }) => {
         subject,
         test,
         successModalOpened,
+        fixedPostion,
         setFindTutorModalOpened,
         setContactTutorModalOpened,
         setCity,
@@ -56,6 +60,7 @@ const AppProvider: FC<IAppProvider> = ({ children }) => {
         setSubject,
         setTest,
         setSuccessModalOpened,
+        setFixedPosition,
       }}
     >
       {children}

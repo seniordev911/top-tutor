@@ -2,6 +2,10 @@
 @import "../../../assets/styles/mixins";
 
 .find_tutor_modal {
+  height: 100vh;
+  :global(.MuiModal-backdrop) {
+    height: 100vh;
+  }
   :global(.MuiDialog-paper) {
     width: 502px;
     margin: 15px;

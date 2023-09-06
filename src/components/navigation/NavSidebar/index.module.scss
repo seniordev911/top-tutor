@@ -7,6 +7,9 @@
   align-items: center;
   justify-content: flex-start;
   position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0px;
   background-color: #1b1464;
   height: 100vh;
   z-index: 999;
@@ -16,7 +19,6 @@
   box-sizing: border-box;
   padding: 58px 0px;
   font-family: $sans-font;
-  left: 0px;
   transition: 0.5s;
   &.collpased {
     left: -230px;
