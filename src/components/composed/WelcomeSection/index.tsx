@@ -5,6 +5,7 @@ import CreatableSelect from "react-select/creatable";
 import axios from "axios";
 import { useRouter } from "next/router";
 import { ToastContainer, toast } from "react-toastify";
+import { useWindowSize } from "usehooks-ts";
 
 import styles from "./index.module.scss";
 
@@ -40,6 +41,7 @@ const WelcomeSection: FC<IWelccomeSection> = ({
     setTest,
   } = useContext(AppContext) as AppContextType;
   const router = useRouter();
+  const { width } = useWindowSize();
   const [contactTutorModalOpened, setContactTutorModalOpened] =
     useState<boolean>(false);
   const [selectedOption, setSelectedOption] = useState(null);
@@ -93,6 +95,60 @@ const WelcomeSection: FC<IWelccomeSection> = ({
         .catch((err) => console.log(err, "error while getting location"));
   }, []);
 
+  const selectStyles = {
+    option: (styles) => ({
+      ...styles,
+      height: "55px",
+      paddingTop: "0px",
+      paddingBottom: "0px",
+      display: "flex",
+      alignItems: "center",
+      boxSizing: "border-box",
+      fontSize: "18px",
+    }),
+    menu: (styles) => ({
+      ...styles,
+      height: "281px",
+      overflow: "hidden",
+      paddingTop: "6px",
+      paddingBottom: "0px",
+      width: "226px",
+    }),
+    menuList: (styles) => ({
+      ...styles,
+      overflow: "hidden",
+      height: "275px",
+      paddingTop: "0px",
+    }),
+  };
+
+  const selectMobileStyles = {
+    option: (styles) => ({
+      ...styles,
+      height: "40px",
+      paddingTop: "5px",
+      paddingBottom: "5px",
+      display: "flex",
+      alignItems: "center",
+      boxSizing: "border-box",
+      fontSize: "12px",
+    }),
+    menu: (styles) => ({
+      ...styles,
+      height: "200px",
+      width: "160px",
+      overflow: "hidden",
+      paddingBottom: "0px",
+      paddingTop: "0px",
+    }),
+    menuList: (styles) => ({
+      ...styles,
+      overflow: "hidden",
+      height: "200px",
+      paddingTop: "0px",
+    }),
+  };
+
   return (
     <>
       <div className={styles.welcome_section}>
@@ -123,6 +179,7 @@ const WelcomeSection: FC<IWelccomeSection> = ({
                   // onInputChange={handleInputChange}
                   value={selectedOption}
                   placeholder="Subject"
+                  styles={width > 600 ? selectStyles : selectMobileStyles}
                 />
               ) : pageType === "subject" ? (
                 <div className={styles.subject_text}>{subject}</div>
