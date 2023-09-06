@@ -11,10 +11,16 @@ import AppProvider from "@/context/AppContext";
 
 function MyApp({ Component, pageProps }): JSX.Element {
   const [navMenuCollapsed, setNavMenuCollapsed] = useState(true);
+  const scrollableDivRef = useRef(null);
+  const scrollToTop = () => {
+    if (scrollableDivRef.current) {
+      scrollableDivRef.current.scrollTop = 0;
+    }
+  };
   return (
     <>
       <AppProvider>
-        <div className={styles.App}>
+        <div className={styles.App} ref={scrollableDivRef}>
           <Head>
             <link rel="icon" href="/favicon.png" />
             <meta
@@ -25,6 +31,9 @@ function MyApp({ Component, pageProps }): JSX.Element {
               {`
                 body {
                   margin: 0px;
+                  position: fixed;
+                  width: 100%;
+                  top: 0;
                 }
               `}
             </style>
@@ -37,7 +46,7 @@ function MyApp({ Component, pageProps }): JSX.Element {
             navMenuCollapsed={navMenuCollapsed}
             setNavMenuCollapsed={setNavMenuCollapsed}
           />
-          <Component {...pageProps} />
+          <Component {...pageProps} scrollToTop={scrollToTop} />
           <Footer />
         </div>
       </AppProvider>

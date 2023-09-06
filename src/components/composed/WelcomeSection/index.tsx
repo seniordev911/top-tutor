@@ -23,12 +23,14 @@ interface IWelccomeSection {
   title: string;
   description: ReactNode;
   pageType?: string;
+  scrollToTop?: () => void;
 }
 
 const WelcomeSection: FC<IWelccomeSection> = ({
   title,
   description,
   pageType,
+  scrollToTop,
 }) => {
   const {
     zipcode,
@@ -56,7 +58,7 @@ const WelcomeSection: FC<IWelccomeSection> = ({
           setSubject(selectedOption.value.name);
           const url = selectedOption.value.name.trim().replace(/ /g, "-");
           router.push(`subject/${url}`);
-          window.scrollTo(0, 0);
+          scrollToTop();
         } else if (selectedOption.value.type === "TEST") {
           setTest(selectedOption.value.name);
           const url = selectedOption.value.name.trim().replace(/ /g, "-");

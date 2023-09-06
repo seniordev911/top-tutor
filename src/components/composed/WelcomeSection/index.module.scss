@@ -2,15 +2,15 @@
 @import "../../../assets/styles/mixins";
 
 .welcome_section_wrap {
-  &.fixed {
-    height: 729px;
-    .welcome_section {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 800;
-    }
-  }
+  // &.fixed {
+  //   height: 729px;
+  //   .welcome_section {
+  //     position: fixed;
+  //     top: 0;
+  //     width: 100%;
+  //     z-index: 800;
+  //   }
+  // }
   .welcome_section {
     display: flex;
     justify-content: center;

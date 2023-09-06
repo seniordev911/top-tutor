@@ -10,7 +10,7 @@ import ReviewsSection from "@/components/composed/ReviewsSection";
 import PopularSubjectSection from "@/components/composed/PopularSubjectSection";
 import LatestBlogSection from "@/components/composed/LatestBlogSection";
 
-const Home = () => {
+const Home = ({ scrollToTop }) => {
   const cities = [
     "Los Angeles, California",
     "San Antonio, Texas",
@@ -58,6 +58,7 @@ const Home = () => {
           </p>
         }
         pageType="home"
+        scrollToTop={scrollToTop}
       />
       <UnivercitySection />
       <BenefitSection />
