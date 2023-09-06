@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import Image from "next/image";
+import Head from "next/head";
 
+import { AppContext, AppContextType } from "@/context/AppContext";
 import WelcomeSection from "@/components/composed/WelcomeSection";
 import MarkerIcons from "@/assets/images/welcome/marker.svg";
 import CallUsSection from "@/components/composed/CallUsSection";
@@ -12,7 +14,8 @@ import ToContactUsSection from "@/components/composed/ToContactUsSection";
 import PopularListSection from "@/components/composed/PopularListSection";
 import UniqueInfoSection from "@/components/composed/UniqueInfoSection";
 
-const TestPage = () => {
+const TestPage = ({ convertedTest, title, description }) => {
+  const { setTest } = useContext(AppContext) as AppContextType;
   const uniqueInfo = [
     {
       title: "What is the [Test] Exam",
@@ -94,8 +97,15 @@ const TestPage = () => {
     "Statistics",
     "Horticulture",
   ];
+  useEffect(() => {
+    setTest(convertedTest);
+  }, []);
   return (
     <div>
+      <Head>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+      </Head>
       <WelcomeSection
         title="[Test] Tutors Near Me"
         description={
@@ -134,10 +144,15 @@ const TestPage = () => {
 
 export const getServerSideProps = async (context) => {
   const { test } = context.params;
-
+  const convertedTest =
+    test.charAt(0).toUpperCase() + test.slice(1).trim().replace(/-/g, " ");
+  const title = `${convertedTest} Tutors Near Me | In-Person ${convertedTest} Tutoring & Test Prep`;
+  const description = `${convertedTest} tutors near me, provided by in-person ${convertedTest} test preparation experts. Hire a local in-person ${convertedTest} tutor near me today`;
   return {
     props: {
-      test,
+      convertedTest,
+      title,
+      description,
     },
   };
 };

@@ -51,10 +51,12 @@ const WelcomeSection: FC<IWelccomeSection> = ({
       if (selectedOption?.value) {
         if (selectedOption.value.type === "SUBJECT") {
           setSubject(selectedOption.value.name);
-          router.push(`subject/${selectedOption.value.name}`);
+          const url = selectedOption.value.name.trim().replace(/ /g, "-");
+          router.push(`subject/${url}`);
         } else if (selectedOption.value.type === "TEST") {
           setTest(selectedOption.value.name);
-          router.push(`test/${selectedOption.value.name}`);
+          const url = selectedOption.value.name.trim().replace(/ /g, "-");
+          router.push(`test/${url}`);
         } else {
           setSubject(selectedOption.value);
           setContactTutorModalOpened(true);

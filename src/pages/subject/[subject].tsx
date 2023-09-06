@@ -14,7 +14,7 @@ import ToContactUsSection from "@/components/composed/ToContactUsSection";
 import PopularListSection from "@/components/composed/PopularListSection";
 import UniqueInfoSection from "@/components/composed/UniqueInfoSection";
 
-const SubjectPage = ({ subject, title, description }) => {
+const SubjectPage = ({ convertedSubject, title, description }) => {
   const { setSubject } = useContext(AppContext) as AppContextType;
   const uniqueInfo = [
     {
@@ -93,7 +93,7 @@ const SubjectPage = ({ subject, title, description }) => {
     "Horticulture",
   ];
   useEffect(() => {
-    setSubject(subject);
+    setSubject(convertedSubject);
   }, []);
   return (
     <div>
@@ -139,11 +139,14 @@ const SubjectPage = ({ subject, title, description }) => {
 
 export const getServerSideProps = async (context) => {
   const { subject } = context.params;
-  const title = `${subject} Tutors Near Me | In-Person ${subject} Tutoring`;
-  const description = `${subject} tutoring near me, provided by in-person ${subject} experts. Hire local in-person ${subject} tutors near me`;
+  const convertedSubject =
+    subject.charAt(0).toUpperCase() +
+    subject.slice(1).trim().replace(/-/g, " ");
+  const title = `${convertedSubject} Tutors Near Me | In-Person ${convertedSubject} Tutoring`;
+  const description = `${convertedSubject} tutoring near me, provided by in-person ${convertedSubject} experts. Hire local in-person ${convertedSubject} tutors near me`;
   return {
     props: {
-      subject,
+      convertedSubject,
       title,
       description,
     },
