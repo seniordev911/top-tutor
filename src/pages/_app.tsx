@@ -18,6 +18,10 @@ function MyApp({ Component, pageProps }) {
         <div className={styles.App}>
           <Head>
             <link rel="icon" href="/favicon.png" />
+            <meta
+              name="viewport"
+              content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+            />
             <style>
               {`
                 body {
