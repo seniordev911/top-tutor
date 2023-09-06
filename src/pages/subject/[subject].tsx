@@ -1,5 +1,6 @@
 import React, { useEffect, useContext } from "react";
 import Image from "next/image";
+import Head from "next/head";
 
 import { AppContext, AppContextType } from "@/context/AppContext";
 import WelcomeSection from "@/components/composed/WelcomeSection";
@@ -13,7 +14,7 @@ import ToContactUsSection from "@/components/composed/ToContactUsSection";
 import PopularListSection from "@/components/composed/PopularListSection";
 import UniqueInfoSection from "@/components/composed/UniqueInfoSection";
 
-const SubjectPage = ({ subject }) => {
+const SubjectPage = ({ subject, title, description }) => {
   const { setSubject } = useContext(AppContext) as AppContextType;
   const uniqueInfo = [
     {
@@ -96,6 +97,10 @@ const SubjectPage = ({ subject }) => {
   }, []);
   return (
     <div>
+      <Head>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+      </Head>
       <WelcomeSection
         title="[Subject] Tutors Near Me"
         description={
@@ -134,10 +139,13 @@ const SubjectPage = ({ subject }) => {
 
 export const getServerSideProps = async (context) => {
   const { subject } = context.params;
-
+  const title = `${subject} Tutors Near Me | In-Person ${subject} Tutoring`;
+  const description = `${subject} tutoring near me, provided by in-person ${subject} experts. Hire local in-person ${subject} tutors near me`;
   return {
     props: {
       subject,
+      title,
+      description,
     },
   };
 };
