@@ -104,12 +104,6 @@ const WelcomeSection: FC<IWelccomeSection> = ({
         .catch((err) => console.log(err, "error while getting location"));
   }, []);
 
-  useEffect(() => {
-    console.log(selectedOption, "selectedOption");
-    if (selectedOption === null) setMenuShow(false);
-    else setMenuShow(true);
-  }, [selectedOption]);
-
   const selectStyles = {
     option: (styles) => ({
       ...styles,
