@@ -36,23 +36,19 @@ const WelcomeSection: FC<IWelccomeSection> = ({
     zipcode,
     subject,
     test,
-    fixedPostion,
     setCity,
     setState,
     setZipcode,
     setSubject,
     setTest,
     setContactTutorModalOpened,
-    setFixedPosition,
   } = useContext(AppContext) as AppContextType;
   const router = useRouter();
   const { width } = useWindowSize();
   const [selectedOption, setSelectedOption] = useState(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [initialTouchY, setInitialTouchY] = useState(0);
+  const [menuShow, setMenuShow] = useState(false);
   const onClickFindTutor = () => {
     if (pageType === "home") {
-      console.log(selectedOption, "selected option");
       if (selectedOption?.value) {
         if (selectedOption.value.type === "SUBJECT") {
           setSubject(selectedOption.value.name);
@@ -82,30 +78,16 @@ const WelcomeSection: FC<IWelccomeSection> = ({
     }
   };
 
+  const handleInputChange = (inputValue) => {
+    if (!!inputValue) setMenuShow(true);
+    else setMenuShow(false);
+  };
+
   const handleChange = (selectedOption, { action }) => {
     setSelectedOption(selectedOption);
     if (action === "create-option") {
-      console.log("New option created:", selectedOption);
       // You can save the new option or perform any other necessary action here.
     }
-  };
-
-  const handleTouchStart = (event) => {
-    setIsDragging(true);
-    setInitialTouchY(event.touches[0].clientY);
-  };
-  const handleTouchMove = (event) => {
-    if (isDragging) {
-      const currentTouchY = event.touches[0].clientY;
-      const newDragLength = currentTouchY - initialTouchY;
-      console.log(newDragLength, "newDragLength");
-      if (newDragLength < -10) {
-        setFixedPosition(false);
-      }
-    }
-  };
-  const handleTouchEnd = () => {
-    setIsDragging(false);
   };
 
   useEffect(() => {
@@ -123,10 +105,10 @@ const WelcomeSection: FC<IWelccomeSection> = ({
   }, []);
 
   useEffect(() => {
-    if (window.scrollY === 0) {
-      setFixedPosition(true);
-    }
-  }, []);
+    console.log(selectedOption, "selectedOption");
+    if (selectedOption === null) setMenuShow(false);
+    else setMenuShow(true);
+  }, [selectedOption]);
 
   const selectStyles = {
     option: (styles) => ({
@@ -146,6 +128,7 @@ const WelcomeSection: FC<IWelccomeSection> = ({
       paddingTop: "6px",
       paddingBottom: "0px",
       width: "226px",
+      zIndex: 9999,
     }),
     menuList: (styles) => ({
       ...styles,
@@ -186,71 +169,62 @@ const WelcomeSection: FC<IWelccomeSection> = ({
 
   return (
     <>
-      <div
-        className={clsx(styles.welcome_section_wrap, {
-          [styles.fixed]: fixedPostion === true,
-        })}
-      >
-        <div
-          className={styles.welcome_section}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-        >
-          <div className={styles.section_inner}>
-            <ToastContainer
-              limit={3}
-              autoClose={5000}
-              hideProgressBar={true}
-              theme="colored"
-            />
-            <div
-              className={clsx(styles.left, {
-                [styles.test_page]: pageType === "test",
-                [styles.subject_page]: pageType === "subject",
-                [styles.city_page]: pageType === "city",
-                [styles.both]: pageType === "both",
-              })}
-            >
-              <h1>{title}</h1>
-              {description}
-              <div className={styles.finding_tutor}>
-                <Image src={bookIcon} alt="subject" />
-                {pageType === "home" ? (
-                  <CreatableSelect
-                    isClearable
-                    options={subject_options}
-                    onChange={handleChange}
-                    // onInputChange={handleInputChange}
-                    value={selectedOption}
-                    placeholder="Subject"
-                    styles={width > 600 ? selectStyles : selectMobileStyles}
-                  />
-                ) : pageType === "subject" ? (
-                  <div className={styles.subject_text}>{subject}</div>
-                ) : pageType === "test" ? (
-                  <div className={styles.subject_text}>{test}</div>
-                ) : (
-                  <></>
-                )}
-                <div className={styles.between}></div>
-                <Image src={LocationIcon} alt="location" />
-                <input
-                  placeholder="Zip Code"
-                  value={zipcode}
-                  disabled={true}
-                  onChange={(e) => setZipcode(e.target.value)}
+      <div className={styles.welcome_section}>
+        <div className={styles.section_inner}>
+          <ToastContainer
+            limit={3}
+            autoClose={5000}
+            hideProgressBar={true}
+            theme="colored"
+          />
+          <div
+            className={clsx(styles.left, {
+              [styles.test_page]: pageType === "test",
+              [styles.subject_page]: pageType === "subject",
+              [styles.city_page]: pageType === "city",
+              [styles.both]: pageType === "both",
+            })}
+          >
+            <h1>{title}</h1>
+            {description}
+            <div className={styles.finding_tutor}>
+              <Image src={bookIcon} alt="subject" />
+              {pageType === "home" ? (
+                <CreatableSelect
+                  isClearable
+                  options={subject_options}
+                  onChange={handleChange}
+                  onInputChange={handleInputChange}
+                  value={selectedOption}
+                  placeholder="Subject"
+                  styles={width > 600 ? selectStyles : selectMobileStyles}
+                  menuIsOpen={menuShow}
+                  menuShouldScrollIntoView={false}
                 />
-                <button onClick={onClickFindTutor}>Find A Tutor</button>
-              </div>
+              ) : pageType === "subject" ? (
+                <div className={styles.subject_text}>{subject}</div>
+              ) : pageType === "test" ? (
+                <div className={styles.subject_text}>{test}</div>
+              ) : (
+                <></>
+              )}
+              <div className={styles.between}></div>
+              <Image src={LocationIcon} alt="location" />
+              <input
+                placeholder="Zip Code"
+                value={zipcode}
+                disabled={true}
+                onChange={(e) => setZipcode(e.target.value)}
+              />
+              <button onClick={onClickFindTutor}>Find A Tutor</button>
             </div>
-            <div className={styles.right}>
-              <div className={styles.welcome_image}>
-                <Image src={WelcomeImage} alt="welcome" />
-              </div>
-              <div className={styles.welcome_mobile_image}>
-                <Image src={WelcomeMobileImag} alt="welcome" />
-              </div>
+          </div>
+          <div className={styles.right}>
+            <div className={styles.welcome_image}>
+              <Image src={WelcomeImage} alt="welcome" />
+            </div>
+            <div className={styles.welcome_mobile_image}>
+              <Image src={WelcomeMobileImag} alt="welcome" />
             </div>
           </div>
         </div>

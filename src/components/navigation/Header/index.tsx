@@ -1,7 +1,6 @@
-import React, { FC, useState, useRef, useContext } from "react";
+import React, { FC, useState, useRef } from "react";
 import { useRouter } from "next/router";
 import Image from "next/image";
-import clsx from "clsx";
 import {
   ControlledMenu,
   MenuItem,
@@ -15,7 +14,6 @@ import "@szhsin/react-menu/dist/transitions/slide.css";
 
 import styles from "./index.module.scss";
 
-import { AppContext, AppContextType } from "@/context/AppContext";
 import LogoImage from "@/assets/images/logo.png";
 import ArrowBottomIcon from "@/assets/images/arrow-bottom.svg";
 import HamburgerIcon from "@/assets/images/hamburger.svg";
@@ -80,11 +78,6 @@ const NavDropdown: FC<INavDropDown> = ({ list }) => {
 
 const Header: FC<IHeader> = ({ navMenuCollapsed, setNavMenuCollapsed }) => {
   const router = useRouter();
-  const [isDragging, setIsDragging] = useState(false);
-  const [initialTouchY, setInitialTouchY] = useState(0);
-  const { fixedPostion, setFixedPosition } = useContext(
-    AppContext
-  ) as AppContextType;
   const subjectRoutes = APP_ROUTES.filter((item) => item.label === "Subject");
   const testRoutes = APP_ROUTES.filter(
     (item) => item.label === "Test Preprations"
@@ -92,29 +85,8 @@ const Header: FC<IHeader> = ({ navMenuCollapsed, setNavMenuCollapsed }) => {
   const cityRoutes = APP_ROUTES.filter(
     (item) => item.label === "Popular Cities"
   );
-  const handleTouchStart = (event) => {
-    setIsDragging(true);
-    setInitialTouchY(event.touches[0].clientY);
-  };
-  const handleTouchMove = (event) => {
-    if (isDragging) {
-      const currentTouchY = event.touches[0].clientY;
-      const newDragLength = currentTouchY - initialTouchY;
-      if (newDragLength < -10) {
-        setFixedPosition(false);
-      }
-    }
-  };
-  const handleTouchEnd = () => {
-    setIsDragging(false);
-  };
   return (
-    <div
-      className={clsx(styles.header, { [styles.fixed]: fixedPostion === true })}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-    >
+    <div className={styles.header}>
       <div className={styles.nav_bar}>
         <div className={styles.nav_bar_inner}>
           <a onClick={() => router.push("/")} className={styles.logo_image}>
