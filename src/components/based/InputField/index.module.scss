@@ -1,0 +1,41 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.input_field {
+  display: flex;
+  input {
+    display: flex;
+    box-sizing: border-box;
+    border-radius: 40px;
+    border: 1px solid #cccccc;
+    background: transparent;
+    height: 64px;
+    width: 100%;
+    padding: 0px 28px;
+    color: var(--Black, #000);
+    font-family: $sans-font;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    @include extrasmallMedia {
+      height: 40px;
+      font-size: 12px;
+      padding: 0px 16px;
+    }
+    &:focus-within {
+      background: rgba(27, 20, 100, 0.05);
+      border: 2px solid #1b1464;
+      outline: none;
+      padding: 0px 27px;
+    }
+    &::placeholder {
+      color: #cccccc;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 26px;
+      @include extrasmallMedia {
+        font-size: 12px;
+      }
+    }
+  }
+}

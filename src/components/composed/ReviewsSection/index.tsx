@@ -33,10 +33,14 @@ const ReviewItem: FC<IReviewItem> = ({ data }) => {
   const activeStars = [];
   const normalStars = [];
   for (let i = 0; i < data.score; i++) {
-    activeStars.push(<Image src={YellowStarIcon} alt="active star" />);
+    activeStars.push(
+      <Image src={YellowStarIcon} alt="active star" key={`active start ${i}`} />
+    );
   }
   for (let i = 0; i < 5 - data.score; i++) {
-    normalStars.push(<Image src={StarIcon} alt="active star" />);
+    normalStars.push(
+      <Image src={StarIcon} alt="normal star" key={`normal start ${i}`} />
+    );
   }
   return (
     <div className={styles.review_item}>

@@ -1,0 +1,78 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.auto_addresss_field {
+  &.hidden_list {
+    :global(.geosuggest__suggests-wrapper) {
+      display: none;
+    }
+  }
+  .address_input_wrap {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    :global(.geosuggest__suggests-wrapper) {
+      position: absolute;
+      top: 70px;
+      width: 100%;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0px 4px 16px -7px rgba(0, 0, 0, 0.25);
+      z-index: 10;
+      @include extrasmallMedia {
+        top: 50px;
+      }
+      ul {
+        padding-left: 0px;
+        margin: 0px;
+        width: 100%;
+        li {
+          height: 50px !important;
+          display: flex;
+          align-items: center;
+          box-sizing: border-box;
+          padding: 10px 20px;
+          font-size: 18px;
+          font-family: $sans-font;
+          @include extrasmallMedia {
+            font-size: 12px;
+          }
+          &:hover {
+            background-color: rgb(222, 235, 255);
+          }
+          &::marker {
+            font-size: 0px;
+          }
+        }
+      }
+    }
+    :global(.geosuggest__input-wrapper) {
+      width: 100%;
+      input {
+        width: 100%;
+        font-size: 18px;
+        border: none;
+        background-color: transparent;
+        border-radius: 40px;
+        border: 1px solid var(--Black, #cccccc);
+        padding: 0px 28px;
+        height: 64px;
+        font-weight: 600;
+        box-sizing: border-box;
+        font-family: $sans-font;
+        @include extrasmallMedia {
+          height: 40px;
+          padding: 0px 16px;
+          font-size: 12px;
+        }
+        &:focus-within {
+          background: rgba(27, 20, 100, 0.05);
+          border: 2px solid #1b1464;
+          outline: none;
+        }
+      }
+    }
+  }
+}

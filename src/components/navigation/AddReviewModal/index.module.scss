@@ -1,0 +1,117 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.add_review_modal {
+  :global(.MuiDialog-paper) {
+    width: 589px;
+    box-sizing: border-box;
+    margin: 15px;
+    border-radius: 25px;
+    padding: 60px 79px;
+    @include extrasmallMedia {
+      padding: 41px 28px;
+    }
+  }
+  .dialog_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--Black, #000);
+    font-family: $sans-font;
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 26px;
+      text-transform: capitalize;
+      margin: 0px;
+      @include extrasmallMedia {
+        font-size: 18px;
+      }
+    }
+    .input_group {
+      margin-top: 16px;
+      @include extrasmallMedia {
+        margin-top: 8px;
+      }
+      label {
+        display: inline-block;
+        margin-top: 24px;
+        font-size: 18px;
+        line-height: 26px;
+        text-transform: capitalize;
+        @include extrasmallMedia {
+          font-size: 12px;
+          margin-top: 12px;
+        }
+      }
+      .input_field {
+        margin-top: 6px;
+        @include extrasmallMedia {
+          margin-top: 3px;
+        }
+        input {
+          height: 40px;
+          @include extrasmallMedia {
+            height: 35px;
+          }
+        }
+      }
+      textarea {
+        width: 100%;
+        border-radius: 20px;
+        border: 1px solid #cccccc;
+        padding: 20px;
+        box-sizing: border-box;
+        height: 197px;
+        margin-top: 6px;
+        resize: none;
+        @include extrasmallMedia {
+          font-size: 12px;
+          height: 100px;
+          padding: 10px;
+          border-radius: 10px;
+        }
+        &:focus-within {
+          background: rgba(27, 20, 100, 0.05);
+          border: 2px solid #1b1464;
+          outline: none;
+          padding: 19px;
+          @include extrasmallMedia {
+            padding: 9px;
+          }
+        }
+      }
+      .score {
+        margin-top: 6px;
+        display: flex;
+        gap: 5px;
+        @include extrasmallMedia {
+          margin-top: 3px;
+        }
+        span {
+          width: 24px !important;
+          height: 24px !important;
+          @include extrasmallMedia {
+            width: 16px !important;
+            height: 16px !important;
+          }
+        }
+      }
+    }
+    .button_wrap {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+      margin-top: 40px;
+      @include extrasmallMedia {
+        margin-top: 20px;
+      }
+      button {
+        height: 40px;
+        @include extrasmallMedia {
+          height: 35px;
+        }
+      }
+    }
+  }
+}

@@ -27,6 +27,7 @@ function MyApp({ Component, pageProps }): JSX.Element {
               name="viewport"
               content="width=device-width, initial-scale=1, user-scalable=no"
             />
+            <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy2MJZ4Lhl_JsXbg-JXlFTPyRthOZv8Fk&libraries=places"></script>
             <style>
               {`
                 body {

@@ -1,0 +1,260 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.profile_page {
+  padding-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  @include extrasmallMedia {
+    padding-top: 35px;
+  }
+  h2 {
+    color: var(--Black, #000);
+    font-family: $mulish-font;
+    font-size: 35px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    text-transform: capitalize;
+    margin: 0px;
+    width: 100%;
+    @include extrasmallMedia {
+      font-size: 24px;
+    }
+  }
+  .photo_input_wrap {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin-top: 56px;
+    @include extrasmallMedia {
+      margin-top: 35px;
+    }
+    span {
+      width: 200px !important;
+      height: 200px !important;
+      cursor: pointer;
+      @include extrasmallMedia {
+        width: 120px !important;
+        height: 120px !important;
+      }
+    }
+    img {
+      width: 200px;
+      height: 200px;
+      border-radius: 100px;
+      cursor: pointer;
+      @include extrasmallMedia {
+        width: 120px;
+        height: 120px;
+      }
+    }
+    button {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-radius: 50px;
+      border: 3px solid white;
+      background-color: #1b1464;
+      bottom: 0px;
+      right: 0px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      @include extrasmallMedia {
+        width: 40px;
+        height: 40px;
+        border: 2px solid white;
+      }
+      span {
+        width: 95% !important;
+        height: 95% !important;
+      }
+    }
+  }
+  .input_group {
+    margin-top: 20px;
+    width: 100%;
+    @include extrasmallMedia {
+      margin-top: 23px;
+    }
+    label {
+      display: inline-block;
+      margin-top: 36px;
+      color: var(--Black, #000);
+      font-family: $sans-font;
+      font-size: 18px;
+      line-height: 26px;
+      @include extrasmallMedia {
+        font-size: 12px;
+        margin-top: 12px;
+      }
+    }
+    .input_field {
+      margin-top: 12px;
+      @include extrasmallMedia {
+        margin-top: 3px;
+      }
+    }
+    textarea {
+      display: flex;
+      width: 100%;
+      margin-top: 12px;
+      padding: 21px 29px;
+      border-radius: 25px;
+      height: 176px;
+      resize: none;
+      font-size: 18px;
+      box-sizing: border-box;
+      border: 1px solid #cccccc;
+      @include extrasmallMedia {
+        font-size: 12px;
+        line-height: 19px;
+        padding: 17px 19px;
+        height: 240px;
+      }
+      &:focus-within {
+        background: rgba(27, 20, 100, 0.05);
+        border: 2px solid #1b1464;
+        outline: none;
+        padding: 20px 28px;
+        @include extrasmallMedia {
+          padding: 16px 18px;
+        }
+      }
+    }
+  }
+  .review_group {
+    margin-top: 36px;
+    width: 100%;
+    @include extrasmallMedia {
+      margin-top: 12px;
+    }
+    .group_header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .left {
+        label {
+          color: var(--Black, #000);
+          font-family: $sans-font;
+          font-size: 18px;
+          line-height: 26px;
+          @include extrasmallMedia {
+            font-size: 12px;
+          }
+        }
+        p {
+          color: #6b747f;
+          font-family: $sans-font;
+          font-size: 15px;
+          font-weight: 600;
+          line-height: 26px;
+          margin: 0px;
+          @include extrasmallMedia {
+            font-size: 10px;
+            line-height: normal;
+            max-width: 180px;
+          }
+        }
+      }
+      .add_reviews_button {
+        height: 40px;
+        padding: 0px 21px;
+        @include extrasmallMedia {
+          height: 35px;
+          font-size: 14px;
+        }
+      }
+    }
+    .reviews {
+      display: flex;
+      flex-direction: column;
+      margin-top: 36px;
+      row-gap: 20px;
+      @include extrasmallMedia {
+        row-gap: 12px;
+        margin-top: 20px;
+      }
+      .review_item {
+        width: 100%;
+        box-sizing: border-box;
+        border-radius: 25px;
+        background: #f9f9f9;
+        padding: 36px;
+        position: relative;
+        @include extrasmallMedia {
+          padding: 24px;
+          border-radius: 20px;
+        }
+        .content {
+          color: var(--Black, #000);
+          font-family: $sans-font;
+          font-size: 16px;
+          @include extrasmallMedia {
+            font-size: 12px;
+          }
+        }
+        .review_footer {
+          display: flex;
+          margin-top: 20px;
+          align-items: center;
+          column-gap: 10px;
+          @include extrasmallMedia {
+            margin-top: 12px;
+          }
+          .score_wrap {
+            display: flex;
+            column-gap: 1px;
+            span {
+              width: 20px !important;
+              height: 20px !important;
+              @include extrasmallMedia {
+                width: 12px !important;
+                height: 12px !important;
+              }
+            }
+          }
+          .name {
+            color: var(--Black, #000);
+            font-family: $sans-font;
+            font-size: 18px;
+            font-weight: 600;
+            @include extrasmallMedia {
+              font-size: 14px;
+            }
+          }
+        }
+        .remove {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          padding: 0px;
+          width: 24px;
+          height: 24px;
+          background-color: transparent;
+          border: none;
+          cursor: pointer;
+          @include extrasmallMedia {
+            width: 20px;
+            height: 20px;
+            top: 8px;
+            right: 8px;
+          }
+        }
+      }
+    }
+  }
+  .button_wrap {
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+    gap: 24px;
+    margin-top: 58px;
+    @include extrasmallMedia {
+      margin-top: 35px;
+      gap: 12px;
+    }
+  }
+}

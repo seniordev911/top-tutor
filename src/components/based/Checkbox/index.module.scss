@@ -1,0 +1,59 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.check_box {
+  display: flex;
+  align-items: center;
+  input {
+    width: 20px;
+    height: 20px;
+    margin: 0px;
+    margin-right: 6px;
+    background-color: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: 1px solid #7687a8;
+    border-radius: 5px;
+    position: relative;
+    @include extrasmallMedia {
+      width: 16px;
+      height: 16px;
+    }
+    &:checked {
+      background-color: #1b1464;
+    }
+    &::before {
+      content: "\2713";
+      position: absolute;
+      top: -0px;
+      left: 4px;
+      width: 8px;
+      height: 8px;
+      background-color: transparent;
+      border-radius: 100%;
+      display: none;
+      font-weight: 700;
+      color: white;
+      @include extrasmallMedia {
+        width: 4px;
+        height: 4px;
+        top: -2px;
+        left: 2.5px;
+      }
+    }
+    &:checked::before {
+      display: block;
+    }
+  }
+  span {
+    color: var(--Black, #000);
+    font-family: $sans-font;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    @include extrasmallMedia {
+      font-size: 10px;
+    }
+  }
+}

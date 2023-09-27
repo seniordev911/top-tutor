@@ -1,0 +1,44 @@
+@use "../../assets/styles/global.scss" as *;
+@import "../../assets/styles/mixins";
+
+.tutor_application_page {
+  display: flex;
+  justify-content: center;
+  .page_inner {
+    width: 850px;
+    padding-top: 188px;
+    @include smallMedia {
+      width: calc(100% - 30px);
+      max-width: 850px;
+      padding-top: 74px;
+    }
+    .step_progress_wrap {
+      display: flex;
+      justify-content: space-between;
+      .step {
+        width: calc((100% - 18px) / 4);
+        .progress_label {
+          font-family: $sans-font;
+          font-size: 16px;
+          line-height: 26px;
+          color: #1b1464;
+          span {
+            @include smallMedia {
+              display: none;
+            }
+          }
+        }
+        .progess_bar {
+          width: 100%;
+          height: 6px;
+          border-radius: 10px;
+          background: #e8e8e8;
+          margin-top: 10px;
+          &.selected {
+            background: #1b1464;
+          }
+        }
+      }
+    }
+  }
+}
