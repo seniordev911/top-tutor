@@ -4,10 +4,10 @@ import TutorApplicationLayout from "@/layout/tutorapplication";
 
 import ExperienceSection from "@/components/composed/TutorApplication/ExperienceSection";
 
-const ExperiencePage = () => {
+const ExperiencePage = ({ scrollToTop }) => {
   return (
     <TutorApplicationLayout>
-      <ExperienceSection />
+      <ExperienceSection scrollToTop={scrollToTop} />
     </TutorApplicationLayout>
   );
 };

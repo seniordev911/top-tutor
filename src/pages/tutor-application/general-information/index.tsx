@@ -3,10 +3,10 @@ import React from "react";
 import TutorApplicationLayout from "@/layout/tutorapplication";
 import GeneralInformationSection from "@/components/composed/TutorApplication/GeneralInformationSection";
 
-const GeneralInformationPage = () => {
+const GeneralInformationPage = ({ scrollToTop }) => {
   return (
     <TutorApplicationLayout>
-      <GeneralInformationSection />
+      <GeneralInformationSection scrollToTop={scrollToTop} />
     </TutorApplicationLayout>
   );
 };

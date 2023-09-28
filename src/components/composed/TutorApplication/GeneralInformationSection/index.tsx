@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from "react";
+import React, { useState, useContext, useEffect, FC } from "react";
 import { useRouter } from "next/router";
 import { ToastContainer, toast } from "react-toastify";
 import isEmail from "validator/lib/isEmail";
@@ -12,7 +12,13 @@ import InputField from "@/components/based/InputField";
 import Button from "@/components/based/Button";
 import AutoAddressInputField from "@/components/based/AutoAddressInputField";
 
-const GeneralInformationSection = () => {
+interface IGeneralInformationSection {
+  scrollToTop: () => void;
+}
+
+const GeneralInformationSection: FC<IGeneralInformationSection> = ({
+  scrollToTop,
+}) => {
   const router = useRouter();
   const [newTutorData, setNewTutorData] = useSessionStorage("new-tutor", {
     firstName: "",
@@ -56,6 +62,7 @@ const GeneralInformationSection = () => {
         theme: "colored",
       });
     } else {
+      scrollToTop();
       router.push("/tutor-application/tutoring-experience");
     }
   };

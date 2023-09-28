@@ -33,6 +33,10 @@ interface IReviewItem {
   removeReview: (value: number) => void;
 }
 
+interface IProfileSection {
+  scrollToTop: () => void;
+}
+
 const ReviewItem: FC<IReviewItem> = ({ data, index, removeReview }) => {
   const activeStars = [];
   const normalStars = [];
@@ -65,7 +69,7 @@ const ReviewItem: FC<IReviewItem> = ({ data, index, removeReview }) => {
   );
 };
 
-const ProfileSection = () => {
+const ProfileSection: FC<IProfileSection> = ({ scrollToTop }) => {
   const router = useRouter();
   const { publicRuntimeConfig } = getConfig();
   const [newTutorData, setNewTutorData] = useSessionStorage(
@@ -126,6 +130,7 @@ const ProfileSection = () => {
           setSendImageData(null);
           setNewTutorData(undefined);
           router.push("/tutor-application/complete");
+          scrollToTop();
         })
         .catch((err) => {
           console.log(err, "err");
@@ -222,7 +227,10 @@ const ProfileSection = () => {
       <div className={styles.button_wrap}>
         <Button
           theme="white"
-          onClick={() => router.push("/tutor-application/subjects")}
+          onClick={() => {
+            router.push("/tutor-application/subjects");
+            scrollToTop();
+          }}
         >
           <Image src={ArrowLeftIcon} />
           Back

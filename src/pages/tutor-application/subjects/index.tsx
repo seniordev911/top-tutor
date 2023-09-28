@@ -3,10 +3,10 @@ import React from "react";
 import TutorApplicationLayout from "@/layout/tutorapplication";
 import SubjectSection from "@/components/composed/TutorApplication/SubjectsSection";
 
-const SubjectPage = () => {
+const SubjectPage = ({ scrollToTop }) => {
   return (
     <TutorApplicationLayout>
-      <SubjectSection />
+      <SubjectSection scrollToTop={scrollToTop} />
     </TutorApplicationLayout>
   );
 };

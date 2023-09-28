@@ -16,6 +16,10 @@ interface ISubjectField {
   setValue: (value: string[]) => void;
 }
 
+interface ISubjectSection {
+  scrollToTop: () => void;
+}
+
 const SubjectField: FC<ISubjectField> = ({ item, value, setValue }) => {
   const [selected, setSelected] = useState(false);
   const handleClick = () => {
@@ -53,7 +57,7 @@ const SubjectField: FC<ISubjectField> = ({ item, value, setValue }) => {
   );
 };
 
-const SubjectSection = () => {
+const SubjectSection: FC<ISubjectSection> = ({ scrollToTop }) => {
   const router = useRouter();
   const [newTutorData, setNewTutorData] = useSessionStorage(
     "new-tutor",
@@ -402,12 +406,20 @@ const SubjectSection = () => {
       <div className={styles.button_wrap}>
         <Button
           theme="white"
-          onClick={() => router.push("/tutor-application/tutoring-experience")}
+          onClick={() => {
+            router.push("/tutor-application/tutoring-experience");
+            scrollToTop();
+          }}
         >
           <Image src={ArrowLeftIcon} />
           Back
         </Button>
-        <Button onClick={() => router.push("/tutor-application/profile")}>
+        <Button
+          onClick={() => {
+            router.push("/tutor-application/profile");
+            scrollToTop();
+          }}
+        >
           Next Step
         </Button>
       </div>

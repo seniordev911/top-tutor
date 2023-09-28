@@ -8,6 +8,7 @@ interface IAutoAddressInputField {
   className: string;
   value: string;
   disabled?: boolean;
+  type?: string;
   setValue: (value: string) => void;
 }
 
@@ -15,6 +16,7 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
   className,
   value,
   disabled,
+  type,
   setValue,
 }) => {
   const [hiddenlist, setHiddenList] = useState(false);
@@ -30,6 +32,7 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
     setInputValue(value);
     setHiddenList(false);
   };
+
   return (
     <div
       className={clsx(styles.auto_addresss_field, className, {
@@ -42,11 +45,13 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
         country="US"
         ignoreTab={true}
         className={styles.address_input_wrap}
+        types={type === "college" ? ["university"] : []}
         highlightMatch={false}
         onChange={onInputChange}
         value={inputValue}
         initialValue={value}
         disabled={disabled}
+        ariaExpanded={false}
       />
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, FC } from "react";
 import ReactSlider from "react-slider";
 import Image from "next/image";
 import { useRouter } from "next/router";
@@ -12,10 +12,15 @@ import styles from "./index.module.scss";
 import CheckBox from "@/components/based/Checkbox";
 import InputField from "@/components/based/InputField";
 import Button from "@/components/based/Button";
+import AutoAddressInputField from "@/components/based/AutoAddressInputField";
 
 import ArrowLeftIcon from "@/assets/images/tutor-application/arrow-left.svg";
 
-const ExperienceSection = () => {
+interface IExperienceSection {
+  scrollToTop: () => void;
+}
+
+const ExperienceSection: FC<IExperienceSection> = ({ scrollToTop }) => {
   const router = useRouter();
   const [newTutorData, setNewTutorData] = useSessionStorage(
     "new-tutor",
@@ -64,6 +69,7 @@ const ExperienceSection = () => {
       });
     } else {
       router.push("/tutor-application/subjects");
+      scrollToTop();
     }
   };
 
@@ -90,6 +96,8 @@ const ExperienceSection = () => {
     agreeOnlineTutoring,
   ]);
 
+  console.log(wentCollege, "wentCollege");
+
   return (
     <div className={styles.toturing_experience}>
       <ToastContainer
@@ -108,15 +116,17 @@ const ExperienceSection = () => {
           <CheckBox label="No" value={wentCollege} setValue={setWentCollege} />
         </div>
         <NoSSR>
-          <InputField
-            className={styles.input_field}
-            placeholder="Enter your College name"
-            value={college}
-            setValue={setCollege}
-            disabled={!wentCollege}
-          />
+          {wentCollege ? (
+            <AutoAddressInputField
+              className={styles.address_input_field}
+              value={college}
+              setValue={setCollege}
+              type="college"
+            />
+          ) : (
+            <></>
+          )}
         </NoSSR>
-
         <label>What was your average GPA?</label>
         <InputField
           className={styles.input_field}
@@ -129,13 +139,16 @@ const ExperienceSection = () => {
           <CheckBox label="No" value={takeSat} setValue={setTakeSat} />
         </div>
         <NoSSR>
-          <InputField
-            className={styles.input_field}
-            placeholder="Enter your Scores"
-            value={satScore}
-            setValue={setSatScore}
-            disabled={!takeSat}
-          />
+          {takeSat ? (
+            <InputField
+              className={styles.input_field}
+              placeholder="Enter your Scores"
+              value={satScore}
+              setValue={setSatScore}
+            />
+          ) : (
+            <></>
+          )}
         </NoSSR>
         <label>How many years of Tutoring experience do you have?</label>
         <div className={styles.experience_wrap}>
@@ -162,7 +175,7 @@ const ExperienceSection = () => {
             setValue={setAgreePersonTutoring}
           />
         </div>
-        <label>Are you interested in in Online Tutoring?</label>
+        <label>Are you interested in Online Tutoring?</label>
         <div className={styles.checkbox_group}>
           <CheckBox
             label="Yes"
@@ -179,7 +192,10 @@ const ExperienceSection = () => {
       <div className={styles.button_wrap}>
         <Button
           theme="white"
-          onClick={() => router.push("/tutor-application/general-information")}
+          onClick={() => {
+            router.push("/tutor-application/general-information");
+            scrollToTop();
+          }}
         >
           <Image src={ArrowLeftIcon} />
           Back
