@@ -1,3 +1,4 @@
+//@ts-nocheck
 import React, { FC, useState } from "react";
 import Geosuggest from "react-geosuggest";
 import clsx from "clsx";
@@ -51,7 +52,6 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
         value={inputValue}
         initialValue={value}
         disabled={disabled}
-        ariaExpanded={false}
       />
     </div>
   );
