@@ -23,7 +23,7 @@
     margin-top: 40px;
     font-family: $sans-font;
     overflow-x: auto;
-    padding: 3px 0px 20px 0px;
+    padding: 3px 0px 40px 0px;
     @include smallMedia {
       margin-top: 34px;
     }
@@ -42,26 +42,20 @@
         font-size: 12px;
         min-width: 680px;
       }
-      .name {
-        width: 14%;
-      }
       .student {
-        width: 12.6%;
+        width: 17.3%;
       }
       .date {
-        width: 11.7%;
+        width: 16.4%;
       }
       .subject {
-        width: 16.9%;
+        width: 21.6%;
       }
       .time_in {
-        width: 9%;
+        width: 13.7%;
       }
       .time_out {
-        width: 10.2%;
-      }
-      .tutor_pay {
-        width: 10.5%;
+        width: 16.2%;
       }
     }
     .tbody {
@@ -94,35 +88,30 @@
           height: 48px;
           font-size: 10px;
         }
-        .name {
-          width: 14%;
-        }
+
         .student {
-          width: 12.6%;
+          width: 17.3%;
         }
         .date {
-          width: 11.7%;
+          width: 16.4%;
         }
         .subject {
-          width: 16.9%;
+          width: 21.6%;
         }
         .time_in {
-          width: 9%;
+          width: 13.7%;
           padding-left: 0.9%;
           box-sizing: border-box;
         }
         .time_out {
-          width: 10.2%;
+          width: 16.2%;
           padding-left: 1.5%;
           box-sizing: border-box;
         }
         .tutor_pay {
-          width: 10.5%;
-          padding-left: 2.2%;
-          box-sizing: border-box;
-        }
-        .student_charge {
           width: 13%;
+          padding-left: 2%;
+          box-sizing: border-box;
         }
         button {
           background-color: transparent;

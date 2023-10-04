@@ -41,7 +41,8 @@ function MyApp({ Component, pageProps }): JSX.Element {
               `}
             </style>
           </Head>
-          {route.pathname.includes("/tutorpanel") ? (
+          {route.pathname.includes("/tutorpanel") ||
+          route.pathname.includes("/studentpanel") ? (
             <Component {...pageProps} scrollToTop={scrollToTop} />
           ) : (
             <>

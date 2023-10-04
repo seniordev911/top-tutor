@@ -113,7 +113,7 @@
     margin-top: 40px;
     font-family: $sans-font;
     overflow-x: auto;
-    padding: 3px 0px;
+    padding: 3px 0px 80px 0px;
     @include smallMedia {
       margin-top: 30px;
     }
@@ -127,7 +127,6 @@
       font-size: 16px;
       color: #6b747f;
       min-width: 680px;
-      //   padding: 0px 3px;
       @include smallMedia {
         height: 40px;
         font-size: 12px;

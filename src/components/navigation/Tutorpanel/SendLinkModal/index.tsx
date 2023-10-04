@@ -20,7 +20,7 @@ const SendLinkModal: FC<ISendLinkModal> = ({ open, setOpen }) => {
         <h2>Send Link</h2>
         <p>
           Send <span>"Ethan Smith"</span> a link to join this online session to
-          Phone number <span>(555) 987-6543</span> and Email
+          Phone number <span>(555) 987-6543</span> and Email{" "}
           <span>ethan.smith@example.com</span>
         </p>
         <div className={styles.button_wrap}>

@@ -6,15 +6,15 @@ import styles from "./index.module.scss";
 
 import Button from "@/components/based/Button";
 import IconDropdown, { Option } from "@/components/based/IconDropdown";
+import LoginHoursModal from "@/components/navigation/Tutorpanel/LoginHoursModal";
+import StudentsForOnlineSessionModal from "@/components/navigation/Tutorpanel/StudentsForOnlineSesstionModal";
+import SendLinkModal from "@/components/navigation/Tutorpanel/SendLinkModal";
 
 import PersonImage from "@/assets/images/tutorpanel/dashboard/person.png";
 import WelcomeBackImage from "@/assets/images/tutorpanel/dashboard/welcome-back.png";
 import EditIcon from "@/assets/images/tutorpanel/edit.svg";
 import DeleteIcon from "@/assets/images/tutorpanel/delete.svg";
 import ThreeDotIcon from "@/assets/images/tutorpanel/three-dot.svg";
-import LoginHoursModal from "@/components/navigation/Tutorpanel/LoginHoursModal";
-import StudentsForOnlineSessionModal from "@/components/navigation/Tutorpanel/StudentsForOnlineSesstionModal";
-import SendLinkModal from "@/components/navigation/Tutorpanel/SendLinkModal";
 
 interface IData {
   _id?: string;

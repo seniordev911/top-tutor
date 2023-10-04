@@ -22,8 +22,27 @@ import TimesheetSelectedIcon from "@/assets/images/tutorpanel/sidebar/timesheet-
 import PaidIcon from "@/assets/images/tutorpanel/sidebar/paid.svg";
 import PaidSelectedIcon from "@/assets/images/tutorpanel/sidebar/paid-selected.svg";
 
+const RouteItem = ({ item }) => {
+  const route = useRouter();
+  return (
+    <a
+      onClick={() => route.push(item.path)}
+      className={clsx({
+        [styles.selected]: route.pathname === item.path,
+      })}
+    >
+      {route.pathname === item.path ? (
+        <Image src={item.selectedIcon} />
+      ) : (
+        <Image src={item.icon} />
+      )}
+      <label>{item.label}</label>
+    </a>
+  );
+};
+
 const Sidebar = () => {
-  const routes = [
+  const tutorPanelRoutes = [
     {
       path: "/tutorpanel/dashboard",
       label: "Dashboard",
@@ -55,11 +74,24 @@ const Sidebar = () => {
       selectedIcon: PaidSelectedIcon,
     },
   ];
+  const studentPanelRoutes = [
+    {
+      path: "/studentpanel/dashboard",
+      label: "Dashboard",
+      icon: DashboardIcon,
+      selectedIcon: DashboardSelectedIcon,
+    },
+    {
+      path: "/studentpanel/timesheets",
+      label: "Timesheets",
+      icon: TimesheetIcon,
+      selectedIcon: TimesheetSelectedIcon,
+    },
+  ];
   const { sidebarCollapsed, setSidebarCollapsed } = useContext(
     TutorPanelContext
   ) as TutorPanelContextType;
   const route = useRouter();
-  console.log(route.pathname, "path name");
   return (
     <>
       <div
@@ -71,22 +103,13 @@ const Sidebar = () => {
           <Image src={LogoImage} />
         </div>
         <div className={styles.links}>
-          {routes.map((item, index) => (
-            <a
-              onClick={() => route.push(item.path)}
-              key={index}
-              className={clsx({
-                [styles.selected]: route.pathname === item.path,
-              })}
-            >
-              {route.pathname === item.path ? (
-                <Image src={item.selectedIcon} />
-              ) : (
-                <Image src={item.icon} />
-              )}
-              <label>{item.label}</label>
-            </a>
-          ))}
+          {route.pathname.includes("/tutorpanel")
+            ? tutorPanelRoutes.map((item, index) => (
+                <RouteItem item={item} key={index} />
+              ))
+            : studentPanelRoutes.map((item, index) => (
+                <RouteItem item={item} key={index} />
+              ))}
         </div>
         <div className={styles.footerImage}>
           <Image src={FooterImage} />
