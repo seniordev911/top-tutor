@@ -1,5 +1,6 @@
 import React, { useState, useRef } from "react";
 import Head from "next/head";
+import { useRouter } from "next/router";
 
 import "@/assets/styles/global.scss";
 import styles from "@/styles/App.module.scss";
@@ -12,6 +13,7 @@ import AppProvider from "@/context/AppContext";
 function MyApp({ Component, pageProps }): JSX.Element {
   const [navMenuCollapsed, setNavMenuCollapsed] = useState(true);
   const scrollableDivRef = useRef(null);
+  const route = useRouter();
   const scrollToTop = () => {
     if (scrollableDivRef.current) {
       scrollableDivRef.current.scrollTop = 0;
@@ -39,16 +41,22 @@ function MyApp({ Component, pageProps }): JSX.Element {
               `}
             </style>
           </Head>
-          <Header
-            navMenuCollapsed={navMenuCollapsed}
-            setNavMenuCollapsed={setNavMenuCollapsed}
-          />
-          <NavSidebar
-            navMenuCollapsed={navMenuCollapsed}
-            setNavMenuCollapsed={setNavMenuCollapsed}
-          />
-          <Component {...pageProps} scrollToTop={scrollToTop} />
-          <Footer />
+          {route.pathname.includes("/tutorpanel") ? (
+            <Component {...pageProps} scrollToTop={scrollToTop} />
+          ) : (
+            <>
+              <Header
+                navMenuCollapsed={navMenuCollapsed}
+                setNavMenuCollapsed={setNavMenuCollapsed}
+              />
+              <NavSidebar
+                navMenuCollapsed={navMenuCollapsed}
+                setNavMenuCollapsed={setNavMenuCollapsed}
+              />
+              <Component {...pageProps} scrollToTop={scrollToTop} />
+              <Footer />
+            </>
+          )}
         </div>
       </AppProvider>
     </>

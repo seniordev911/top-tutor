@@ -1,0 +1,103 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.select_student_modal {
+  :global(.MuiDialog-paper) {
+    width: 764px;
+    max-width: 764px;
+    box-sizing: border-box;
+    margin: 15px;
+    border-radius: 25px;
+    padding: 34px 62px 57px 62px;
+    @include extrasmallMedia {
+      padding: 23px 21px 36px 23px;
+    }
+  }
+  .dialog_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--Black, #000);
+    font-family: $sans-font;
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 26px;
+      text-transform: capitalize;
+      margin: 0px;
+      @include extrasmallMedia {
+        font-size: 16px;
+      }
+    }
+    .students {
+      display: flex;
+      flex-direction: column;
+      margin-top: 50px;
+      width: 100%;
+      row-gap: 20px;
+      @include extrasmallMedia {
+        margin-top: 37px;
+      }
+      .studet_row {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--Black, #000);
+        font-family: $sans-font;
+        font-size: 14px;
+        @include extrasmallMedia {
+          font-size: 10px;
+        }
+        .name {
+          font-weight: 600;
+          width: 22.8%;
+          @include extrasmallMedia {
+            width: 26.1%;
+          }
+        }
+        .phone_number {
+          width: 24.5%;
+          @include extrasmallMedia {
+            width: 25.8%;
+          }
+        }
+        .grade {
+          width: 12.6%;
+          @include extrasmallMedia {
+            width: 10.8%;
+          }
+        }
+        .subjects {
+          width: 24.6%;
+          @include extrasmallMedia {
+            width: 30%;
+          }
+        }
+        button {
+          height: 40px;
+          padding: 0px 28px;
+          @include extrasmallMedia {
+            width: 22px;
+            height: 22px;
+            padding: 0px;
+          }
+          span {
+            display: none !important;
+            @include extrasmallMedia {
+              display: initial !important;
+              width: 22px !important;
+              height: 22px !important;
+              margin-right: 0px !important;
+            }
+          }
+          label {
+            @include extrasmallMedia {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}

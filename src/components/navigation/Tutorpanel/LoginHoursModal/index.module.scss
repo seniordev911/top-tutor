@@ -1,0 +1,164 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.login_hours_modal {
+  :global(.MuiDialog-paper) {
+    width: 589px;
+    box-sizing: border-box;
+    margin: 15px;
+    border-radius: 25px;
+    padding: 60px 79px;
+    @include extrasmallMedia {
+      padding: 23px 13px 32px 18px;
+    }
+  }
+  .dialog_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--Black, #000);
+    font-family: $sans-font;
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 26px;
+      text-transform: capitalize;
+      margin: 0px;
+      margin-bottom: 40px;
+      @include extrasmallMedia {
+        font-size: 16px;
+        margin-bottom: 23px;
+      }
+    }
+    label {
+      width: 100%;
+      color: var(--Black, #000);
+      font-family: $sans-font;
+      font-size: 18px;
+      line-height: 26px;
+      text-transform: capitalize;
+      @include extrasmallMedia {
+        font-size: 12px;
+      }
+    }
+    .inputFiled {
+      width: 100%;
+      margin-top: 6px;
+      input {
+        height: 40px;
+        @include extrasmallMedia {
+          height: 30px;
+        }
+      }
+    }
+    .time_input_group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      width: 100%;
+      .date_wrap {
+        width: calc((100% - 48px) / 3);
+        @include extrasmallMedia {
+          width: calc((100% - 26px) / 3);
+        }
+        .date_picker {
+          margin-top: 6px;
+          width: 100%;
+          @include extrasmallMedia {
+            margin-top: 12px;
+          }
+          input {
+            @include extrasmallMedia {
+              font-size: 12px;
+            }
+            &:focus-within {
+              outline: none;
+            }
+          }
+          :global(.react-date-picker__wrapper) {
+            border-radius: 20px;
+            border: 1px solid #6b747f;
+            height: 40px;
+            width: 100%;
+            padding: 0px 13px;
+            font-family: $sans-font;
+            @include extrasmallMedia {
+              height: 30px;
+            }
+          }
+          :global(.react-date-picker__calendar-button) {
+            display: none;
+          }
+          :global(.react-date-picker__clear-button) {
+            display: none;
+          }
+          :global(.react-date-picker__calendar) {
+            display: none;
+          }
+        }
+        .time_picker {
+          margin-top: 6px;
+          width: 100%;
+          @include extrasmallMedia {
+            margin-top: 12px;
+          }
+          span {
+            @include extrasmallMedia {
+              font-size: 12px;
+            }
+          }
+          input {
+            @include extrasmallMedia {
+              font-size: 12px;
+            }
+            &:focus-within {
+              outline: none;
+            }
+          }
+          select {
+            @include extrasmallMedia {
+              font-size: 12px;
+            }
+            &:focus-visible {
+              outline: none;
+            }
+          }
+          :global(.react-time-picker__wrapper) {
+            border-radius: 20px;
+            border: 1px solid #6b747f;
+            height: 40px;
+            width: 100%;
+            padding: 0px 5px;
+            font-family: $sans-font;
+            @include extrasmallMedia {
+              height: 30px;
+              padding: 0px;
+            }
+          }
+          :global(.react-time-picker__clear-button) {
+            display: none;
+          }
+          :global(.react-time-picker__clock-button) {
+            display: none;
+          }
+          :global(.react-time-picker__clock) {
+            display: none;
+          }
+        }
+      }
+    }
+    .button_wrap {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+      margin-top: 40px;
+      @include extrasmallMedia {
+        margin-top: 33px;
+      }
+      button {
+        height: 40px;
+        padding: 0px 23px;
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.send_link_modal {
+  :global(.MuiDialog-paper) {
+    width: 669px;
+    max-width: 669px;
+    box-sizing: border-box;
+    margin: 15px;
+    border-radius: 25px;
+    padding: 34px 42px 47px 42px;
+    @include extrasmallMedia {
+      padding: 23px 22px 24px 20px;
+    }
+  }
+  .dialog_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--Black, #000);
+    font-family: $sans-font;
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 26px;
+      text-transform: capitalize;
+      margin: 0px;
+      @include extrasmallMedia {
+        font-size: 16px;
+      }
+    }
+    p {
+      color: var(--Black, #000);
+      font-family: $sans-font;
+      font-size: 18px;
+      line-height: 26px;
+      margin-top: 40px;
+      margin-bottom: 0px;
+      @include extrasmallMedia {
+        margin-top: 30px;
+        font-size: 12px;
+        line-height: 20px;
+      }
+      span {
+        font-weight: 600;
+      }
+    }
+    .button_wrap {
+      display: flex;
+      justify-content: flex-end;
+      column-gap: 12px;
+      width: 100%;
+      margin-top: 40px;
+      @include extrasmallMedia {
+        margin-top: 30px;
+      }
+      button {
+        height: 40px;
+        padding: 0px 35px;
+        @include extrasmallMedia {
+          height: 30px;
+          padding: 0px 25px;
+        }
+      }
+    }
+  }
+}

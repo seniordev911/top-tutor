@@ -1,0 +1,85 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.get_paid_section {
+  padding: 0px 37px 50px 37px;
+  margin-top: 50px;
+  @include smallMedia {
+    padding: 0px 16px 30px 16px;
+  }
+  h2 {
+    color: var(--Black, #000);
+    font-family: $mulish-font;
+    font-size: 35px;
+    font-weight: 700;
+    @include smallMedia {
+      font-size: 18px;
+    }
+  }
+  p {
+    color: var(--Black, #000);
+    font-family: $mulish-font;
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 45px;
+    @include smallMedia {
+      font-size: 16px;
+      margin-top: 24px;
+      font-weight: 600;
+    }
+  }
+  .input_group {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    row-gap: 20px;
+    @include smallMedia {
+      margin-top: 30px;
+    }
+    .input_item {
+      width: calc((100% - 20px) / 2);
+      @include smallMedia {
+        width: 100%;
+      }
+      label {
+        color: var(--Black, #000);
+        font-family: $sans-font;
+        font-size: 18px;
+        line-height: 26px;
+        @include smallMedia {
+          font-size: 12px;
+        }
+      }
+      .input_field {
+        width: 100%;
+        margin-top: 12px;
+        input {
+          @include smallMedia {
+            height: 40px;
+            font-size: 12px;
+          }
+        }
+      }
+    }
+  }
+  .button_group {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    column-gap: 20px;
+    @include smallMedia {
+      margin-top: 40px;
+      column-gap: 12px;
+    }
+    button {
+      padding: 0px 63px;
+      @include smallMedia {
+        height: 30px;
+        padding: 0px;
+        width: 83px;
+        font-size: 12px;
+      }
+    }
+  }
+}

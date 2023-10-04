@@ -27,6 +27,9 @@
       border: 2px solid #1b1464;
       outline: none;
       padding: 0px 27px;
+      @include extrasmallMedia {
+        padding: 0px 15px;
+      }
     }
     &::placeholder {
       color: #cccccc;

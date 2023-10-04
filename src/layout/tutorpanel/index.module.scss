@@ -1,0 +1,12 @@
+@use "../../assets/styles/global.scss" as *;
+@import "../../assets/styles/mixins";
+
+.tutorpanel_layout {
+  display: flex;
+  .main {
+    width: calc(100% - 240px);
+    @include smallMedia {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,85 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.sidebar {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  min-height: 100vh;
+  background: #1b1464;
+  padding-top: 18px;
+  position: relative;
+  font-family: $sans-font;
+  box-sizing: border-box;
+  transition: 0.5s;
+  @include smallMedia {
+    position: fixed;
+    left: 0px;
+    z-index: 998;
+    width: 230px;
+    padding-top: 58px;
+    &.collapsed {
+      left: -230px;
+    }
+  }
+  .logo_image {
+    width: 145px;
+    @include smallMedia {
+      width: 121px;
+    }
+  }
+  .links {
+    margin-top: 55px;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    row-gap: 8px;
+    @include smallMedia {
+      margin-top: 33px;
+    }
+    a {
+      display: flex;
+      padding: 8px 0px 8px 31px;
+      cursor: pointer;
+      text-decoration: none;
+      &.selected {
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.2) 0.06%,
+          rgba(255, 255, 255, 0) 99.95%
+        );
+      }
+      span {
+        width: 24px !important;
+        height: 24px !important;
+        margin-right: 12px !important;
+      }
+      label {
+        font-size: 18px;
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+      }
+    }
+  }
+  .footerImage {
+    position: absolute;
+    bottom: 71px;
+    width: 185px;
+    @include smallMedia {
+      bottom: 21px;
+    }
+  }
+}
+.sidebar_background {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  z-index: 997;
+  background: rgba(0, 0, 0, 0.5);
+  &.show {
+    display: none;
+  }
+}
