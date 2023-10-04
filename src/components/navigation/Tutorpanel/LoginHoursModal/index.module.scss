@@ -75,6 +75,11 @@
               outline: none;
             }
           }
+          span {
+            @include extrasmallMedia {
+              font-size: 12px;
+            }
+          }
           :global(.react-date-picker__wrapper) {
             border-radius: 20px;
             border: 1px solid #6b747f;
@@ -132,7 +137,7 @@
             font-family: $sans-font;
             @include extrasmallMedia {
               height: 30px;
-              padding: 0px;
+              padding: 0px 10px;
             }
           }
           :global(.react-time-picker__clear-button) {

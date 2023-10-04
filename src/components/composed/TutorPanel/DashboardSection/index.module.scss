@@ -5,7 +5,7 @@
   padding: 0px 37px 85px 37px;
   margin-top: 50px;
   @include smallMedia {
-    padding: 0px 16px 60px 16px;
+    padding: 0px 16px 140px 16px;
     margin-top: 24px;
   }
   .welcome {
@@ -113,7 +113,7 @@
     margin-top: 40px;
     font-family: $sans-font;
     overflow-x: auto;
-    padding: 3px 3px;
+    padding: 3px 0px;
     @include smallMedia {
       margin-top: 30px;
     }
@@ -127,6 +127,7 @@
       font-size: 16px;
       color: #6b747f;
       min-width: 680px;
+      //   padding: 0px 3px;
       @include smallMedia {
         height: 40px;
         font-size: 12px;
@@ -150,7 +151,8 @@
       margin-top: 20px;
       gap: 20px;
       min-width: 680px;
-
+      padding: 0px 3px;
+      box-sizing: border-box;
       @include smallMedia {
         margin-top: 18px;
         gap: 12px;
