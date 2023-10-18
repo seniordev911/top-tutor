@@ -4,6 +4,7 @@ import getConfig from "next/config";
 import { useRouter } from "next/router";
 import { useSessionStorage } from "usehooks-ts";
 import { ToastContainer, toast } from "react-toastify";
+import axios from "axios";
 
 import "react-toastify/dist/ReactToastify.css";
 import styles from "./index.module.scss";
@@ -18,7 +19,6 @@ import CameraIcon from "@/assets/images/tutor-application/camera.svg";
 import YellowStarIcon from "@/assets/images/review/yellow-star.png";
 import StarIcon from "@/assets/images/review/star.png";
 import CancelIcon from "@/assets/images/tutor-application/cancel.svg";
-import axios from "axios";
 
 interface IData {
   firstName: string;

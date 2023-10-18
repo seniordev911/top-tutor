@@ -36,6 +36,7 @@ const InputField: FC<IInputField> = ({
           value={value}
           placeholder={placeholder}
           disabled={disabled}
+          type={type}
           onChange={(e) => {
             if (setValue) setValue(e.target.value);
           }}

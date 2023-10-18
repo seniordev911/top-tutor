@@ -1,6 +1,7 @@
+import React from "react";
+
 import GetpaidSection from "@/components/composed/TutorPanel/GetPaidSection";
 import TutorPanelLayout from "@/layout/tutorpanel";
-import React from "react";
 
 const GetPaidPage = () => {
   return (

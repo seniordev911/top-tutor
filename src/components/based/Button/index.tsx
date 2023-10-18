@@ -9,7 +9,9 @@ interface IButton {
   children?: React.ReactNode;
   theme?: string;
   disabled?: boolean;
+  isLoading?: boolean;
   onClick?: () => void;
+  onClickWithValue?: (value: any) => void;
 }
 
 const Button: FC<IButton> = ({
@@ -18,6 +20,8 @@ const Button: FC<IButton> = ({
   theme,
   disabled,
   onClick,
+  onClickWithValue,
+  isLoading,
   ...props
 }) => {
   return (
@@ -25,11 +29,11 @@ const Button: FC<IButton> = ({
       className={clsx(styles.button, className, {
         [styles.white_background]: theme === "white",
       })}
-      onClick={onClick}
+      onClick={onClickWithValue ? onClickWithValue : onClick}
       disabled={disabled}
       {...props}
     >
-      {disabled ? <CircularProgress className={styles.circle} /> : children}
+      {isLoading ? <CircularProgress className={styles.circle} /> : children}
     </button>
   );
 };

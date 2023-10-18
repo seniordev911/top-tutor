@@ -1,0 +1,229 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.profile_section {
+  padding: 0px 37px 55px 37px;
+  margin-top: 50px;
+  @include smallMedia {
+    padding: 0px 16px 140px 16px;
+    margin-top: 30px;
+  }
+  h2 {
+    color: var(--Black, #000);
+    font-family: $mulish-font;
+    font-size: 35px;
+    font-weight: 700;
+    margin: 0px;
+    @include smallMedia {
+      font-size: 18px;
+    }
+  }
+  .user_info {
+    margin-top: 45px;
+    @include smallMedia {
+      margin-top: 24px;
+    }
+    .background_image {
+      img {
+        border-radius: 40px 40px 0px 0px;
+        width: 100%;
+        height: 142px;
+        @include smallMedia {
+          border-radius: 25px 25px 0px 0px;
+          height: 84px;
+        }
+      }
+      span {
+        border-radius: 40px 40px 0px 0px !important;
+        width: 100% !important;
+        height: 142px !important;
+        @include smallMedia {
+          border-radius: 25px 25px 0px 0px !important;
+          height: 84px !important;
+        }
+      }
+    }
+    .user_info_inner {
+      position: relative;
+      border-radius: 0px 0px 40px 40px;
+      background: rgba(205, 205, 205, 0.15);
+      padding: 30px 42px 50px 40px;
+      box-sizing: border-box;
+      @include smallMedia {
+        padding: 16px 15px 24px 19px;
+        border-radius: 0px 0px 25px 25px;
+      }
+      .user_photo {
+        position: absolute;
+        top: -55px;
+        background: white;
+        padding: 5px;
+        border-radius: 50%;
+        @include smallMedia {
+          top: -32px;
+          padding: 2px;
+        }
+        img {
+          width: 110px !important;
+          height: 110px !important;
+          border-radius: 50%;
+          @include smallMedia {
+            width: 64px !important;
+            height: 64px !important;
+          }
+        }
+      }
+      .button_wrap {
+        display: flex;
+        justify-content: flex-end;
+        button {
+          border: 1px solid #d9d9d9;
+          height: 48px;
+          padding: 0px 24px;
+          @include smallMedia {
+            height: 30px;
+            padding: 0px 19px;
+            font-size: 12px;
+          }
+        }
+      }
+      .name {
+        color: var(--Black, #000);
+        font-family: $mulish-font;
+        font-size: 25px;
+        font-weight: 700;
+        @include smallMedia {
+          font-size: 16px;
+          font-weight: 600;
+        }
+      }
+      .location {
+        display: flex;
+        align-items: center;
+        color: #6b747f;
+        font-family: $sans-font;
+        font-size: 18px;
+        margin-top: 7px;
+        @include smallMedia {
+          font-size: 12px;
+        }
+        span {
+          width: 28px !important;
+          margin-right: 12px !important;
+          @include smallMedia {
+            width: 16px !important;
+            margin-right: 6px !important;
+          }
+        }
+      }
+      .email {
+        display: flex;
+        align-items: center;
+        color: var(--Black, #000);
+        font-family: $sans-font;
+        font-size: 18px;
+        margin-top: 8px;
+        column-gap: 16px;
+        @include smallMedia {
+          font-size: 12px;
+          margin-top: 6px;
+          column-gap: 6px;
+        }
+        rect {
+          background-color: #d9d9d9;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          @include smallMedia {
+            width: 4px;
+            height: 4px;
+          }
+        }
+      }
+    }
+  }
+  .subjects_wrap {
+    margin-top: 24px;
+    padding: 42px 39px;
+    box-sizing: border-box;
+    border-radius: 40px;
+    background: rgba(205, 205, 205, 0.15);
+    @include smallMedia {
+      margin-top: 16px;
+      padding: 15px 18px;
+    }
+    p {
+      color: var(--Black, #000);
+      font-family: $mulish-font;
+      font-size: 20px;
+      font-weight: 700;
+      @include smallMedia {
+        font-size: 14px;
+        font-weight: 600;
+      }
+    }
+    .subjects {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 36px;
+      gap: 16px;
+      @include smallMedia {
+        margin-top: 16px;
+        gap: 8px;
+      }
+      .subject {
+        padding: 19px 30px;
+        border-radius: 40px;
+        background: #1b1464;
+        color: var(--White, #fff);
+        font-family: $sans-font;
+        font-size: 18px;
+        line-height: 26px;
+        @include smallMedia {
+          padding: 7px 20px;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+  .more_info {
+    border-radius: 40px;
+    background: rgba(205, 205, 205, 0.15);
+    padding: 42px 39px;
+    box-sizing: border-box;
+    margin-top: 24px;
+    @include smallMedia {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 25px;
+    }
+    p {
+      color: var(--Black, #000);
+      font-family: $mulish-font;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0px;
+      &.description {
+        margin-top: 24px;
+        @include smallMedia {
+          margin-top: 16px;
+        }
+      }
+      @include smallMedia {
+        font-size: 14px;
+        font-weight: 600;
+      }
+    }
+    label {
+      display: inline-block;
+      color: var(--Black, #000);
+      font-family: $sans-font;
+      font-size: 18px;
+      margin-top: 12px;
+      @include smallMedia {
+        font-size: 12px;
+        margin-top: 8px;
+      }
+    }
+  }
+}

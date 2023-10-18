@@ -1,0 +1,290 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.edit_profile_section {
+  padding: 0px 37px 55px 37px;
+  margin-top: 50px;
+  @include smallMedia {
+    padding: 0px 16px 140px 16px;
+    margin-top: 30px;
+  }
+  h2 {
+    color: var(--Black, #000);
+    font-family: $mulish-font;
+    font-size: 35px;
+    font-weight: 700;
+    margin: 0px;
+    @include smallMedia {
+      font-size: 18px;
+    }
+  }
+  .background_updating {
+    margin-top: 45px;
+    position: relative;
+    @include smallMedia {
+      margin-top: 24px;
+    }
+    img {
+      border-radius: 40px 40px 0px 0px;
+      width: 100%;
+      height: 142px;
+      @include smallMedia {
+        border-radius: 25px 25px 0px 0px;
+        height: 84px;
+      }
+    }
+    span {
+      border-radius: 40px 40px 0px 0px !important;
+      width: 100% !important;
+      height: 142px !important;
+      @include smallMedia {
+        border-radius: 25px 25px 0px 0px !important;
+        height: 84px !important;
+      }
+    }
+    button {
+      position: absolute;
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      border: 1px solid var(--White, #fff);
+      column-gap: 6px;
+      bottom: 19px;
+      right: 42px;
+      padding: 0px 19px;
+      border-radius: 25px;
+      font-size: 12px;
+      line-height: 26px;
+      height: 42px;
+      cursor: pointer;
+      @include smallMedia {
+        height: 30px;
+        padding: 0px 13px;
+        right: 15px;
+        bottom: 11px;
+        line-height: auto;
+      }
+      span {
+        width: 14px !important;
+        height: 14px !important;
+      }
+    }
+  }
+  .photo_updating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-left: 40px;
+    margin-top: -55px;
+    position: relative;
+    background-color: white;
+    @include smallMedia {
+      width: 68px;
+      height: 68px;
+      margin-top: -32px;
+      margin-left: 19px;
+    }
+    img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      @include smallMedia {
+        width: 64px;
+        height: 64px;
+      }
+    }
+    span {
+      width: 110px !important;
+      height: 110px !important;
+      @include smallMedia {
+        width: 64px !important;
+        height: 64px !important;
+      }
+    }
+    button {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      padding: 0px;
+      border: solid 2px white;
+      bottom: 0px;
+      right: 0px;
+      background-color: #1b1464;
+      border-radius: 50%;
+      cursor: pointer;
+      @include smallMedia {
+        width: 24px;
+        height: 24px;
+      }
+      span {
+        width: 20px !important;
+        height: 20px !important;
+        margin-right: 0px !important;
+        @include smallMedia {
+          width: 12px !important;
+          height: 12px !important;
+        }
+      }
+    }
+  }
+  .input_group {
+    margin-top: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 20px;
+    @include smallMedia {
+      margin-top: 24px;
+    }
+    label {
+      color: var(--Black, #000);
+      font-family: $sans-font;
+      font-size: 18px;
+      line-height: 26px;
+      @include smallMedia {
+        font-size: 12px;
+      }
+    }
+    .input_field {
+      margin-top: 12px;
+      input {
+        height: 56px;
+        @include smallMedia {
+          height: 40px;
+        }
+      }
+    }
+    .input_wrap {
+      width: calc(50% - 10px);
+      @include smallMedia {
+        width: 100%;
+      }
+    }
+    .checkbox_group {
+      width: 100%;
+      .checkbox_wrap {
+        display: flex;
+        margin-top: 12px;
+        gap: 45px;
+        @include smallMedia {
+          margin-top: 6px;
+          gap: 12px;
+        }
+      }
+    }
+    .title_wrap {
+      width: 100%;
+    }
+    .description_wrap {
+      width: 100%;
+      box-sizing: border-box;
+      textarea {
+        width: 100%;
+        margin-top: 12px;
+        resize: none;
+        border-radius: 40px;
+        border: solid 1px #cccccc;
+        min-height: 230px;
+        box-sizing: border-box;
+        padding: 30px;
+        color: var(--Black, #000);
+        font-family: $sans-font;
+        font-size: 18px;
+        @include smallMedia {
+          font-size: 12px;
+          min-height: 170px;
+          border-radius: 30px;
+          padding: 20px;
+        }
+        &:focus-within {
+          border: 2px solid #1b1464;
+          outline: none;
+          padding: 29px;
+          background: rgba(27, 20, 100, 0.05);
+          @include smallMedia {
+            padding: 19px;
+          }
+        }
+      }
+    }
+    .subjects_group {
+      margin-top: 20px;
+      @include smallMedia {
+        margin-top: 16px;
+      }
+      p {
+        color: var(--Black, #000);
+        font-family: $mulish-font;
+        font-size: 25px;
+        font-weight: 700;
+        line-height: 26px;
+        margin-top: 0px;
+        margin-bottom: 4px;
+        @include smallMedia {
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 12px;
+        }
+      }
+      label {
+        display: inline-block;
+        margin-top: 36px;
+        @include smallMedia {
+          margin-top: 24px;
+        }
+      }
+      .subjects_wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+        @include smallMedia {
+          margin-top: 6px;
+          gap: 6px;
+        }
+        .subject {
+          display: flex;
+          align-items: center;
+          height: 64px;
+          border-radius: 40px;
+          border: 1px solid #6b747f;
+          padding: 0px 30px;
+          color: #6b747f;
+          font-family: $sans-font;
+          font-size: 18px;
+          line-height: 26px;
+          cursor: pointer;
+          @include smallMedia {
+            height: 40px;
+            padding: 0px 20px;
+            font-size: 12px;
+          }
+          &.selected {
+            background: #1b1464;
+            color: var(--White, #fff);
+            border: 1px solid #1b1464;
+          }
+        }
+      }
+    }
+  }
+  .button_wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 110px;
+    gap: 24px;
+    @include smallMedia {
+      margin-top: 40px;
+      gap: 12px;
+      button {
+        height: 30px;
+        padding: 0px 23px;
+      }
+    }
+  }
+}

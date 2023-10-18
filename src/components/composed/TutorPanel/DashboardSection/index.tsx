@@ -1,9 +1,13 @@
-import React, { FC, useState } from "react";
+import React, { FC, useEffect, useContext, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/router";
+import getConfig from "next/config";
 
 import styles from "./index.module.scss";
 
+import {
+  TutorPanelContext,
+  TutorPanelContextType,
+} from "@/context/TutorPanelContext";
 import Button from "@/components/based/Button";
 import IconDropdown, { Option } from "@/components/based/IconDropdown";
 import LoginHoursModal from "@/components/navigation/Tutorpanel/LoginHoursModal";
@@ -15,19 +19,16 @@ import WelcomeBackImage from "@/assets/images/tutorpanel/dashboard/welcome-back.
 import EditIcon from "@/assets/images/tutorpanel/edit.svg";
 import DeleteIcon from "@/assets/images/tutorpanel/delete.svg";
 import ThreeDotIcon from "@/assets/images/tutorpanel/three-dot.svg";
+import axios from "axios";
 
 interface IData {
   _id?: string;
-  address?: string;
   email: string;
   first_name: string;
   last_name: string;
   phone_number: string;
-  credit?: string;
-  status?: string;
-  students?: any;
-  created_at?: string;
-  notes?: any;
+  grade: string;
+  subjects: string[];
 }
 
 interface ITableRow {
@@ -39,16 +40,10 @@ const TableRow: FC<ITableRow> = ({ data }) => {
     console.log("handle delete");
   };
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const router = useRouter();
   const onClose = () => {
     setDropdownOpen(false);
   };
   const options = [
-    {
-      icon: EditIcon,
-      label: "Edit",
-      onClick: () => console.log(""),
-    },
     {
       icon: DeleteIcon,
       label: "Delete",
@@ -62,9 +57,9 @@ const TableRow: FC<ITableRow> = ({ data }) => {
       </div>
       <div className={styles.phone}>{data.phone_number}</div>
       <div className={styles.email}>{data.email}</div>
-      <div className={styles.grade}>{data.students[0].grade_level}th</div>
+      <div className={styles.grade}>{data.grade}th</div>
       <div className={styles.subject}>
-        {data.students[0].subject.map((item: string) => (
+        {data.subjects.map((item: string) => (
           <React.Fragment key={item}>{item}, </React.Fragment>
         ))}
       </div>
@@ -98,78 +93,49 @@ const TableRow: FC<ITableRow> = ({ data }) => {
 };
 
 const DashboardSection = () => {
-  const data = [
-    {
-      email: "sarah.johnson@example.com",
-      first_name: "Sarah",
-      last_name: "Johnson",
-      phone_number: "(555) 123-4567",
-      students: [
-        {
-          grade_level: 10,
-          subject: ["Biology", "Physics"],
-        },
-      ],
-    },
-    {
-      email: "ethan.smith@example.com",
-      first_name: "Ethan",
-      last_name: "Smith",
-      phone_number: "(555) 987-6543",
-      students: [
-        {
-          grade_level: 9,
-          subject: ["Biology", "Physics"],
-        },
-      ],
-    },
-    {
-      email: "olivia.williams@example.com",
-      first_name: "Olivia",
-      last_name: "Williams",
-      phone_number: "(555) 123-4567",
-      students: [
-        {
-          grade_level: 11,
-          subject: ["Biology", "Physics"],
-        },
-      ],
-    },
-    {
-      email: "liam.brown@example.com",
-      first_name: "Liam",
-      last_name: "Brown",
-      phone_number: "(555) 222-3333",
-      students: [
-        {
-          grade_level: 12,
-          subject: ["Biology", "Physics"],
-        },
-      ],
-    },
-    {
-      email: "ava.davis@example.com",
-      first_name: "Ava",
-      last_name: "Davis",
-      phone_number: "(555) 123-4567",
-      students: [
-        {
-          grade_level: 10,
-          subject: ["Biology", "Physics"],
-        },
-      ],
-    },
-  ];
+  const { tutorBasicInfo, searchValue } = useContext(
+    TutorPanelContext
+  ) as TutorPanelContextType;
+  const { publicRuntimeConfig } = getConfig();
+  const [students, setStudents] = useState([]);
   const [loginHoursModalOpened, setLoginHoursModalOpened] = useState(false);
   const [selectStudentModalOpened, setSelectStudentModalOpened] =
     useState(false);
   const [sendLinkModalOpened, setSendLinkModalOpened] = useState(false);
+
+  useEffect(() => {
+    if (tutorBasicInfo && searchValue === "")
+      axios
+        .get(
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/customer/getcustomerwithtutorid/${tutorBasicInfo.id}/none`
+        )
+        .then((res) => {
+          console.log(res, "res from getting students list");
+          setStudents(res.data.students);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    else if (tutorBasicInfo && searchValue !== "")
+      axios
+        .get(
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/customer/getcustomerwithtutorid/${tutorBasicInfo.id}/${searchValue}`
+        )
+        .then((res) => {
+          console.log(res, "res from getting students list");
+          setStudents(res.data.students);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+  }, [tutorBasicInfo, searchValue]);
+
   return (
     <div className={styles.dashboard_section}>
       <div className={styles.welcome}>
         <p>
           <Image src={PersonImage} />
-          Welcome Back, Usama
+          Welcome Back, {tutorBasicInfo?.first_name} {tutorBasicInfo?.last_name}
         </p>
         <label>
           This week you have been tutoring for <span>4</span> consecutive days!
@@ -199,7 +165,7 @@ const DashboardSection = () => {
           <div className={styles.subject}>Student Subject</div>
         </div>
         <div className={styles.tbody}>
-          {data.map((item, index) => (
+          {students.map((item, index) => (
             <TableRow data={item} key={index} />
           ))}
         </div>

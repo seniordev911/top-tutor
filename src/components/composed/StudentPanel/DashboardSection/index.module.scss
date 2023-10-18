@@ -162,13 +162,13 @@
           @include smallMedia {
             gap: 6px;
           }
-          span {
-            width: 40px !important;
-            height: 40px !important;
-            border-radius: 40px !important;
+          img {
+            width: 40px;
+            height: 40px;
+            border-radius: 40px;
             @include smallMedia {
-              width: 24px !important;
-              height: 24px !important;
+              width: 24px;
+              height: 24px;
             }
           }
         }

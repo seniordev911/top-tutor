@@ -1,6 +1,7 @@
+import React, { useEffect, useState } from "react";
+
 import DashboardSection from "@/components/composed/TutorPanel/DashboardSection";
 import TutorPanelLayout from "@/layout/tutorpanel";
-import React from "react";
 
 const DashBoardPage = () => {
   return (

@@ -1,0 +1,103 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.lead_next_generatioin_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+  @include smallMedia {
+    margin-top: 75px;
+  }
+  .section_inner {
+    width: 1240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    h2 {
+      color: var(--Black, #000);
+      text-align: center;
+      font-family: $mulish-font;
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin: 0px;
+      @include mediumMedia {
+        font-size: 35px;
+      }
+      @include smallMedia {
+        font-size: 24px;
+      }
+    }
+    p {
+      margin-top: 20px;
+      margin-bottom: 0px;
+      color: var(--Black, #000);
+      text-align: center;
+      font-family: $sans-font;
+      font-size: 15px;
+      max-width: 954px;
+      @include smallMedia {
+        line-height: 21px;
+        margin-top: 23px;
+      }
+    }
+    .items {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 90px;
+      flex-wrap: wrap;
+      @include smallMedia {
+        margin-top: 40px;
+        row-gap: 20px;
+      }
+      .item {
+        width: calc((100% - 20px) / 3);
+        box-sizing: border-box;
+        padding: 38px 28px;
+        border-radius: 25px;
+        @include smallMedia {
+          width: 100%;
+          padding: 34px 30px;
+        }
+        &.get_paid {
+          background: #fdad00;
+        }
+        &.bigger {
+          background: #1b1464;
+        }
+        &.difference {
+          background: #f15a24;
+        }
+        .image_wrap {
+          width: 80px;
+          height: 80px;
+          padding: 20px;
+          box-sizing: border-box;
+          background-color: white;
+          border-radius: 50%;
+          span {
+            width: 100% !important;
+            height: 100% !important;
+          }
+        }
+        p {
+          text-align: start;
+          color: white;
+          font-size: 18px;
+          font-weight: 700;
+          margin-top: 15px;
+        }
+        label {
+          display: inline-block;
+          color: var(--White, #fff);
+          font-family: $sans-font;
+          font-size: 15px;
+          margin-top: 5px;
+        }
+      }
+    }
+  }
+}

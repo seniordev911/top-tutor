@@ -1,0 +1,62 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.total_user_info_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 210px;
+  @include smallMedia {
+    margin-top: 78px;
+  }
+  .section_inner {
+    width: 1240px;
+    display: flex;
+    align-items: center;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    .info_item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: calc((100% - 8px) / 3);
+      box-sizing: border-box;
+      @include smallMedia {
+        width: calc((100% - 4px) / 3);
+      }
+      p {
+        color: var(--Black, #000);
+        font-family: $sans-font;
+        font-size: 48px;
+        font-weight: 700;
+        margin: 0px;
+        line-height: 20px;
+        @include smallMedia {
+          font-size: 25px;
+        }
+      }
+      label {
+        display: inline-block;
+        color: var(--Black, #000);
+        font-family: $sans-font;
+        font-size: 15px;
+        line-height: 20px;
+        margin-top: 15px;
+        @include smallMedia {
+          font-size: 12px;
+          margin-top: 5px;
+        }
+      }
+    }
+    .between {
+      border-radius: 25px;
+      background: #1b1464;
+      width: 4px;
+      height: 41px;
+      @include smallMedia {
+        width: 2px;
+        height: 13px;
+      }
+    }
+  }
+}

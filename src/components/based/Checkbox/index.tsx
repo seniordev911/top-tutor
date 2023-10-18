@@ -11,15 +11,7 @@ interface ICheckBox {
 const CheckBox: FC<ICheckBox> = ({ label, value, setValue }) => {
   return (
     <div className={styles.check_box}>
-      {label === "Yes" ? (
-        <input
-          type="checkbox"
-          checked={value === true ? true : false}
-          onChange={(e) => {
-            if (e.target.checked && setValue) setValue(true);
-          }}
-        />
-      ) : (
+      {label === "No" ? (
         <input
           type="checkbox"
           checked={value === false ? true : false}
@@ -27,8 +19,15 @@ const CheckBox: FC<ICheckBox> = ({ label, value, setValue }) => {
             if (e.target.checked && setValue) setValue(false);
           }}
         />
+      ) : (
+        <input
+          type="checkbox"
+          checked={value === true ? true : false}
+          onChange={(e) => {
+            if (e.target.checked && setValue) setValue(true);
+          }}
+        />
       )}
-
       <span>{label}</span>
     </div>
   );

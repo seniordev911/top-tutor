@@ -15,9 +15,8 @@ import RingIcon from "@/assets/images/tutorpanel/header/ring.svg";
 import HamburgerIcon from "@/assets/images/hamburger.svg";
 
 const TutorpanelHeader = () => {
-  const { sidebarCollapsed, setSidebarCollapsed } = useContext(
-    TutorPanelContext
-  ) as TutorPanelContextType;
+  const { sidebarCollapsed, setSidebarCollapsed, searchValue, setSearchValue } =
+    useContext(TutorPanelContext) as TutorPanelContextType;
   return (
     <div className={styles.toppanel_header}>
       <div className={styles.first_line}>
@@ -30,7 +29,11 @@ const TutorpanelHeader = () => {
         </Button>
         <div className={styles.search_wrap}>
           <Image src={SearchIcon} />
-          <input placeholder="Search" />
+          <input
+            placeholder="Search"
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
+          />
         </div>
         <div className={styles.info_group}>
           <div className={styles.ring}>

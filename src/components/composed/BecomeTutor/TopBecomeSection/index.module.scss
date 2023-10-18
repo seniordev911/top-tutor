@@ -1,0 +1,136 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.top_become_section {
+  display: flex;
+  justify-content: center;
+  .section_inner {
+    width: 1240px;
+    display: flex;
+    justify-content: space-between;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    @include smallMedia {
+      flex-direction: column;
+    }
+    .left {
+      padding-top: 177px;
+      color: var(--Black, #000);
+      max-width: 585px;
+      @include mediumMedia {
+        max-width: 430px;
+      }
+      @include smallMedia {
+        max-width: 100%;
+        padding-top: 74px;
+      }
+      h1 {
+        font-family: $mulish-font;
+        font-size: 68px;
+        font-weight: 700;
+        line-height: 70px;
+        text-transform: capitalize;
+        margin: 0px;
+        @include mediumMedia {
+          font-size: 48px;
+        }
+        @include smallMedia {
+          font-size: 35px;
+          line-height: 47px;
+        }
+      }
+      p {
+        font-family: $mulish-font;
+        font-size: 18px;
+        margin-top: 50px;
+        margin-bottom: 0px;
+        @include mediumMedia {
+          font-size: 16px;
+          margin-top: 30px;
+        }
+        @include smallMedia {
+          font-size: 15px;
+          margin-top: 20px;
+        }
+      }
+      button {
+        margin-top: 25px;
+        height: 40px;
+        padding: 0px 20px;
+        @include smallMedia {
+          height: 35px;
+          font-size: 14px;
+          padding: 0px 9px;
+          margin-top: 20px;
+        }
+      }
+      .image_wrap {
+        @include smallMedia {
+          display: none;
+        }
+        span {
+          width: 35px !important;
+          height: 75px !important;
+          margin-top: 10px !important;
+          margin-left: -50px !important;
+          transform: rotate(140deg);
+          @include largeMedia {
+            margin-left: 0px !important;
+          }
+        }
+      }
+      .mobile_image_wrap {
+        display: none;
+        @include smallMedia {
+          width: 100%;
+          display: flex;
+          justify-content: flex-end;
+        }
+        span {
+          width: 45px !important;
+          height: 45px !important;
+        }
+      }
+    }
+    .right {
+      position: relative;
+      width: 737px;
+      @include smallMedia {
+        width: 100% !important;
+        display: flex;
+        justify-content: center;
+      }
+      .back_image {
+        position: absolute;
+        top: 120px;
+        width: 100%;
+        right: -100px;
+        z-index: -1;
+        @include smallMedia {
+          position: initial;
+          max-width: 450px !important;
+        }
+        span {
+          width: 100% !important;
+          height: 100% !important;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1430px) {
+  .right {
+    width: 574px !important;
+  }
+  .back_image {
+    right: 0px !important;
+  }
+}
+
+@media screen and (max-width: 1050px) {
+  .right {
+    width: 470px !important;
+  }
+}

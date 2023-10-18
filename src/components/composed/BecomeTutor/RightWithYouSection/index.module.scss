@@ -1,0 +1,50 @@
+@use "../../../../assets/styles/global.scss" as *;
+@import "../../../../assets/styles/mixins";
+
+.right_with_you_section {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+  @include smallMedia {
+    margin-top: 64px;
+  }
+  .section_inner {
+    width: 1240px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    @include mediumMedia {
+      width: calc(100% - 30px);
+    }
+    @include smallMedia {
+      flex-direction: column;
+      row-gap: 24px;
+    }
+    h2 {
+      color: var(--Black, #000);
+      font-family: $mulish-font;
+      font-size: 48px;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin: 0px;
+      width: 35%;
+      @include smallMedia {
+        font-size: 24px;
+        width: 100%;
+        text-align: center;
+      }
+    }
+    p {
+      color: var(--Black, #000);
+      font-family: $sans-font;
+      font-size: 18px;
+      margin: 0px;
+      width: 60%;
+      @include smallMedia {
+        width: 100%;
+        font-size: 15px;
+        line-height: 21px;
+      }
+    }
+  }
+}

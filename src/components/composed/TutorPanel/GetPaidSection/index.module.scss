@@ -28,6 +28,120 @@
       font-weight: 600;
     }
   }
+  .banks {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+    margin-top: 15px;
+    @include smallMedia {
+      margin-top: 30px;
+      row-gap: 16px;
+    }
+    .bank_item {
+      border-radius: 100px;
+      border: solid 1px #cccccc;
+      padding: 11px 12px;
+      box-sizing: border-box;
+      @include smallMedia {
+        padding: 8px 9px;
+        border-radius: 40px;
+      }
+      &.opened {
+        border-radius: 40px;
+        @include smallMedia {
+          border-radius: 30px;
+        }
+      }
+      :global(.ReactCollapse--collapse) {
+        transition: height 500ms;
+      }
+      .bank_info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .bank_info_inner {
+          display: flex;
+          column-gap: 24px;
+          @include smallMedia {
+            column-gap: 12px;
+          }
+          .icon_wrap {
+            width: 64px;
+            height: 64px;
+            background-color: rgba(0, 0, 142, 0.15);
+            border-radius: 50%;
+            padding: 18px;
+            box-sizing: border-box;
+            @include smallMedia {
+              width: 48px;
+              height: 48px;
+              padding: 14px;
+            }
+          }
+          .main_info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            .name {
+              color: var(--Black, #000);
+              font-family: $mulish-font;
+              font-size: 20px;
+              font-weight: 500;
+              letter-spacing: 0.6px;
+              @include smallMedia {
+                font-size: 12px;
+                letter-spacing: 0.36px;
+              }
+            }
+            .card {
+              color: #898989;
+              font-family: $mulish-font;
+              font-size: 16px;
+              letter-spacing: 0.48px;
+              @include smallMedia {
+                font-size: 10px;
+                letter-spacing: 0.3px;
+              }
+            }
+          }
+        }
+        .button_wrap {
+          display: flex;
+          column-gap: 12px;
+          @include smallMedia {
+            display: none;
+          }
+          button {
+            height: 56px;
+            padding: 0px 63px;
+          }
+        }
+        .mobile_button_wrap {
+          display: none;
+          @include smallMedia {
+            display: flex;
+            column-gap: 8px;
+            button {
+              height: 30px;
+              padding: 0px 28px;
+              font-size: 12px;
+            }
+            .icon_button {
+              background-color: transparent;
+              border: none;
+              padding: 0px;
+              width: 20px;
+              height: 20px;
+              cursor: pointer;
+            }
+          }
+        }
+      }
+      .input_group {
+        margin-top: 24px;
+      }
+    }
+  }
   .input_group {
     display: flex;
     justify-content: space-between;
@@ -55,6 +169,7 @@
         width: 100%;
         margin-top: 12px;
         input {
+          height: 56px;
           @include smallMedia {
             height: 40px;
             font-size: 12px;
