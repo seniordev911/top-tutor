@@ -159,12 +159,9 @@ const ProfileSection: FC<IProfileSection> = ({ scrollToTop }) => {
             src={URL.createObjectURL(selectedImage)}
           />
         ) : (
-          <Image
-            className="avatar"
-            onClick={handleClick}
-            alt="not found"
-            src={ProfileImage}
-          />
+          <div className={styles.blank_circle} onClick={handleClick}>
+            Upload Picture
+          </div>
         )}
         <button className="btn save-uploadImage" onClick={handleClick}>
           <Image src={CameraIcon} alt="camera" />

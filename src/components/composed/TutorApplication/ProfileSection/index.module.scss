@@ -30,13 +30,22 @@
     @include extrasmallMedia {
       margin-top: 35px;
     }
-    span {
-      width: 200px !important;
-      height: 200px !important;
+    .blank_circle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 200px;
+      height: 200px;
+      border-radius: 100px;
       cursor: pointer;
+      border: solid 1px grey;
+      font-size: $sans-font;
+      font-size: 18px;
+      box-sizing: border-box;
       @include extrasmallMedia {
-        width: 120px !important;
-        height: 120px !important;
+        width: 120px;
+        height: 120px;
+        font-size: 12px;
       }
     }
     img {

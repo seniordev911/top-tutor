@@ -156,9 +156,10 @@ const ExperienceSection: FC<IExperienceSection> = ({ scrollToTop }) => {
             className={styles.horizontal_slider}
             thumbClassName={styles.thumb}
             value={experienceYear}
+            max={30}
             onChange={(newValue: number) => setExperienceYear(newValue)}
           />
-          <p>{experienceYear} Years</p>
+          <p>{experienceYear === 30 ? "30+" : experienceYear} Years</p>
         </div>
         <label>
           Are you interested in In-Person Tutoring within your area?

@@ -11,7 +11,6 @@ import {
   TutorPanelContextType,
 } from "@/context/TutorPanelContext";
 
-import OliviaPhoto from "@/assets/images/studentpanel/olivia.png";
 import WelcomeBackImage from "@/assets/images/tutorpanel/dashboard/welcome-back.png";
 import DeleteIcon from "@/assets/images/tutorpanel/delete.svg";
 import ThreeDotIcon from "@/assets/images/tutorpanel/three-dot.svg";
@@ -120,7 +119,7 @@ const DashboardSection = () => {
     <div className={styles.dashboard_section}>
       <div className={styles.welcome}>
         <p>
-          <Image src={OliviaPhoto} />
+          {/* <Image src={OliviaPhoto} /> */}
           Welcome Back, {studentBasicInfo?.first_name}{" "}
           {studentBasicInfo?.last_name}
         </p>
