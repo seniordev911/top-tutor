@@ -1,5 +1,6 @@
 import React, { useContext } from "react";
 import Image from "next/image";
+import { useRouter } from "next/router";
 
 import styles from "./index.module.scss";
 
@@ -9,7 +10,6 @@ import {
 } from "@/context/TutorPanelContext";
 import Button from "@/components/based/Button";
 
-import AdminPhoto from "@/assets/images/tutorpanel/header/admin.png";
 import SearchIcon from "@/assets/images/tutorpanel/header/search.svg";
 import RingIcon from "@/assets/images/tutorpanel/header/ring.svg";
 import HamburgerIcon from "@/assets/images/hamburger.svg";
@@ -17,6 +17,20 @@ import HamburgerIcon from "@/assets/images/hamburger.svg";
 const TutorpanelHeader = () => {
   const { sidebarCollapsed, setSidebarCollapsed, searchValue, setSearchValue } =
     useContext(TutorPanelContext) as TutorPanelContextType;
+  const router = useRouter();
+
+  const logOut = () => {
+    if (router.pathname.includes("/tutorpanel")) {
+      localStorage.removeItem("toptier-tutor-token");
+      sessionStorage.removeItem("toptier-tutor-token");
+      router.push("/");
+    }
+    if (router.pathname.includes("/studentpanel")) {
+      localStorage.removeItem("toptier-student-token");
+      sessionStorage.removeItem("toptier-student-token");
+      router.push("/");
+    }
+  };
   return (
     <div className={styles.toppanel_header}>
       <div className={styles.first_line}>
@@ -39,13 +53,9 @@ const TutorpanelHeader = () => {
           <div className={styles.ring}>
             <Image src={RingIcon} />
           </div>
-          <div className={styles.admin_photo}>
-            <Image src={AdminPhoto} />
-          </div>
-          <div className={styles.admin_info}>
-            <p>Mustafa Rehman</p>
-            <label>Admin</label>
-          </div>
+          <Button theme="white" onClick={logOut}>
+            Log Out
+          </Button>
         </div>
       </div>
       <div className={styles.second_line}>

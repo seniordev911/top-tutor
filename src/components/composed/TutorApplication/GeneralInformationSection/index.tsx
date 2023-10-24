@@ -1,5 +1,6 @@
 import React, { useState, useContext, useEffect, FC } from "react";
 import { useRouter } from "next/router";
+import getConfig from "next/config";
 import { ToastContainer, toast } from "react-toastify";
 import isEmail from "validator/lib/isEmail";
 import { useSessionStorage } from "usehooks-ts";
@@ -11,6 +12,7 @@ import styles from "./index.module.scss";
 import InputField from "@/components/based/InputField";
 import Button from "@/components/based/Button";
 import AutoAddressInputField from "@/components/based/AutoAddressInputField";
+import axios from "axios";
 
 interface IGeneralInformationSection {
   scrollToTop: () => void;
@@ -20,6 +22,7 @@ const GeneralInformationSection: FC<IGeneralInformationSection> = ({
   scrollToTop,
 }) => {
   const router = useRouter();
+  const { publicRuntimeConfig } = getConfig();
   const [newTutorData, setNewTutorData] = useSessionStorage("new-tutor", {
     firstName: "",
     lastName: "",
@@ -62,8 +65,28 @@ const GeneralInformationSection: FC<IGeneralInformationSection> = ({
         theme: "colored",
       });
     } else {
-      scrollToTop();
-      router.push("/tutor-application/tutoring-experience");
+      axios
+        .get(
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/tutor/checkemail/${email}`
+        )
+        .then((res) => {
+          if (res.status === 200) {
+            scrollToTop();
+            router.push("/tutor-application/tutoring-experience");
+          }
+        })
+        .catch((err) => {
+          console.log(err.response, "err");
+          if (err.response.data.error === "Email already used") {
+            toast.error("This email is used by other user.", {
+              position: toast.POSITION.TOP_RIGHT,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              theme: "colored",
+            });
+          }
+        });
     }
   };
 

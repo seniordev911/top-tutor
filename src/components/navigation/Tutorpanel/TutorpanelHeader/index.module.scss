@@ -58,7 +58,7 @@
       }
     }
     .search_wrap {
-      width: calc(100% - 291px);
+      width: calc(100% - 230px);
       @include smallMedia {
         display: none;
       }
@@ -83,32 +83,8 @@
           margin-right: 18px;
         }
       }
-      .admin_photo {
-        width: 56px;
-        margin-right: 12px;
-        @include smallMedia {
-          width: 40px;
-          margin-right: 0px;
-        }
-        span {
-          border-radius: 56px !important;
-        }
-      }
-      .admin_info {
-        @include smallMedia {
-          display: none;
-        }
-        width: 160px;
-        p {
-          color: black;
-          font-size: 18px;
-          font-weight: 600;
-          margin: 0px;
-        }
-        label {
-          color: #6b747f;
-          font-size: 15px;
-        }
+      button {
+        height: 56px;
       }
     }
   }
