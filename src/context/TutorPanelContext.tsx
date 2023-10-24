@@ -45,16 +45,23 @@ const TutorPanelProvider: FC<ITutorPanelProvider> = ({ children }) => {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const registerTutorToken = sessionStorage.getItem("toptier-tutor-token");
-      const tutorToken = localStorage.getItem("toptier-tutor-token");
+      if (registerTutorToken) {
+        setTutorBasicInfo(jwt_decode(registerTutorToken));
+        localStorage.removeItem("toptier-tutor-token");
+      } else {
+        const tutorToken = localStorage.getItem("toptier-tutor-token");
+        if (tutorToken) setTutorBasicInfo(jwt_decode(tutorToken));
+      }
       const registerStudentToken = sessionStorage.getItem(
         "toptier-student-token"
       );
-      const studentToken = localStorage.getItem("toptier-student-token");
-      if (registerTutorToken) setTutorBasicInfo(jwt_decode(registerTutorToken));
-      if (tutorToken) setTutorBasicInfo(jwt_decode(tutorToken));
-      if (registerStudentToken)
+      if (registerStudentToken) {
         setStudentBasicInfo(jwt_decode(registerStudentToken));
-      if (studentToken) setStudentBasicInfo(jwt_decode(studentToken));
+        localStorage.removeItem("toptier-student-token");
+      } else {
+        const studentToken = localStorage.getItem("toptier-student-token");
+        if (studentToken) setStudentBasicInfo(jwt_decode(studentToken));
+      }
     }
   }, []);
 
