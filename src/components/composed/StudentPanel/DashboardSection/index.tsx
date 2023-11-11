@@ -88,6 +88,7 @@ const DashboardSection = () => {
     TutorPanelContext
   ) as TutorPanelContextType;
   const [tutors, setTutors] = useState([]);
+  const [credit, setCredit] = useState(0);
   useEffect(() => {
     if (studentBasicInfo && searchValue === "") {
       axios
@@ -115,6 +116,22 @@ const DashboardSection = () => {
         });
     }
   }, [studentBasicInfo, searchValue]);
+  useEffect(() => {
+    console.log(studentBasicInfo, "info");
+    if (studentBasicInfo) {
+      axios
+        .get(
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/customer/get-info-detail/${studentBasicInfo.id}`
+        )
+        .then((res) => {
+          console.log(res, "res from getting info detail");
+          setCredit(res.data.customer.credit);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    }
+  }, [studentBasicInfo]);
   return (
     <div className={styles.dashboard_section}>
       <div className={styles.welcome}>
@@ -132,7 +149,7 @@ const DashboardSection = () => {
         </div>
       </div>
       <h2>
-        Credits: <span>$650</span> <br />
+        Credits: <span>${credit}</span> <br />
         <br />
         My Tutors
       </h2>

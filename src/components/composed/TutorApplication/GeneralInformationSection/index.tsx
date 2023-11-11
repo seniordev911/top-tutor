@@ -77,7 +77,7 @@ const GeneralInformationSection: FC<IGeneralInformationSection> = ({
         })
         .catch((err) => {
           console.log(err.response, "err");
-          if (err.response.data.error === "Email already used") {
+          if (err.response?.data.error === "Email already used") {
             toast.error("This email is used by other user.", {
               position: toast.POSITION.TOP_RIGHT,
               hideProgressBar: false,

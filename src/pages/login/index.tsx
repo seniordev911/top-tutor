@@ -69,12 +69,12 @@ const LoginPage = () => {
           })
           .catch((err) => {
             console.log(err, "err");
-            if (err.response.data.message === "password not correct") {
+            if (err.response?.data.message === "password not correct") {
               toast.error(
                 "Password Not Correct",
                 toastErrorStyle as IToastStyle
               );
-            } else if (err.response.status === 404) {
+            } else if (err.response?.status === 404) {
               toast.error(
                 "Email Is Not Registered",
                 toastErrorStyle as IToastStyle
@@ -98,12 +98,17 @@ const LoginPage = () => {
           })
           .catch((err) => {
             console.log(err.response, "err");
-            if (err.response.data.message === "password not correct") {
+            if (err.response?.data.message === "password not correct") {
               toast.error(
                 "Password Not Correct",
                 toastErrorStyle as IToastStyle
               );
-            } else if (err.response.status === 404) {
+            } else if (err.response?.data.message === "Not Make password Yet") {
+              toast.error(
+                "Your Account is not Approved yet.",
+                toastErrorStyle as IToastStyle
+              );
+            } else if (err.response?.status === 404) {
               toast.error(
                 "Email Is Not Registered",
                 toastErrorStyle as IToastStyle

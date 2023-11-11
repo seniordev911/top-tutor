@@ -28,6 +28,10 @@
       font-weight: 600;
     }
   }
+  .creating_stripe_wrap {
+    display: flex;
+    justify-content: flex-end;
+  }
   .banks {
     display: flex;
     flex-direction: column;

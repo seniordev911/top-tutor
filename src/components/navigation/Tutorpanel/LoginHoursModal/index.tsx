@@ -1,15 +1,24 @@
-import React, { useState, FC } from "react";
+import React, { useState, FC, useContext } from "react";
+import getConfig from "next/config";
 import { default as MUIDialog } from "@mui/material/Dialog";
 import DatePicker from "react-date-picker";
 import TimePicker from "react-time-picker";
+import isEmail from "validator/lib/isEmail";
+import { ToastContainer, toast } from "react-toastify";
 
 import "react-date-picker/dist/DatePicker.css";
 import "react-calendar/dist/Calendar.css";
 import "react-time-picker/dist/TimePicker.css";
+import "react-toastify/dist/ReactToastify.css";
 import styles from "./index.module.scss";
 
+import {
+  TutorPanelContext,
+  TutorPanelContextType,
+} from "@/context/TutorPanelContext";
 import Button from "@/components/based/Button";
 import InputField from "@/components/based/InputField";
+import axios from "axios";
 
 type ValuePiece = Date | null;
 
@@ -21,53 +30,121 @@ interface ILoginHoursModal {
 }
 
 const LoginHoursModal: FC<ILoginHoursModal> = ({ open, setOpen }) => {
+  const { tutorBasicInfo } = useContext(
+    TutorPanelContext
+  ) as TutorPanelContextType;
+  const { publicRuntimeConfig } = getConfig();
+  const [email, setEmail] = useState("");
   const [value, onChange] = useState<Value>(new Date());
   const [timeInValue, setTimeInValue] = useState("10:00");
   const [timeOutValue, setTimeOutValue] = useState("22:00");
   const onClose = () => {
     setOpen(false);
   };
+  const handleSubmit = () => {
+    if (!isEmail(email)) {
+      toast.error("The email address is invalid.", {
+        position: toast.POSITION.TOP_RIGHT,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        theme: "colored",
+      });
+    }
+    axios
+      .post(`${publicRuntimeConfig.REACT_APP_BASE_URL}/api/timesheet/create`, {
+        tutorId: tutorBasicInfo.id,
+        studentEmail: email,
+        date: value,
+        timeIn: timeInValue,
+        timeOut: timeOutValue,
+      })
+      .then((res) => {
+        console.log(res, "res on login hours");
+        toast.success("Login Hours Successfully.", {
+          position: toast.POSITION.TOP_RIGHT,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          theme: "colored",
+        });
+      })
+      .catch(({ response }) => {
+        console.log(response.data, "err");
+        if (response.data.error === "customer doesnt have enough credits") {
+          toast.error(
+            "Customer doesnt have enough credits, Please contact management .",
+            {
+              position: toast.POSITION.TOP_RIGHT,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              theme: "colored",
+            }
+          );
+        } else
+          toast.error("Login Hours Failed.", {
+            position: toast.POSITION.TOP_RIGHT,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            theme: "colored",
+          });
+      });
+  };
   return (
-    <MUIDialog
-      open={open}
-      onClose={onClose}
-      className={styles.login_hours_modal}
-    >
-      <div className={styles.dialog_content}>
-        <h2>Login Hours</h2>
-        <label>Student Name</label>
-        <InputField className={styles.inputFiled} />
-        <div className={styles.time_input_group}>
-          <div className={styles.date_wrap}>
-            <label>Date</label>
-            <DatePicker
-              onChange={onChange}
-              value={value}
-              className={styles.date_picker}
-            />
+    <>
+      <ToastContainer
+        limit={3}
+        autoClose={5000}
+        hideProgressBar={true}
+        theme="colored"
+      />
+      <MUIDialog
+        open={open}
+        onClose={onClose}
+        className={styles.login_hours_modal}
+      >
+        <div className={styles.dialog_content}>
+          <h2>Login Hours</h2>
+          <label>Student Email</label>
+          <InputField
+            className={styles.inputFiled}
+            value={email}
+            setValue={setEmail}
+          />
+          <div className={styles.time_input_group}>
+            <div className={styles.date_wrap}>
+              <label>Date</label>
+              <DatePicker
+                onChange={onChange}
+                value={value}
+                className={styles.date_picker}
+              />
+            </div>
+            <div className={styles.date_wrap}>
+              <label>Time In</label>
+              <TimePicker
+                onChange={setTimeInValue}
+                value={timeInValue}
+                className={styles.time_picker}
+              />
+            </div>
+            <div className={styles.date_wrap}>
+              <label>Time Out</label>
+              <TimePicker
+                onChange={setTimeOutValue}
+                value={timeOutValue}
+                className={styles.time_picker}
+              />
+            </div>
           </div>
-          <div className={styles.date_wrap}>
-            <label>Time In</label>
-            <TimePicker
-              onChange={setTimeInValue}
-              value={timeInValue}
-              className={styles.time_picker}
-            />
-          </div>
-          <div className={styles.date_wrap}>
-            <label>Time Out</label>
-            <TimePicker
-              onChange={setTimeOutValue}
-              value={timeOutValue}
-              className={styles.time_picker}
-            />
+          <div className={styles.button_wrap}>
+            <Button onClick={handleSubmit}>Submit Hours</Button>
           </div>
         </div>
-        <div className={styles.button_wrap}>
-          <Button>Submit Hours</Button>
-        </div>
-      </div>
-    </MUIDialog>
+      </MUIDialog>
+    </>
   );
 };
 
