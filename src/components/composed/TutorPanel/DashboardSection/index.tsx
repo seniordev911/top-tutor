@@ -10,15 +10,13 @@ import {
   TutorPanelContextType,
 } from "@/context/TutorPanelContext";
 import Button from "@/components/based/Button";
-import IconDropdown, { Option } from "@/components/based/IconDropdown";
+// import IconDropdown, { Option } from "@/components/based/IconDropdown";
 import LoginHoursModal from "@/components/navigation/Tutorpanel/LoginHoursModal";
 import StudentsForOnlineSessionModal from "@/components/navigation/Tutorpanel/StudentsForOnlineSesstionModal";
 import SendLinkModal from "@/components/navigation/Tutorpanel/SendLinkModal";
 
 import WelcomeBackImage from "@/assets/images/tutorpanel/dashboard/welcome-back.png";
-import EditIcon from "@/assets/images/tutorpanel/edit.svg";
-import DeleteIcon from "@/assets/images/tutorpanel/delete.svg";
-import ThreeDotIcon from "@/assets/images/tutorpanel/three-dot.svg";
+import GoGetPaidModal from "@/components/navigation/Tutorpanel/GoGetPaidModal";
 
 interface IData {
   _id?: string;
@@ -35,20 +33,6 @@ interface ITableRow {
 }
 
 const TableRow: FC<ITableRow> = ({ data }) => {
-  const handleDelete = () => {
-    console.log("handle delete");
-  };
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const onClose = () => {
-    setDropdownOpen(false);
-  };
-  const options = [
-    {
-      icon: DeleteIcon,
-      label: "Delete",
-      onClick: () => handleDelete(),
-    },
-  ];
   return (
     <div className={styles.table_row}>
       <div className={styles.name}>
@@ -62,31 +46,6 @@ const TableRow: FC<ITableRow> = ({ data }) => {
           <React.Fragment key={item}>{item}, </React.Fragment>
         ))}
       </div>
-      <IconDropdown
-        isOpen={dropdownOpen}
-        onClose={onClose}
-        className={styles.setting}
-        target={
-          <button
-            className={styles.select_button}
-            onClick={() => setDropdownOpen(!dropdownOpen)}
-          >
-            <Image alt="setting" src={ThreeDotIcon} />
-          </button>
-        }
-      >
-        <div>
-          {options.map((item, index) => (
-            <Option
-              key={index}
-              label={item.label}
-              icon={item.icon}
-              onClick={item.onClick}
-              // setValue={item.setValue}
-            />
-          ))}
-        </div>
-      </IconDropdown>
     </div>
   );
 };
@@ -97,6 +56,8 @@ const DashboardSection = () => {
   ) as TutorPanelContextType;
   const { publicRuntimeConfig } = getConfig();
   const [students, setStudents] = useState([]);
+  const [emails, setEmail] = useState<string[]>([]);
+  const [goGetPaidModalOpened, setGoGetPaidModalOpened] = useState(false);
   const [loginHoursModalOpened, setLoginHoursModalOpened] = useState(false);
   const [selectStudentModalOpened, setSelectStudentModalOpened] =
     useState(false);
@@ -109,7 +70,6 @@ const DashboardSection = () => {
           `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/customer/getcustomerwithtutorid/${tutorBasicInfo.id}/none`
         )
         .then((res) => {
-          console.log(res, "res from getting students list");
           setStudents(res.data.students);
         })
         .catch((err) => {
@@ -121,13 +81,53 @@ const DashboardSection = () => {
           `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/customer/getcustomerwithtutorid/${tutorBasicInfo.id}/${searchValue}`
         )
         .then((res) => {
-          console.log(res, "res from getting students list");
           setStudents(res.data.students);
         })
         .catch((err) => {
           console.log(err);
         });
   }, [tutorBasicInfo, searchValue]);
+
+  // get all customer email list
+  useEffect(() => {
+    if (tutorBasicInfo) {
+      axios
+        .get(
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/customer/get-emaillist-with-customerid/${tutorBasicInfo.id}`
+        )
+        .then((res) => {
+          setEmail(res.data.emails);
+        })
+        .catch((err) => {
+          console.log(err, "err on getting all email list");
+        });
+    }
+  }, [tutorBasicInfo]);
+
+  // get bank info
+
+  useEffect(() => {
+    if (tutorBasicInfo) {
+      axios
+        .get(
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/payment/check-tutor-account/${tutorBasicInfo.id}`
+        )
+        .then((res) => {
+          console.log(res, "res on check account");
+          if (
+            !res.data.bankName ||
+            !res.data.accountNumber ||
+            !res.data.holderName ||
+            !res.data.routingNumber
+          ) {
+            setGoGetPaidModalOpened(true);
+          }
+        })
+        .catch((err) => {
+          console.log(err, "err");
+        });
+    }
+  }, [tutorBasicInfo]);
 
   return (
     <div className={styles.dashboard_section}>
@@ -136,10 +136,10 @@ const DashboardSection = () => {
           <img src={tutorBasicInfo?.image} />
           Welcome Back, {tutorBasicInfo?.first_name} {tutorBasicInfo?.last_name}
         </p>
-        <label>
+        {/* <label>
           This week you have been tutoring for <span>4</span> consecutive days!
           <br /> Keep it up and improve!
-        </label>
+        </label> */}
         <div className={styles.background_image}>
           <Image src={WelcomeBackImage} />
         </div>
@@ -169,9 +169,14 @@ const DashboardSection = () => {
           ))}
         </div>
       </div>
+      <GoGetPaidModal
+        open={goGetPaidModalOpened}
+        setOpen={setGoGetPaidModalOpened}
+      />
       <LoginHoursModal
         open={loginHoursModalOpened}
         setOpen={setLoginHoursModalOpened}
+        sourceEmails={emails}
       />
       <StudentsForOnlineSessionModal
         open={selectStudentModalOpened}

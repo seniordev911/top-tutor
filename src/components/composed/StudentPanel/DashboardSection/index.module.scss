@@ -31,7 +31,8 @@
       font-weight: 700;
       line-height: 26px;
       text-transform: capitalize;
-      margin: 0px;
+      margin-top: 35px;
+      margin-bottom: 35px;
       column-gap: 6px;
       @include smallMedia {
         font-size: 16px;
@@ -56,7 +57,7 @@
     }
     .background_image {
       position: absolute;
-      top: 42px;
+      top: 25px;
       right: 47px;
       @include smallMedia {
         display: none;

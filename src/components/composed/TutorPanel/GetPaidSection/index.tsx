@@ -1,8 +1,5 @@
 import React, { useState, useContext, useEffect } from "react";
-import Image from "next/image";
 import getConfig from "next/config";
-import { Collapse } from "react-collapse";
-import clsx from "clsx";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 
@@ -16,97 +13,17 @@ import {
 import InputField from "@/components/based/InputField";
 import Button from "@/components/based/Button";
 
-import BankIcon from "@/assets/images/tutorpanel/bank.svg";
-import DeleteIcon from "@/assets/images/tutorpanel/delete-color.svg";
-import EditIcon from "@/assets/images/tutorpanel/edit-color.svg";
-
-const BankItem = ({ data }) => {
-  const [opened, setOpened] = useState(false);
-
-  return (
-    <div className={clsx(styles.bank_item, { [styles.opened]: opened })}>
-      <div className={styles.bank_info}>
-        <div className={styles.bank_info_inner}>
-          <div className={styles.icon_wrap}>
-            <Image src={BankIcon} />
-          </div>
-          <div className={styles.main_info}>
-            <div className={styles.name}>{data.name}</div>
-            <div className={styles.card}>{data.card}</div>
-          </div>
-        </div>
-        <div className={styles.button_wrap}>
-          {opened ? (
-            <Button onClick={() => setOpened(false)}>Save</Button>
-          ) : (
-            <>
-              <Button onClick={() => setOpened(true)}>Edit</Button>
-              <Button theme="white">Delete</Button>
-            </>
-          )}
-        </div>
-        <div className={styles.mobile_button_wrap}>
-          {opened ? (
-            <Button onClick={() => setOpened(false)}>Save</Button>
-          ) : (
-            <>
-              <button
-                className={styles.icon_button}
-                onClick={() => setOpened(true)}
-              >
-                <Image src={DeleteIcon} />
-              </button>
-              <button className={styles.icon_button}>
-                <Image src={EditIcon} />
-              </button>
-            </>
-          )}
-        </div>
-      </div>
-      <Collapse isOpened={opened}>
-        <div className={styles.input_group}>
-          <div className={styles.input_item}>
-            <label>Bank Name</label>
-            <InputField className={styles.input_field} />
-          </div>
-          <div className={styles.input_item}>
-            <label>Account Holder’s Name</label>
-            <InputField className={styles.input_field} />
-          </div>
-          <div className={styles.input_item}>
-            <label>Account Number</label>
-            <InputField className={styles.input_field} />
-          </div>
-          <div className={styles.input_item}>
-            <label>Routing Number</label>
-            <InputField className={styles.input_field} />
-          </div>
-        </div>
-      </Collapse>
-    </div>
-  );
-};
-
 const GetpaidSection = () => {
-  // const banks = [
-  //   {
-  //     name: "The United International Bank",
-  //     card: "*** ***** *** *334",
-  //   },
-  // ];
   const { tutorBasicInfo } = useContext(
     TutorPanelContext
   ) as TutorPanelContextType;
   const { publicRuntimeConfig } = getConfig();
-  const [accountCreated, setAccountCreated] = useState(false);
   const [inputDisable, setInputDisable] = useState(false);
   const [edit, setEdit] = useState(false);
   const [bankName, setBankName] = useState("");
   const [holderName, setHolderName] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [routingNumber, setRoutingNumber] = useState("");
-
-  console.log(inputDisable, "input disable");
 
   useEffect(() => {
     if (tutorBasicInfo) {
@@ -116,8 +33,6 @@ const GetpaidSection = () => {
         )
         .then((res) => {
           console.log(res, "res on check account");
-          if (res.data.paymentEnabled) setAccountCreated(true);
-          else setAccountCreated(false);
           if (res.data.bankName) {
             setBankName(res.data.bankName);
             setAccountNumber(res.data.accountNumber);
@@ -128,45 +43,34 @@ const GetpaidSection = () => {
         })
         .catch((err) => {
           console.log(err, "err");
-          setAccountCreated(false);
         });
     }
   }, [tutorBasicInfo]);
 
-  const handleCreateStripe = () => {
-    if (tutorBasicInfo) {
-      axios
-        .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/payment/create-tutor-stripe-account/${tutorBasicInfo.id}`
-        )
-        .then((res) => {
-          console.log(res, "res on creating account");
-          window.location.href = res.data.link;
-        })
-        .catch((err) => {
-          console.log(err, "err");
-          toast.error("Creating Stripe Account Failed.", {
-            position: toast.POSITION.TOP_RIGHT,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            theme: "colored",
-          });
-        });
-    }
-  };
+  // const handleCreateStripe = () => {
+  //   if (tutorBasicInfo) {
+  //     axios
+  //       .get(
+  //         `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/payment/create-tutor-stripe-account/${tutorBasicInfo.id}`
+  //       )
+  //       .then((res) => {
+  //         console.log(res, "res on creating account");
+  //         window.location.href = res.data.link;
+  //       })
+  //       .catch((err) => {
+  //         console.log(err, "err");
+  //         toast.error("Creating Stripe Account Failed.", {
+  //           position: toast.POSITION.TOP_RIGHT,
+  //           hideProgressBar: false,
+  //           closeOnClick: true,
+  //           pauseOnHover: true,
+  //           theme: "colored",
+  //         });
+  //       });
+  //   }
+  // };
 
   const handleSavebank = () => {
-    if (!accountCreated) {
-      toast.error("Please Create Account first.", {
-        position: toast.POSITION.TOP_RIGHT,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        theme: "colored",
-      });
-      return;
-    }
     if (!bankName || !holderName || !accountNumber || !routingNumber) {
       toast.error("All field must be filled out.", {
         position: toast.POSITION.TOP_RIGHT,
@@ -254,13 +158,7 @@ const GetpaidSection = () => {
         theme="colored"
       />
       <h2>Get Paid</h2>
-      {/* <p>Added Bank Accounts</p>
-      <div className={styles.banks}>
-        {banks.map((item, index) => (
-          <BankItem data={item} key={index} />
-        ))}
-      </div> */}
-      {accountCreated ? (
+      {/* {accountCreated ? (
         <></>
       ) : (
         <>
@@ -271,7 +169,7 @@ const GetpaidSection = () => {
             </Button>
           </div>
         </>
-      )}
+      )} */}
 
       <p>Add New Bank Account</p>
       <div className={styles.input_group}>

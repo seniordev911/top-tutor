@@ -185,6 +185,7 @@ const ProfileSection: FC<IProfileSection> = ({ scrollToTop }) => {
           className={styles.input_field}
           value={title}
           setValue={setTitle}
+          placeholder="Example: Expert Math Tutor | 10 Years Experience"
         />
         <label>Profile Description</label>
         <textarea

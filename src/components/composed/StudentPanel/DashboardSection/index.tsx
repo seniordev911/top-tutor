@@ -34,13 +34,13 @@ const TableRow: FC<ITableRow> = ({ data }) => {
   const onClose = () => {
     setDropdownOpen(false);
   };
-  const options = [
-    {
-      icon: DeleteIcon,
-      label: "Delete",
-      onClick: () => console.log("delete"),
-    },
-  ];
+  // const options = [
+  //   {
+  //     icon: DeleteIcon,
+  //     label: "Delete",
+  //     onClick: () => console.log("delete"),
+  //   },
+  // ];
   return (
     <div className={styles.table_row}>
       <div className={styles.name}>
@@ -54,7 +54,7 @@ const TableRow: FC<ITableRow> = ({ data }) => {
         {data.subjects[1] ? `, ${data.subjects[1]}` : ""}
         {data.subjects.length > 3 ? ` + ${data.subjects.length - 2}` : ""}
       </div>
-      <IconDropdown
+      {/* <IconDropdown
         isOpen={dropdownOpen}
         onClose={onClose}
         className={styles.setting}
@@ -77,7 +77,7 @@ const TableRow: FC<ITableRow> = ({ data }) => {
             />
           ))}
         </div>
-      </IconDropdown>
+      </IconDropdown> */}
     </div>
   );
 };
@@ -136,14 +136,13 @@ const DashboardSection = () => {
     <div className={styles.dashboard_section}>
       <div className={styles.welcome}>
         <p>
-          {/* <Image src={OliviaPhoto} /> */}
           Welcome Back, {studentBasicInfo?.first_name}{" "}
           {studentBasicInfo?.last_name}
         </p>
-        <label>
+        {/* <label>
           This week you have been tutoring for <span>4</span> consecutive days!
           <br /> Keep it up and improve!
-        </label>
+        </label> */}
         <div className={styles.background_image}>
           <Image src={WelcomeBackImage} />
         </div>

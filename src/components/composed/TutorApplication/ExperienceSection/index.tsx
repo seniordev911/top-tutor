@@ -44,7 +44,6 @@ const ExperienceSection: FC<IExperienceSection> = ({ scrollToTop }) => {
   const handleClickNext = () => {
     if (
       wentCollege === undefined ||
-      !gpa ||
       takeSat === undefined ||
       agreePersonTutoring === undefined ||
       agreeOnlineTutoring === undefined
@@ -58,6 +57,7 @@ const ExperienceSection: FC<IExperienceSection> = ({ scrollToTop }) => {
       });
     } else if (
       (wentCollege === true && !college) ||
+      (wentCollege === true && !gpa) ||
       (takeSat === true && !satScore)
     ) {
       toast.error("All field must be filled out.", {
@@ -117,22 +117,25 @@ const ExperienceSection: FC<IExperienceSection> = ({ scrollToTop }) => {
         </div>
         <NoSSR>
           {wentCollege ? (
-            <AutoAddressInputField
-              className={styles.address_input_field}
-              value={college}
-              setValue={setCollege}
-              type="college"
-            />
+            <>
+              <label>Which college did you go to?</label>
+              <AutoAddressInputField
+                className={styles.address_input_field}
+                value={college}
+                setValue={setCollege}
+                type="college"
+              />
+              <label>What was your average GPA?</label>
+              <InputField
+                className={styles.input_field}
+                value={gpa}
+                setValue={setGpa}
+              />
+            </>
           ) : (
             <></>
           )}
         </NoSSR>
-        <label>What was your average GPA?</label>
-        <InputField
-          className={styles.input_field}
-          value={gpa}
-          setValue={setGpa}
-        />
         <label>Did you take the SAT or ACT?</label>
         <div className={styles.checkbox_group}>
           <CheckBox label="Yes" value={takeSat} setValue={setTakeSat} />

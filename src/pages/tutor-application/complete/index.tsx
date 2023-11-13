@@ -10,11 +10,11 @@ const CompletePage = () => {
     <div className={styles.complete_page}>
       <div className={styles.page_inner}>
         <Image src={CompleteImage} />
-        <h2>All Done!</h2>
+        <h2>Keep The All Done!</h2>
         <p>
-          Thank you for setting up your profile. We have received your
-          application, and approval is expected within one day. Please remain
-          with us during this short wait.
+          Your application was successfully submitted. Typically approvals take
+          12-48 hours. If approved, you will receive an email with the next
+          steps!
         </p>
       </div>
     </div>

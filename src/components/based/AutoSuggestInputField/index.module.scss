@@ -1,0 +1,67 @@
+@use "../../../assets/styles/global.scss" as *;
+@import "../../../assets/styles/mixins";
+
+.address_input_field {
+  label {
+    font-family: $sans-font;
+    font-size: 18px;
+    line-height: 26px;
+    color: black;
+  }
+  :global(.react-autosuggest__container) {
+    border-radius: 40px;
+    border: 1px solid var(--Black, #cccccc);
+    height: 40px;
+    margin-top: 12px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0px 15px;
+    position: relative;
+  }
+  :global(.react-autosuggest__suggestions-container--open) {
+    box-shadow: 0 4px 16px -7px rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--Black, #cccccc);
+  }
+  :global(.react-autosuggest__suggestions-container) {
+    position: absolute;
+    top: 40px;
+    width: 100%;
+    background-color: white;
+    border-radius: 10px;
+    z-index: 10;
+    ul {
+      padding-left: 0px;
+      margin: 0px;
+      li {
+        height: 40px;
+        div {
+          display: flex;
+          align-items: center;
+          height: 100%;
+          box-sizing: border-box;
+          padding: 10px 20px;
+          font-size: 16px;
+          font-family: $sans-font;
+          &:hover {
+            background-color: rgb(222, 235, 255);
+          }
+        }
+        &::marker {
+          font-size: 0px;
+        }
+      }
+    }
+  }
+  input {
+    width: 100%;
+    font-size: 15px;
+    color: #6b747f;
+    border: none;
+    background-color: transparent;
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}

@@ -1,9 +1,14 @@
-import React, { FC, useState } from "react";
+import React, { FC, useState, useContext, useEffect } from "react";
 import Image from "next/image";
+import getConfig from "next/config";
+import axios from "axios";
 
 import styles from "./index.module.scss";
 
-import IconDropdown, { Option } from "@/components/based/IconDropdown";
+import {
+  TutorPanelContext,
+  TutorPanelContextType,
+} from "@/context/TutorPanelContext";
 
 import ThreeDotIcon from "@/assets/images/tutorpanel/three-dot.svg";
 import LeftArrowIcon from "@/assets/images/tutorpanel/arrow-left.svg";
@@ -12,9 +17,9 @@ import EditIcon from "@/assets/images/tutorpanel/edit.svg";
 import DeleteIcon from "@/assets/images/tutorpanel/delete.svg";
 
 interface IData {
-  student: string;
+  tutor_name: string;
   date: string;
-  subject: string;
+  subjects: string[];
   time_in: string;
   time_out: string;
   student_charge: number;
@@ -25,94 +30,80 @@ interface ITableRow {
 }
 
 const TableRow: FC<ITableRow> = ({ data }) => {
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const onClose = () => {
-    setDropdownOpen(false);
-  };
-  const options = [
-    {
-      icon: EditIcon,
-      label: "Edit",
-    },
-    {
-      icon: DeleteIcon,
-      label: "Delete",
-    },
+  const monthNames = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
   ];
+  const date = new Date(data.date);
+  const day = date.getDate();
+  const month = monthNames[date.getMonth()];
+  const year = date.getFullYear();
+  const formattedDate = `${day.toString().padStart(2, "0")}, ${month} ${year}`;
   return (
     <div className={styles.table_row}>
-      <div className={styles.student}>{data.student}</div>
-      <div className={styles.date}>{data.date}</div>
-      <div className={styles.subject}>{data.subject}</div>
+      <div className={styles.student}>{data.tutor_name}</div>
+      <div className={styles.date}>{formattedDate}</div>
+      <div className={styles.subject}>
+        {data.subjects[0]}
+        {data.subjects[1] ? `, ${data.subjects[1]}` : ""}
+        {data.subjects.length > 2 ? ` + ${data.subjects.length - 2}` : ""}
+      </div>
       <div className={styles.time_in}>{data.time_in}</div>
       <div className={styles.time_out}>{data.time_out}</div>
       <div className={styles.student_charge}>${data.student_charge}</div>
-      <div className={styles.setting_dropdown}>
-        <IconDropdown
-          isOpen={dropdownOpen}
-          onClose={onClose}
-          className={styles.setting}
-          target={
-            <button
-              className={styles.select_button}
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-            >
-              <Image alt="setting" src={ThreeDotIcon} />
-            </button>
-          }
-        >
-          <div>
-            {options.map((item, index) => (
-              <Option key={index} label={item.label} icon={item.icon} />
-            ))}
-          </div>
-        </IconDropdown>
-      </div>
     </div>
   );
 };
 
 const TimeSheetsSection = () => {
-  const data = [
-    {
-      student: "Sarah Johnson",
-      date: "28, Aug 2023",
-      subject: "Biology, Physics +1",
-      time_in: "09:00",
-      time_out: "11:25",
-      student_charge: 75,
-    },
-    {
-      student: "Ethan Smith",
-      date: "01, Sep 2023",
-      subject: "Arts, History +3",
-      time_in: "09:00",
-      time_out: "11:25",
-      student_charge: 75,
-    },
-    {
-      student: "Olivia Williams",
-      date: "28, Aug 2023",
-      subject: "Physical Education +1",
-      time_in: "09:00",
-      time_out: "11:25",
-      student_charge: 75,
-    },
-    {
-      student: "Liam Brown",
-      date: "01, Sep 2023",
-      subject: "Music, Geography +1",
-      time_in: "09:00",
-      time_out: "11:25",
-      student_charge: 75,
-    },
-  ];
+  const [timesheets, setTimesheets] = useState([]);
+  const { publicRuntimeConfig } = getConfig();
+  const { studentBasicInfo, searchValue } = useContext(
+    TutorPanelContext
+  ) as TutorPanelContextType;
+
+  useEffect(() => {
+    if (studentBasicInfo && searchValue !== "")
+      axios
+        .get(
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/timesheet/get-all-with-customerid/${studentBasicInfo.id}/${searchValue}`
+        )
+        .then((res) => {
+          console.log(res, "res on getting timesheet");
+          setTimesheets(res.data.timesheets);
+        })
+        .catch((err) => {
+          console.log(err, "err on getting timesheets");
+        });
+    else if (studentBasicInfo && searchValue === "")
+      axios
+        .get(
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/timesheet/get-all-with-customerid/${studentBasicInfo.id}/none`
+        )
+        .then((res) => {
+          console.log(res, "res on getting timesheet");
+          setTimesheets(res.data.timesheets);
+        })
+        .catch((err) => {
+          console.log(err, "err on getting timesheets");
+        });
+  }, [studentBasicInfo, searchValue]);
   return (
     <div className={styles.time_sheets_section}>
       <h2>TimeSheets</h2>
       <div className={styles.table}>
         <div className={styles.thead}>
-          <div className={styles.student}>Student</div>
+          <div className={styles.student}>Tutor</div>
           <div className={styles.date}>Date</div>
           <div className={styles.subject}>Subjects</div>
           <div className={styles.time_in}>Time In</div>
@@ -120,11 +111,11 @@ const TimeSheetsSection = () => {
           <div className={styles.student_charge}>Credit</div>
         </div>
         <div className={styles.tbody}>
-          {data.map((item, index) => (
+          {timesheets.map((item, index) => (
             <TableRow data={item} key={index} />
           ))}
         </div>
-        <div className={styles.pagination}>
+        {/* <div className={styles.pagination}>
           <button className={styles.arrow}>
             <Image src={LeftArrowIcon} alt="left" />
           </button>
@@ -137,7 +128,7 @@ const TimeSheetsSection = () => {
           <button className={styles.arrow}>
             <Image src={RightArrowIcon} alt="right" />
           </button>
-        </div>
+        </div> */}
       </div>
     </div>
   );

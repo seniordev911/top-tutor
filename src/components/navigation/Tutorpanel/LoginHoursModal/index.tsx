@@ -5,6 +5,7 @@ import DatePicker from "react-date-picker";
 import TimePicker from "react-time-picker";
 import isEmail from "validator/lib/isEmail";
 import { ToastContainer, toast } from "react-toastify";
+import axios from "axios";
 
 import "react-date-picker/dist/DatePicker.css";
 import "react-calendar/dist/Calendar.css";
@@ -18,7 +19,7 @@ import {
 } from "@/context/TutorPanelContext";
 import Button from "@/components/based/Button";
 import InputField from "@/components/based/InputField";
-import axios from "axios";
+import AutoSuggestInputField from "@/components/based/AutoSuggestInputField";
 
 type ValuePiece = Date | null;
 
@@ -26,10 +27,15 @@ type Value = ValuePiece | [ValuePiece, ValuePiece];
 
 interface ILoginHoursModal {
   open: boolean;
+  sourceEmails: string[];
   setOpen: (value: boolean) => void;
 }
 
-const LoginHoursModal: FC<ILoginHoursModal> = ({ open, setOpen }) => {
+const LoginHoursModal: FC<ILoginHoursModal> = ({
+  open,
+  sourceEmails,
+  setOpen,
+}) => {
   const { tutorBasicInfo } = useContext(
     TutorPanelContext
   ) as TutorPanelContextType;
@@ -107,11 +113,18 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({ open, setOpen }) => {
       >
         <div className={styles.dialog_content}>
           <h2>Login Hours</h2>
-          <label>Student Email</label>
+          {/* <label>Student Email</label>
           <InputField
             className={styles.inputFiled}
             value={email}
             setValue={setEmail}
+          /> */}
+          <AutoSuggestInputField
+            value={email}
+            setValue={setEmail}
+            sourceList={sourceEmails}
+            className={styles.email_input_wrap}
+            label="Student Email"
           />
           <div className={styles.time_input_group}>
             <div className={styles.date_wrap}>
