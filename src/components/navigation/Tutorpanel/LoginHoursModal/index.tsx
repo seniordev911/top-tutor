@@ -18,7 +18,6 @@ import {
   TutorPanelContextType,
 } from "@/context/TutorPanelContext";
 import Button from "@/components/based/Button";
-import InputField from "@/components/based/InputField";
 import AutoSuggestInputField from "@/components/based/AutoSuggestInputField";
 
 type ValuePiece = Date | null;
@@ -56,6 +55,21 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({
         pauseOnHover: true,
         theme: "colored",
       });
+      return;
+    }
+    const timeInDate = new Date(`2000-01-01 ${timeInValue}`);
+    const timeOutDate = new Date(`2000-01-01 ${timeOutValue}`);
+    const timeDifference = timeOutDate.getTime() - timeInDate.getTime();
+    const hours = Math.floor(timeDifference / (1000 * 60 * 60));
+    if (hours < 1) {
+      toast.error("Time Out must after than Time In.", {
+        position: toast.POSITION.TOP_RIGHT,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        theme: "colored",
+      });
+      return;
     }
     axios
       .post(`${publicRuntimeConfig.REACT_APP_BASE_URL}/api/timesheet/create`, {
@@ -74,6 +88,7 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({
           pauseOnHover: true,
           theme: "colored",
         });
+        setOpen(false);
       })
       .catch(({ response }) => {
         console.log(response.data, "err");
@@ -113,12 +128,6 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({
       >
         <div className={styles.dialog_content}>
           <h2>Login Hours</h2>
-          {/* <label>Student Email</label>
-          <InputField
-            className={styles.inputFiled}
-            value={email}
-            setValue={setEmail}
-          /> */}
           <AutoSuggestInputField
             value={email}
             setValue={setEmail}

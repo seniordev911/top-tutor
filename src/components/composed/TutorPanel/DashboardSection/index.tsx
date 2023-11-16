@@ -104,22 +104,16 @@ const DashboardSection = () => {
     }
   }, [tutorBasicInfo]);
 
-  // get bank info
-
+  // check tutor bank created
   useEffect(() => {
     if (tutorBasicInfo) {
       axios
         .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/payment/check-tutor-account/${tutorBasicInfo.id}`
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/tutor/check-tutor-account/${tutorBasicInfo.id}`
         )
         .then((res) => {
           console.log(res, "res on check account");
-          if (
-            !res.data.bankName ||
-            !res.data.accountNumber ||
-            !res.data.holderName ||
-            !res.data.routingNumber
-          ) {
+          if (!res.data.stripeAccountCreated) {
             setGoGetPaidModalOpened(true);
           }
         })
