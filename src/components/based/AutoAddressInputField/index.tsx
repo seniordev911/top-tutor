@@ -46,7 +46,13 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
         country="US"
         ignoreTab={true}
         className={styles.address_input_wrap}
-        types={type === "college" ? ["university"] : []}
+        types={
+          type === "college"
+            ? ["university"]
+            : type === "state"
+            ? ["administrative_area_level_1"]
+            : []
+        }
         highlightMatch={false}
         onChange={onInputChange}
         value={inputValue}

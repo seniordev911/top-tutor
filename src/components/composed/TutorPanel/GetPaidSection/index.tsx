@@ -15,6 +15,7 @@ import {
 } from "@/context/TutorPanelContext";
 import InputField from "@/components/based/InputField";
 import Button from "@/components/based/Button";
+import AutoAddressInputField from "@/components/based/AutoAddressInputField";
 
 type ValuePiece = Date | null;
 
@@ -189,7 +190,7 @@ const GetpaidSection = () => {
           <p>Add Personal Info</p>
           <div className={styles.input_group}>
             <div className={styles.input_item}>
-              <label>Social Secret Number</label>
+              <label>Social Security Number</label>
               <InputField
                 className={styles.input_field}
                 value={ssn}
@@ -205,11 +206,12 @@ const GetpaidSection = () => {
               />
             </div>
             <div className={styles.input_item}>
-              <label>Address State</label>
+              <label>Address line1</label>
               <InputField
                 className={styles.input_field}
-                value={state}
-                setValue={setState}
+                value={addressLine}
+                setValue={setAddressLine}
+                placeholder="223 E. Concord Street"
               />
             </div>
             <div className={styles.input_item}>
@@ -218,15 +220,23 @@ const GetpaidSection = () => {
                 className={styles.input_field}
                 value={city}
                 setValue={setCity}
+                placeholder="Orlando"
               />
             </div>
             <div className={styles.input_item}>
-              <label>Address line1</label>
+              <label>Address State</label>
               <InputField
                 className={styles.input_field}
-                value={addressLine}
-                setValue={setAddressLine}
+                value={state}
+                setValue={setState}
+                placeholder="NE"
               />
+              {/* <AutoAddressInputField
+                className={styles.input_field}
+                value={state}
+                setValue={setState}
+                type="state"
+              /> */}
             </div>
             <div className={styles.input_item}>
               <label>Zip Code</label>
