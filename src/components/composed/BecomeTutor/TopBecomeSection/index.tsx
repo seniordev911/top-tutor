@@ -16,7 +16,7 @@ const TopBecomeSection = () => {
     <div className={styles.top_become_section}>
       <div className={styles.section_inner}>
         <div className={styles.left}>
-          <h1>Become A Tutors </h1>
+          <h1>Become A Tutor </h1>
           <p>
             We Join Top Tier’s nationwide community of elite tutors. We are
             always searching for those with the right experience, talent, and

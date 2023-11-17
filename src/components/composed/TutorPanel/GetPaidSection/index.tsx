@@ -37,6 +37,7 @@ const GetpaidSection = () => {
   const [addressLine, setAddressLine] = useState("");
   const [zipCode, setZipCode] = useState("");
   const [inputDisable, setInputDisable] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [edit, setEdit] = useState(false);
   const [accountCreated, setAccountCreated] = useState(false);
 
@@ -89,6 +90,8 @@ const GetpaidSection = () => {
       return;
     }
     if (tutorBasicInfo && !edit) {
+      setIsLoading(true);
+      setInputDisable(true);
       axios
         .post(
           `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/payment/add-bank-account`,
@@ -110,7 +113,7 @@ const GetpaidSection = () => {
         .then((res) => {
           console.log(res, "res on add bank");
           setAccountCreated(true);
-          setInputDisable(true);
+          setIsLoading(false);
           toast.success("Add Bank Successfully.", {
             position: toast.POSITION.TOP_RIGHT,
             hideProgressBar: false,
@@ -121,6 +124,8 @@ const GetpaidSection = () => {
         })
         .catch((err) => {
           console.log(err, "err");
+          setIsLoading(false);
+          setInputDisable(false);
           toast.error("Add Bank Failed.", {
             position: toast.POSITION.TOP_RIGHT,
             hideProgressBar: false,
@@ -131,6 +136,8 @@ const GetpaidSection = () => {
         });
     }
     if (tutorBasicInfo && edit) {
+      setIsLoading(true);
+      setInputDisable(true);
       axios
         .post(
           `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/payment/update-bank-account`,
@@ -144,6 +151,7 @@ const GetpaidSection = () => {
         )
         .then((res) => {
           console.log(res, "res on add bank");
+          setIsLoading(false);
           toast.success("Update Bank Successfully.", {
             position: toast.POSITION.TOP_RIGHT,
             hideProgressBar: false,
@@ -154,6 +162,8 @@ const GetpaidSection = () => {
         })
         .catch((err) => {
           console.log(err, "err");
+          setIsLoading(false);
+          setInputDisable(false);
           toast.error("Update Bank Failed.", {
             position: toast.POSITION.TOP_RIGHT,
             hideProgressBar: false,
@@ -302,7 +312,11 @@ const GetpaidSection = () => {
         ) : (
           <></>
         )}
-        <Button onClick={handleSavebank} disabled={inputDisable}>
+        <Button
+          onClick={handleSavebank}
+          disabled={inputDisable}
+          isLoading={isLoading}
+        >
           Save
         </Button>
       </div>
