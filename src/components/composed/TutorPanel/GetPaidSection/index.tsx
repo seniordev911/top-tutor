@@ -207,36 +207,30 @@ const GetpaidSection = () => {
             </div>
             <div className={styles.input_item}>
               <label>Address line1</label>
-              <InputField
+              <AutoAddressInputField
                 className={styles.input_field}
                 value={addressLine}
                 setValue={setAddressLine}
-                placeholder="223 E. Concord Street"
+                type="line1"
               />
             </div>
             <div className={styles.input_item}>
               <label>Address City</label>
-              <InputField
+              <AutoAddressInputField
                 className={styles.input_field}
                 value={city}
                 setValue={setCity}
-                placeholder="Orlando"
+                type="city"
               />
             </div>
             <div className={styles.input_item}>
               <label>Address State</label>
-              <InputField
-                className={styles.input_field}
-                value={state}
-                setValue={setState}
-                placeholder="NE"
-              />
-              {/* <AutoAddressInputField
+              <AutoAddressInputField
                 className={styles.input_field}
                 value={state}
                 setValue={setState}
                 type="state"
-              /> */}
+              />
             </div>
             <div className={styles.input_item}>
               <label>Zip Code</label>
