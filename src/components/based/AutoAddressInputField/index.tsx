@@ -7,10 +7,11 @@ import styles from "./index.module.scss";
 
 interface IAutoAddressInputField {
   className: string;
-  value: string;
+  value: any;
   disabled?: boolean;
   type?: string;
-  setValue: (value: string) => void;
+  placeholder?: string;
+  setValue: (value: any) => void;
 }
 
 const AutoAddressInputField: FC<IAutoAddressInputField> = ({
@@ -18,30 +19,21 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
   value,
   disabled,
   type,
+  placeholder,
   setValue,
 }) => {
   const [hiddenlist, setHiddenList] = useState(false);
-  const [inputValue, setInputValue] = useState(value);
+  const [inputValue, setInputValue] = useState(
+    type === "detail" ? value.label : value
+  );
   const onSuggestSelect = (suggest: any) => {
     if (suggest) {
       if (type === "state") {
         setValue(suggest.gmaps.address_components[0].short_name);
       } else if (type === "city") {
         setValue(suggest.gmaps.address_components[0].short_name);
-      } else if (type === "line1") {
-        // if (suggest.gmaps.address_components[0].types[0] === "route") {
-        //   setValue(suggest.gmaps.address_components[0].long_name);
-        // } else if (
-        //   suggest.gmaps.address_components[0].types[0] === "street_number"
-        // ) {
-        //   const street =
-        //     suggest.gmaps.address_components[0].long_name +
-        //     " " +
-        //     suggest.gmaps.address_components[1].long_name;
-        //   setValue(street);
-        // }
-        const result = suggest.label.split(",")[0];
-        setValue(result);
+      } else if (type === "detail") {
+        setValue(suggest);
       } else {
         setValue(suggest.label);
       }
@@ -50,7 +42,7 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
   };
   const onInputChange = (value: string) => {
     if (value === "") setValue("");
-    setInputValue(value);
+    // setInputValue(value);
     setHiddenList(false);
   };
 
@@ -62,7 +54,7 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
     >
       <Geosuggest
         onSuggestSelect={onSuggestSelect}
-        placeholder=""
+        placeholder={placeholder}
         country="US"
         ignoreTab={true}
         className={styles.address_input_wrap}
@@ -73,14 +65,14 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
             ? ["administrative_area_level_1"]
             : type === "city"
             ? ["locality"]
-            : type === "line1"
+            : type === "detail"
             ? ["address"]
             : []
         }
         highlightMatch={false}
         onChange={onInputChange}
         value={inputValue}
-        initialValue={value}
+        initialValue={value.label}
         disabled={disabled}
       />
     </div>

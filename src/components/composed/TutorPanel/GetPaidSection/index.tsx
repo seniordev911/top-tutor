@@ -33,6 +33,17 @@ const GetpaidSection = () => {
   const [birthday, onChange] = useState<Value>();
   const [ssn, setSsn] = useState("");
   const [idNumber, setIdNumber] = useState("");
+  const [address, setAddress] = useState({
+    label: "",
+    gmaps: {
+      address_components: [
+        {
+          long_name: "",
+          types: [""],
+        },
+      ],
+    },
+  });
   const [state, setState] = useState("");
   const [city, setCity] = useState("");
   const [addressLine, setAddressLine] = useState("");
@@ -65,6 +76,24 @@ const GetpaidSection = () => {
     }
   }, [tutorBasicInfo]);
 
+  useEffect(() => {
+    if (address.label) {
+      setAddressLine(address.label.split(",")[0]);
+      setCity(address.label.split(",")[1]);
+      setState(address.label.split(",")[2]);
+      let getZipCode = false;
+      for (let i = 0; i < address.gmaps.address_components.length; i++) {
+        if (address.gmaps.address_components[i].types[0] === "postal_code") {
+          setZipCode(address.gmaps.address_components[i].long_name);
+          getZipCode = true;
+        }
+      }
+      if (!getZipCode) {
+        setZipCode("");
+      }
+    }
+  }, [address]);
+
   const handleSavebank = () => {
     if (
       (!edit &&
@@ -77,11 +106,20 @@ const GetpaidSection = () => {
           !state ||
           !city ||
           !addressLine ||
-          !zipCode ||
           !birthday)) ||
       (edit && (!bankName || !holderName || !accountNumber || !routingNumber))
     ) {
       toast.error("All field must be filled out.", {
+        position: toast.POSITION.TOP_RIGHT,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        theme: "colored",
+      });
+      return;
+    }
+    if (!edit && !zipCode) {
+      toast.error("Your Address Don't Include Zip Code. Please Check Again", {
         position: toast.POSITION.TOP_RIGHT,
         hideProgressBar: false,
         closeOnClick: true,
@@ -206,38 +244,13 @@ const GetpaidSection = () => {
               />
             </div>
             <div className={styles.input_item}>
-              <label>Address line1</label>
+              <label>Address</label>
               <AutoAddressInputField
                 className={styles.input_field}
-                value={addressLine}
-                setValue={setAddressLine}
-                type="line1"
-              />
-            </div>
-            <div className={styles.input_item}>
-              <label>Address City</label>
-              <AutoAddressInputField
-                className={styles.input_field}
-                value={city}
-                setValue={setCity}
-                type="city"
-              />
-            </div>
-            <div className={styles.input_item}>
-              <label>Address State</label>
-              <AutoAddressInputField
-                className={styles.input_field}
-                value={state}
-                setValue={setState}
-                type="state"
-              />
-            </div>
-            <div className={styles.input_item}>
-              <label>Zip Code</label>
-              <InputField
-                className={styles.input_field}
-                value={zipCode}
-                setValue={setZipCode}
+                value={address}
+                setValue={setAddress}
+                placeholder="1585 Broadway, New York, NY, USA"
+                type="detail"
               />
             </div>
             <div className={styles.input_item}>
