@@ -99,8 +99,17 @@
           width: 100%;
           padding: 0px 13px;
           font-family: $sans-font;
+          font-size: 18px;
+          font-weight: 600;
+          line-height: 26px;
           @include smallMedia {
             height: 40px;
+            font-size: 12px;
+          }
+        }
+        :global(.react-date-picker__inputGroup__input) {
+          &:invalid {
+            background: transparent;
           }
         }
         :global(.react-date-picker__calendar-button) {

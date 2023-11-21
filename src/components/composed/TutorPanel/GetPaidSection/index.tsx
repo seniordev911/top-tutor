@@ -197,6 +197,8 @@ const GetpaidSection = () => {
             routingNumber,
             accountNumber,
             holderName,
+            ssn,
+            idNumber,
           }
         )
         .then((res) => {
