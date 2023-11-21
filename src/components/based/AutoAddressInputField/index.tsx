@@ -72,8 +72,9 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
         highlightMatch={false}
         onChange={onInputChange}
         value={inputValue}
-        initialValue={value.label}
+        initialValue={type === "detail" ? value.label : value}
         disabled={disabled}
+        placeholder=""
       />
     </div>
   );

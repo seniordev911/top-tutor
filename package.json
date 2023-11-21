@@ -15,6 +15,8 @@
     "@mui/material": "^5.14.4",
     "@next/eslint-plugin-next": "^12.0.0",
     "@rooks/use-sessionstorage": "^4.11.2",
+    "@stripe/react-stripe-js": "^2.4.0",
+    "@stripe/stripe-js": "^2.2.0",
     "@svgr/webpack": "^8.0.1",
     "@szhsin/react-menu": "^4.0.3",
     "@types/react-geosuggest": "^2.7.14",

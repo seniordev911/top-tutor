@@ -3,6 +3,7 @@ import getConfig from "next/config";
 import axios from "axios";
 import DatePicker from "react-date-picker";
 import { ToastContainer, toast } from "react-toastify";
+import { useStripe } from "@stripe/react-stripe-js";
 
 import "react-date-picker/dist/DatePicker.css";
 import "react-calendar/dist/Calendar.css";
@@ -26,6 +27,7 @@ const GetpaidSection = () => {
     TutorPanelContext
   ) as TutorPanelContextType;
   const { publicRuntimeConfig } = getConfig();
+  const stripe = useStripe();
   const [bankName, setBankName] = useState("");
   const [holderName, setHolderName] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
@@ -94,7 +96,17 @@ const GetpaidSection = () => {
     }
   }, [address]);
 
-  const handleSavebank = () => {
+  const handleSavebank = async () => {
+    if (!stripe) {
+      toast.error("Check your network connection again.", {
+        position: toast.POSITION.TOP_RIGHT,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        theme: "colored",
+      });
+      return;
+    }
     if (
       (!edit &&
         (!bankName ||
@@ -129,24 +141,62 @@ const GetpaidSection = () => {
       return;
     }
     if (tutorBasicInfo && !edit) {
+      console.log(tutorBasicInfo, "tutor");
       setIsLoading(true);
       setInputDisable(true);
+      const birthdayDate = new Date(birthday.toString());
+      const year = birthdayDate.getFullYear();
+      const month = birthdayDate.getMonth();
+      const day = birthdayDate.getDay();
+      const accountToken = await stripe.createToken("account", {
+        business_type: "individual",
+        individual: {
+          first_name: tutorBasicInfo.first_name,
+          last_name: tutorBasicInfo.last_name,
+          address: {
+            city: city,
+            line1: addressLine,
+            postal_code: zipCode,
+            state: state,
+          },
+          dob: {
+            day: day,
+            month: month,
+            year: year,
+          },
+          email: tutorBasicInfo.email,
+          phone: tutorBasicInfo.phone_number,
+          // ssn_last_4: ssnLast4,
+          id_number: idNumber,
+        },
+        company: {
+          name: tutorBasicInfo.first_name + " " + tutorBasicInfo.last_name,
+          tax_id: ssn,
+        },
+        tos_shown_and_accepted: true,
+      });
+
+      console.log(accountToken, "accountToken");
+      if (!accountToken.token) {
+        toast.error("Add Bank Failed. Please check your account info again", {
+          position: toast.POSITION.TOP_RIGHT,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          theme: "colored",
+        });
+        return;
+      }
       axios
         .post(
           `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/payment/add-bank-account`,
           {
             tutorId: tutorBasicInfo.id,
+            accountTokenId: accountToken.token.id,
             bankName,
             routingNumber,
             accountNumber,
             holderName,
-            ssn,
-            idNumber,
-            state,
-            city,
-            addressLine,
-            zipCode,
-            birthday,
           }
         )
         .then((res) => {
