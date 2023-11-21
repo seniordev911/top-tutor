@@ -249,7 +249,7 @@ const GetpaidSection = () => {
                 className={styles.input_field}
                 value={address}
                 setValue={setAddress}
-                placeholder="1585 Broadway, New York, NY, USA"
+                placeholder=""
                 type="detail"
               />
             </div>

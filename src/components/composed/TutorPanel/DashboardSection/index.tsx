@@ -105,23 +105,23 @@ const DashboardSection = () => {
   }, [tutorBasicInfo]);
 
   // check tutor bank created
-  useEffect(() => {
-    if (tutorBasicInfo) {
-      axios
-        .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/tutor/check-tutor-account/${tutorBasicInfo.id}`
-        )
-        .then((res) => {
-          console.log(res, "res on check account");
-          if (!res.data.stripeAccountCreated) {
-            setGoGetPaidModalOpened(true);
-          }
-        })
-        .catch((err) => {
-          console.log(err, "err");
-        });
-    }
-  }, [tutorBasicInfo]);
+  // useEffect(() => {
+  //   if (tutorBasicInfo) {
+  //     axios
+  //       .get(
+  //         `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/tutor/check-tutor-account/${tutorBasicInfo.id}`
+  //       )
+  //       .then((res) => {
+  //         console.log(res, "res on check account");
+  //         if (!res.data.stripeAccountCreated) {
+  //           setGoGetPaidModalOpened(true);
+  //         }
+  //       })
+  //       .catch((err) => {
+  //         console.log(err, "err");
+  //       });
+  //   }
+  // }, [tutorBasicInfo]);
 
   return (
     <div className={styles.dashboard_section}>
