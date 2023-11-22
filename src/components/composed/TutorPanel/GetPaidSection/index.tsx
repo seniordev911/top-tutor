@@ -144,6 +144,7 @@ const GetpaidSection = () => {
       console.log(tutorBasicInfo, "tutor");
       setIsLoading(true);
       setInputDisable(true);
+
       const birthdayDate = new Date(birthday.toString());
       const year = birthdayDate.getFullYear();
       const month = birthdayDate.getMonth();
@@ -167,7 +168,7 @@ const GetpaidSection = () => {
           email: tutorBasicInfo.email,
           phone: tutorBasicInfo.phone_number,
           // ssn_last_4: ssnLast4,
-          id_number: idNumber,
+          id_number: ssn,
         },
         company: {
           name: tutorBasicInfo.first_name + " " + tutorBasicInfo.last_name,
@@ -197,8 +198,6 @@ const GetpaidSection = () => {
             routingNumber,
             accountNumber,
             holderName,
-            ssn,
-            idNumber,
           }
         )
         .then((res) => {
