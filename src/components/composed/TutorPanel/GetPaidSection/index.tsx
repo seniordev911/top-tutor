@@ -34,7 +34,6 @@ const GetpaidSection = () => {
   const [routingNumber, setRoutingNumber] = useState("");
   const [birthday, onChange] = useState<Value>();
   const [ssn, setSsn] = useState("");
-  const [idNumber, setIdNumber] = useState("");
   const [address, setAddress] = useState({
     label: "",
     gmaps: {
@@ -114,7 +113,6 @@ const GetpaidSection = () => {
           !accountNumber ||
           !routingNumber ||
           !ssn ||
-          !idNumber ||
           !state ||
           !city ||
           !addressLine ||
@@ -286,14 +284,7 @@ const GetpaidSection = () => {
                 setValue={setSsn}
               />
             </div>
-            <div className={styles.input_item}>
-              <label>ID Number</label>
-              <InputField
-                className={styles.input_field}
-                value={idNumber}
-                setValue={setIdNumber}
-              />
-            </div>
+
             <div className={styles.input_item}>
               <label>Address</label>
               <AutoAddressInputField
