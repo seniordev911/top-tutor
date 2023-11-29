@@ -60,8 +60,9 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({
     const timeInDate = new Date(`2000-01-01 ${timeInValue}`);
     const timeOutDate = new Date(`2000-01-01 ${timeOutValue}`);
     const timeDifference = timeOutDate.getTime() - timeInDate.getTime();
-    const hours = Math.floor(timeDifference / (1000 * 60 * 60));
-    if (hours < 1) {
+    const differentHours = timeDifference / (1000 * 60 * 60);
+    const hours = parseFloat((Math.floor(differentHours * 100) / 100).toFixed(2));
+    if (hours < 0.1) {
       toast.error("Time Out must after than Time In.", {
         position: toast.POSITION.TOP_RIGHT,
         hideProgressBar: false,
@@ -78,6 +79,7 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({
         date: value,
         timeIn: timeInValue,
         timeOut: timeOutValue,
+        hours,
       })
       .then((res) => {
         console.log(res, "res on login hours");
@@ -94,7 +96,7 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({
         console.log(response.data, "err");
         if (response.data.error === "customer doesnt have enough credits") {
           toast.error(
-            "Customer doesnt have enough credits, Please contact management .",
+            "Customer doesnt have enough credits, Please contact Support Team .",
             {
               position: toast.POSITION.TOP_RIGHT,
               hideProgressBar: false,
