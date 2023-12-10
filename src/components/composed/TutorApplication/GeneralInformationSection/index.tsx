@@ -29,6 +29,8 @@ const GeneralInformationSection: FC<IGeneralInformationSection> = ({
     email: "",
     phoneNumber: undefined,
     address: "",
+    lat:0,
+    lng:0,
     wentCollege: undefined,
     college: "",
     gpa: "",
@@ -44,7 +46,23 @@ const GeneralInformationSection: FC<IGeneralInformationSection> = ({
   const [phoneNumber, setPhoneNumber] = useState<Value>(
     newTutorData?.phoneNumber
   );
+  const [suggestAddressObject, setSuggestAddressObject] = useState({
+    label: newTutorData?.address,
+    location: {
+      lat: 0,
+      lng: 0,
+    },
+  })
   const [address, setAddress] = useState(newTutorData?.address);
+  const [lat, setLat] = useState(newTutorData?.lat);
+  const [lng, setLng] = useState(newTutorData?.lng);
+
+  useEffect(() => {
+    console.log(suggestAddressObject, "suggestAddressObject")
+    setAddress(suggestAddressObject.label);
+    setLat(suggestAddressObject.location.lat);
+    setLng(suggestAddressObject.location.lng);
+  },[suggestAddressObject])
 
   const handleClickNext = () => {
     console.log(address, "address");
@@ -98,8 +116,10 @@ const GeneralInformationSection: FC<IGeneralInformationSection> = ({
       email,
       phoneNumber,
       address,
+      lat,
+      lng,
     });
-  }, [firstName, lastName, email, phoneNumber, address]);
+  }, [firstName, lastName, email, phoneNumber, address, lat, lng]);
 
   return (
     <div className={styles.general_information}>
@@ -141,8 +161,9 @@ const GeneralInformationSection: FC<IGeneralInformationSection> = ({
         <label>Enter your Address</label>
         <AutoAddressInputField
           className={styles.address_input_field}
-          value={address}
-          setValue={setAddress}
+          value={suggestAddressObject}
+          setValue={setSuggestAddressObject}
+          type="detail"
         />
       </div>
       <div className={styles.button_wrap}>

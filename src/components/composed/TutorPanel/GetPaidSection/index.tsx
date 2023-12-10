@@ -54,6 +54,9 @@ const GetpaidSection = () => {
   const [edit, setEdit] = useState(false);
   const [accountCreated, setAccountCreated] = useState(false);
 
+  console.log(zipCode, 'zipCode')
+  console.log(birthday, "birthday")
+
   useEffect(() => {
     if (tutorBasicInfo) {
       axios

@@ -172,7 +172,16 @@ const EditProfileSection = () => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const [suggestAddressObject, setSuggestAddressObject] = useState({
+    label: '',
+    location: {
+      lat: 0,
+      lng: 0,
+    },
+  })
   const [address, setAddress] = useState("");
+  const [lat, setLat] = useState(0);
+  const [lng, setLng] = useState(0);
   const [personTutoring, setPersonTutoring] = useState(false);
   const [onlineTutoring, setOnlineTutoring] = useState(false);
   const [title, setTitle] = useState("");
@@ -214,6 +223,8 @@ const EditProfileSection = () => {
           setFirstName(res.data.tutor.first_name);
           setLastName(res.data.tutor.last_name);
           setAddress(res.data.tutor.address);
+          setLat(res.data.tutor.lat);
+          setLng(res.data.tutor.lng);
           setEmail(res.data.tutor.email);
           setPersonTutoring(res.data.tutor.agree_person_tutoring);
           setOnlineTutoring(res.data.tutor.agree_online_tutoring);
@@ -229,11 +240,25 @@ const EditProfileSection = () => {
           setAppLevel(res.data.tutor.app_level);
           setTitle(res.data.tutor.title);
           setDescription(res.data.tutor.description);
+          setSuggestAddressObject({
+            label: res.data.tutor.address,
+            location: {
+              lat: res.data.tutor.lat,
+              lng: res.data.tutor.lng
+            }
+          })
         })
         .catch((err) => {
           console.log(err);
         });
   }, [tutorBasicInfo]);
+
+  useEffect(() => {
+    console.log(suggestAddressObject, "suggestAddressObject")
+    setAddress(suggestAddressObject?.label);
+    setLat(suggestAddressObject?.location?.lat);
+    setLng(suggestAddressObject?.location?.lng);
+  },[suggestAddressObject])
 
   const handleClickSave = () => {
     if (
@@ -265,6 +290,8 @@ const EditProfileSection = () => {
         lastName,
         email,
         address,
+        lat,
+        lng,
         personTutoring,
         onlineTutoring,
         title,
@@ -389,8 +416,9 @@ const EditProfileSection = () => {
           <label>Address</label>
           <AutoAddressInputField
             className={styles.auto_addresss_field}
-            value={address}
-            setValue={setAddress}
+            value={suggestAddressObject}
+            setValue={setSuggestAddressObject}
+            type="detail"
           />
         </div>
         <div className={styles.checkbox_group}>

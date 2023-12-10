@@ -19,34 +19,22 @@ const JobsSection = () => {
   ) as TutorPanelContextType;
   const [jobs, setJobs] = useState([]);
   useEffect(() => {
-    const jobStatus = "Open";
-    if (searchValue !== "") {
-      axios
-        .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/job/getjobs/${jobStatus}/${searchValue}/application`
-        )
-        .then((res) => {
-          console.log(res, "res from getting job list");
-          setJobs(res.data.jobs);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    } else {
-      console.log(searchValue, "here");
-      axios
-        .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/job/getlatestjobs/${jobStatus}/application`
-        )
-        .then((res) => {
-          console.log(res, "res from getting job list");
-          setJobs(res.data.jobs);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
+    if (tutorBasicInfo) {
+        console.log(searchValue, "here");
+        axios
+          .get(
+            `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/job/get-jobs-with-distance/${tutorBasicInfo.id}/${searchValue === ""?'none':searchValue}`
+          )
+          .then((res) => {
+            console.log(res, "res from getting job list");
+            setJobs(res.data.jobs);
+          })
+          .catch((err) => {
+            console.log(err);
+          });
     }
-  }, [searchValue]);
+  }, [searchValue, tutorBasicInfo]);
+  
   const handleClickApply = (jobId) => {
     const formData = {
       tutorId: tutorBasicInfo.id,

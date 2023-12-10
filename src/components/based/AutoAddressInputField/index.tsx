@@ -27,6 +27,7 @@ const AutoAddressInputField: FC<IAutoAddressInputField> = ({
     type === "detail" ? value.label : value
   );
   const onSuggestSelect = (suggest: any) => {
+    console.log(suggest, 'suggest')
     if (suggest) {
       if (type === "state") {
         setValue(suggest.gmaps.address_components[0].short_name);
