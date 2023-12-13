@@ -83,6 +83,7 @@ const ProfileSection: FC<IProfileSection> = ({ scrollToTop }) => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [reviews, setReviews] = useState(newTutorData?.reviews);
   const [reviewModalOpend, setReviewModalOpened] = useState(false);
+  const [isLoading, setisLoading] = useState(false);
   const handleClick = (event) => {
     hiddenFileInput.current.click();
   };
@@ -121,6 +122,7 @@ const ProfileSection: FC<IProfileSection> = ({ scrollToTop }) => {
       const formData = new FormData();
       formData.append("newTutorData", JSON.stringify(newTutorData));
       formData.append("image", sendImageData);
+      setisLoading(true);
       axios
         .post(
           `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/tutor/create`,
@@ -129,11 +131,13 @@ const ProfileSection: FC<IProfileSection> = ({ scrollToTop }) => {
         .then(() => {
           setSendImageData(null);
           setNewTutorData(undefined);
+          setisLoading(false);
           router.push("/tutor-application/complete");
           scrollToTop();
         })
         .catch((err) => {
           console.log(err, "err");
+          setisLoading(false);
         });
     }
   };
@@ -233,7 +237,7 @@ const ProfileSection: FC<IProfileSection> = ({ scrollToTop }) => {
           <Image src={ArrowLeftIcon} />
           Back
         </Button>
-        <Button onClick={handleClickDone}>Done</Button>
+        <Button isLoading={isLoading} disabled={isLoading} onClick={handleClickDone}>Done</Button>
       </div>
       <AddReviewModal
         open={reviewModalOpend}
