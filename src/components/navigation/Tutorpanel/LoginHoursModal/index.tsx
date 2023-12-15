@@ -1,6 +1,7 @@
-import React, { useState, FC, useContext } from "react";
+import React, { useState, FC, useContext, useEffect } from "react";
 import getConfig from "next/config";
 import { default as MUIDialog } from "@mui/material/Dialog";
+import Select from 'react-select';
 import DatePicker from "react-date-picker";
 import TimePicker from "react-time-picker";
 import isEmail from "validator/lib/isEmail";
@@ -41,13 +42,39 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({
   const { publicRuntimeConfig } = getConfig();
   const [email, setEmail] = useState("");
   const [value, onChange] = useState<Value>(new Date());
+  const [selectedOption, setSelectedOption] = useState(null);
   const [timeInValue, setTimeInValue] = useState("10:00");
   const [timeOutValue, setTimeOutValue] = useState("22:00");
+  const [sourceOptions, setSourceOptions] = useState<any>();
   const onClose = () => {
     setOpen(false);
   };
+
+  useEffect(() => {
+    const optionArray = sourceEmails.map((item) => {
+      return{
+        label: item,
+        value: item,
+      }
+    });
+    setSourceOptions(optionArray);
+  },[sourceEmails])
+
+  console.log(sourceOptions, "sourceOptions");
+  console.log(selectedOption, 'selected Option');
+
+  const handleInputChange = (inputValue) => {
+    console.log(inputValue, 'input value');
+  };
+
+  const handleChange = (selectedOption) => {
+    setSelectedOption(selectedOption);
+  };
   const handleSubmit = () => {
-    if (!isEmail(email)) {
+    if(!selectedOption){
+      return;
+    }
+    if (!isEmail(selectedOption?.value)) {
       toast.error("The email address is invalid.", {
         position: toast.POSITION.TOP_RIGHT,
         hideProgressBar: false,
@@ -75,7 +102,7 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({
     axios
       .post(`${publicRuntimeConfig.REACT_APP_BASE_URL}/api/timesheet/create`, {
         tutorId: tutorBasicInfo.id,
-        studentEmail: email,
+        studentEmail: selectedOption.value,
         date: value,
         timeIn: timeInValue,
         timeOut: timeOutValue,
@@ -115,6 +142,7 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({
           });
       });
   };
+  
   return (
     <>
       <ToastContainer
@@ -130,12 +158,23 @@ const LoginHoursModal: FC<ILoginHoursModal> = ({
       >
         <div className={styles.dialog_content}>
           <h2>Login Hours</h2>
-          <AutoSuggestInputField
+          {/* <AutoSuggestInputField
             value={email}
             setValue={setEmail}
             sourceList={sourceEmails}
             className={styles.email_input_wrap}
             label="Student Email"
+          /> */}
+          <Select
+            className={styles.email_select}
+            classNamePrefix="select"
+            options={sourceOptions}
+            onChange={handleChange}
+            onInputChange={handleInputChange}
+            value={selectedOption}
+            isSearchable={true}
+            name="color"
+            placeholder=""
           />
           <div className={styles.time_input_group}>
             <div className={styles.date_wrap}>

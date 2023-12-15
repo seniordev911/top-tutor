@@ -14,6 +14,8 @@ import {
 import WelcomeBackImage from "@/assets/images/tutorpanel/dashboard/welcome-back.png";
 import DeleteIcon from "@/assets/images/tutorpanel/delete.svg";
 import ThreeDotIcon from "@/assets/images/tutorpanel/three-dot.svg";
+import LeftArrowIcon from "@/assets/images/tutorpanel/arrow-left.svg";
+import RightArrowIcon from "@/assets/images/tutorpanel/arrow-right.svg";
 
 interface IData {
   _id?: string;
@@ -89,23 +91,24 @@ const DashboardSection = () => {
   ) as TutorPanelContextType;
   const [tutors, setTutors] = useState([]);
   const [credit, setCredit] = useState(0);
+  const [page, setPage] = useState(1);
+
+  const increasePage = () => {
+    setPage(page + 1);
+  }
+
+  const decreasePage = () => {
+    if(page>1){
+      setPage(page - 1);
+    }
+  }
+
+  // get tutor list for student panel
   useEffect(() => {
-    if (studentBasicInfo && searchValue === "") {
+    if (studentBasicInfo) {
       axios
         .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/tutor/gettutorwithcustomerid/${studentBasicInfo.id}/none`
-        )
-        .then((res) => {
-          console.log(res, "res from getting tutors list");
-          setTutors(res.data.tutors);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    } else if (studentBasicInfo && searchValue !== "") {
-      axios
-        .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/tutor/gettutorwithcustomerid/${studentBasicInfo.id}/${searchValue}`
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/tutor/get-tutors-with-customerid/${studentBasicInfo.id}/${searchValue === ''?'none':searchValue}/${page}`
         )
         .then((res) => {
           console.log(res, "res from getting tutors list");
@@ -115,7 +118,9 @@ const DashboardSection = () => {
           console.log(err);
         });
     }
-  }, [studentBasicInfo, searchValue]);
+  }, [studentBasicInfo, searchValue, page]);
+
+  // get student detail info again for update credit amount
   useEffect(() => {
     console.log(studentBasicInfo, "info");
     if (studentBasicInfo) {
@@ -166,6 +171,15 @@ const DashboardSection = () => {
             <></>
           )}
         </div>
+      </div>
+      <div className={styles.pagination}>
+        <button className={styles.arrow}>
+          <Image src={LeftArrowIcon} alt="left" onClick={decreasePage} />
+        </button>
+        <input className={styles.page} type="number" value={page} onChange={(e) => setPage(parseInt(e.target.value))} />
+        <button className={styles.arrow}>
+          <Image src={RightArrowIcon} alt="right" onClick={increasePage} />
+        </button>
       </div>
     </div>
   );

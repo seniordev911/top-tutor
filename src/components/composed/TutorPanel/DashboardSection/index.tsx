@@ -14,9 +14,11 @@ import Button from "@/components/based/Button";
 import LoginHoursModal from "@/components/navigation/Tutorpanel/LoginHoursModal";
 import StudentsForOnlineSessionModal from "@/components/navigation/Tutorpanel/StudentsForOnlineSesstionModal";
 import SendLinkModal from "@/components/navigation/Tutorpanel/SendLinkModal";
+import GoGetPaidModal from "@/components/navigation/Tutorpanel/GoGetPaidModal";
 
 import WelcomeBackImage from "@/assets/images/tutorpanel/dashboard/welcome-back.png";
-import GoGetPaidModal from "@/components/navigation/Tutorpanel/GoGetPaidModal";
+import LeftArrowIcon from "@/assets/images/tutorpanel/arrow-left.svg";
+import RightArrowIcon from "@/assets/images/tutorpanel/arrow-right.svg";
 
 interface IData {
   _id?: string;
@@ -62,12 +64,24 @@ const DashboardSection = () => {
   const [selectStudentModalOpened, setSelectStudentModalOpened] =
     useState(false);
   const [sendLinkModalOpened, setSendLinkModalOpened] = useState(false);
+  const [page, setPage] = useState(1);
 
+  const increasePage = () => {
+    setPage(page + 1);
+  }
+
+  const decreasePage = () => {
+    if(page>1){
+      setPage(page - 1);
+    }
+  }
+
+  // get students for table
   useEffect(() => {
-    if (tutorBasicInfo && searchValue === "")
+    if (tutorBasicInfo)
       axios
         .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/customer/getcustomerwithtutorid/${tutorBasicInfo.id}/none`
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/customer/get-customer-with-tutor-id/${tutorBasicInfo.id}/${searchValue === ""?'none':searchValue}/${page}`
         )
         .then((res) => {
           setStudents(res.data.students);
@@ -75,18 +89,7 @@ const DashboardSection = () => {
         .catch((err) => {
           console.log(err);
         });
-    else if (tutorBasicInfo && searchValue !== "")
-      axios
-        .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/customer/getcustomerwithtutorid/${tutorBasicInfo.id}/${searchValue}`
-        )
-        .then((res) => {
-          setStudents(res.data.students);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-  }, [tutorBasicInfo, searchValue]);
+  }, [tutorBasicInfo, searchValue, page]);
 
   // get all customer email list
   useEffect(() => {
@@ -162,6 +165,15 @@ const DashboardSection = () => {
             <TableRow data={item} key={index} />
           ))}
         </div>
+      </div>
+      <div className={styles.pagination}>
+        <button className={styles.arrow}>
+          <Image src={LeftArrowIcon} alt="left" onClick={decreasePage} />
+        </button>
+        <input className={styles.page} type="number" value={page} onChange={(e) => setPage(parseInt(e.target.value))} />
+        <button className={styles.arrow}>
+          <Image src={RightArrowIcon} alt="right" onClick={increasePage} />
+        </button>
       </div>
       <GoGetPaidModal
         open={goGetPaidModalOpened}

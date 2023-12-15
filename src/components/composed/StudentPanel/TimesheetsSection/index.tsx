@@ -2,6 +2,7 @@ import React, { FC, useState, useContext, useEffect } from "react";
 import Image from "next/image";
 import getConfig from "next/config";
 import axios from "axios";
+import clsx from 'clsx';
 
 import styles from "./index.module.scss";
 
@@ -23,6 +24,7 @@ interface IData {
   time_in: string;
   time_out: string;
   student_charge: number;
+  status: string;
 }
 
 interface ITableRow {
@@ -61,6 +63,14 @@ const TableRow: FC<ITableRow> = ({ data }) => {
       <div className={styles.time_in}>{data.time_in}</div>
       <div className={styles.time_out}>{data.time_out}</div>
       <div className={styles.student_charge}>${data.student_charge}</div>
+      <div
+        className={clsx(styles.status, {
+          [styles.approved]: data.status === "approved",
+          [styles.pending]: data.status === "not approved",
+        })}
+      >
+        {data.status === "approved"?"Approved":data.status === "not approved"?"Pending":"Disapproved"}
+      </div>
     </div>
   );
 };
@@ -71,12 +81,23 @@ const TimeSheetsSection = () => {
   const { studentBasicInfo, searchValue } = useContext(
     TutorPanelContext
   ) as TutorPanelContextType;
+  const [page, setPage] = useState(1);
+
+  const increasePage = () => {
+    setPage(page + 1);
+  }
+
+  const decreasePage = () => {
+    if(page>1){
+      setPage(page - 1);
+    }
+  }
 
   useEffect(() => {
-    if (studentBasicInfo && searchValue !== "")
+    if (studentBasicInfo)
       axios
         .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/timesheet/get-all-with-customerid/${studentBasicInfo.id}/${searchValue}`
+          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/timesheet/get-all-with-customerid/${studentBasicInfo.id}/${searchValue === ''?"none":searchValue}/${page}`
         )
         .then((res) => {
           console.log(res, "res on getting timesheet");
@@ -85,19 +106,7 @@ const TimeSheetsSection = () => {
         .catch((err) => {
           console.log(err, "err on getting timesheets");
         });
-    else if (studentBasicInfo && searchValue === "")
-      axios
-        .get(
-          `${publicRuntimeConfig.REACT_APP_BASE_URL}/api/timesheet/get-all-with-customerid/${studentBasicInfo.id}/none`
-        )
-        .then((res) => {
-          console.log(res, "res on getting timesheet");
-          setTimesheets(res.data.timesheets);
-        })
-        .catch((err) => {
-          console.log(err, "err on getting timesheets");
-        });
-  }, [studentBasicInfo, searchValue]);
+  }, [studentBasicInfo, searchValue, page]);
   return (
     <div className={styles.time_sheets_section}>
       <h2>TimeSheets</h2>
@@ -109,26 +118,22 @@ const TimeSheetsSection = () => {
           <div className={styles.time_in}>Time In</div>
           <div className={styles.time_out}>Time Out</div>
           <div className={styles.student_charge}>Credit</div>
+          <div className={styles.status}>Status</div>
         </div>
         <div className={styles.tbody}>
           {timesheets.map((item, index) => (
             <TableRow data={item} key={index} />
           ))}
         </div>
-        {/* <div className={styles.pagination}>
+        <div className={styles.pagination}>
           <button className={styles.arrow}>
-            <Image src={LeftArrowIcon} alt="left" />
+            <Image src={LeftArrowIcon} alt="left" onClick={decreasePage} />
           </button>
-          <button className={styles.selected}>1</button>
-          <button>2</button>
-          <button>3</button>
-          <button>4</button>
-          <button>...</button>
-          <button>9</button>
+          <input className={styles.page} type="number" value={page} onChange={(e) => setPage(parseInt(e.target.value))} />
           <button className={styles.arrow}>
-            <Image src={RightArrowIcon} alt="right" />
+            <Image src={RightArrowIcon} alt="right" onClick={increasePage} />
           </button>
-        </div> */}
+        </div>
       </div>
     </div>
   );
