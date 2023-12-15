@@ -149,7 +149,7 @@ const GetpaidSection = () => {
       const birthdayDate = new Date(birthday.toString());
       const year = birthdayDate.getFullYear();
       const month = birthdayDate.getMonth();
-      const day = birthdayDate.getDay();
+      const day = birthdayDate.getDate();
       const accountToken = await stripe.createToken("account", {
         business_type: "individual",
         individual: {
@@ -163,7 +163,7 @@ const GetpaidSection = () => {
           },
           dob: {
             day: day,
-            month: month,
+            month: month + 1,
             year: year,
           },
           email: tutorBasicInfo.email,
