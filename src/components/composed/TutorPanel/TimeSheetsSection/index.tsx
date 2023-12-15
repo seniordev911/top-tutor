@@ -52,6 +52,16 @@ const TableRow: FC<ITableRow> = ({ data }) => {
   const month = monthNames[date.getMonth()];
   const year = date.getFullYear();
   const formattedDate = `${day.toString().padStart(2, "0")}, ${month} ${year}`;
+  function convertTimeFormat(inputTime: string) {
+    const [hour, minute] = inputTime.split(':');
+    let outputTime = '';
+    if (parseInt(hour) > 12) {
+      outputTime = `${parseInt(hour) - 12}:${minute} PM`;
+    } else {
+      outputTime = `${hour}:${minute} AM`;
+    }
+    return outputTime;
+  }
   return (
     <div className={styles.table_row}>
       <div className={styles.student}>{data.student_name}</div>
@@ -61,8 +71,8 @@ const TableRow: FC<ITableRow> = ({ data }) => {
         {data.subjects[1] ? `, ${data.subjects[1]}` : ""}
         {data.subjects.length > 2 ? ` + ${data.subjects.length - 2}` : ""}
       </div>
-      <div className={styles.time_in}>{data.time_in}</div>
-      <div className={styles.time_out}>{data.time_out}</div>
+      <div className={styles.time_in}>{convertTimeFormat(data.time_in)}</div>
+      <div className={styles.time_out}>{convertTimeFormat(data.time_out)}</div>
       <div className={styles.tutor_pay}>${data.tutor_pay}</div>
       <div
         className={clsx(styles.status, {
