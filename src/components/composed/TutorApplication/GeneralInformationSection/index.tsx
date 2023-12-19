@@ -59,9 +59,9 @@ const GeneralInformationSection: FC<IGeneralInformationSection> = ({
 
   useEffect(() => {
     console.log(suggestAddressObject, "suggestAddressObject")
-    setAddress(suggestAddressObject.label);
-    setLat(suggestAddressObject.location.lat);
-    setLng(suggestAddressObject.location.lng);
+    setAddress(suggestAddressObject?.label);
+    setLat(suggestAddressObject?.location?.lat);
+    setLng(suggestAddressObject?.location?.lng);
   },[suggestAddressObject])
 
   const handleClickNext = () => {

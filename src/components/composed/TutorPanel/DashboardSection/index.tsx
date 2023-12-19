@@ -42,7 +42,7 @@ const TableRow: FC<ITableRow> = ({ data }) => {
       </div>
       <div className={styles.phone}>{data.phone_number}</div>
       <div className={styles.email}>{data.email}</div>
-      <div className={styles.grade}>{data.grade}th</div>
+      <div className={styles.grade}>{data.grade}</div>
       <div className={styles.subject}>
         {data.subjects.map((item: string) => (
           <React.Fragment key={item}>{item}, </React.Fragment>
